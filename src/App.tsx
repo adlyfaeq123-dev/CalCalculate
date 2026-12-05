@@ -44,6 +44,8 @@ import {
 import { useGoogleSheetsSync } from './hooks/useGoogleSheetsSync';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { usePwaInstall } from './hooks/usePwaInstall';
+import { usePwaUpdate } from './hooks/usePwaUpdate';
+import { UpdateBanner } from './components/ui/UpdateBanner';
 import {
   getNextTheme,
   useTheme,
@@ -144,6 +146,7 @@ export default function App() {
   const { theme, setTheme, resolvedTheme } = useTheme();
   const isOnline = useOnlineStatus();
   const pwaInstall = usePwaInstall();
+  const pwaUpdate = usePwaUpdate();
 
   const [activeTab, setActiveTab] = useState<TabId>('summary');
   const [selectedDate, setSelectedDate] = useState<string>(todayDate);
@@ -1129,6 +1132,14 @@ export default function App() {
             onDeleteWeight={handleDeleteWeight}
             onClose={() => setIsLogWeightOpen(false)}
           />
+          <UpdateBanner
+            visible={pwaUpdate.showBanner}
+            isUpdating={pwaUpdate.isUpdating}
+            onUpdateNow={() => {
+              void pwaUpdate.applyUpdate();
+            }}
+            onDismiss={pwaUpdate.dismissBanner}
+          />
           {quickToast && (
             <div
               role="status"
@@ -1369,6 +1380,7 @@ export default function App() {
             }}
             hasGeminiKey={hasGeminiKey}
             onOpenAiCoach={() => setIsAiCoachOpen(true)}
+            pwaUpdate={pwaUpdate}
           />
         </motion.div>
       )}

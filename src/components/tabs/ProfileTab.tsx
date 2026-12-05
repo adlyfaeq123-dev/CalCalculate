@@ -5,6 +5,7 @@ import {
   BookOpen,
   Calculator,
   Check,
+  CheckCircle2,
   ChevronRight,
   Cloud,
   CloudDownload,
@@ -15,12 +16,15 @@ import {
   Heart,
   Moon,
   Pencil,
+  RefreshCw,
+  RotateCcw,
   Scale,
   Sparkles,
   Sun,
   Trash2,
   Upload,
 } from 'lucide-react';
+import type { PwaUpdateController } from '../../hooks/usePwaUpdate';
 import type { ThemePreference } from '../../hooks/useTheme';
 import {
   formatRelativeSyncTime,
@@ -81,6 +85,7 @@ interface ProfileTabProps {
   onInstallApp: () => void;
   hasGeminiKey: boolean;
   onOpenAiCoach: () => void;
+  pwaUpdate: PwaUpdateController;
 }
 
 const THEME_OPTIONS: { id: ThemePreference; label: string }[] = [
@@ -127,6 +132,7 @@ export function ProfileTab({
   onInstallApp,
   hasGeminiKey,
   onOpenAiCoach,
+  pwaUpdate,
 }: ProfileTabProps) {
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [confirmingPull, setConfirmingPull] = useState(false);
@@ -916,6 +922,127 @@ export function ProfileTab({
                 />
               </div>
             </button>
+          </div>
+        </div>
+      </section>
+
+      {/* iOS Inset Grouped: App Updates */}
+      <section aria-label="App Updates" className="space-y-2">
+        <h3 className="px-2 text-[12px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93] dark:text-[#98989D]">
+          App Updates
+        </h3>
+        <div className="glass-card rounded-2xl p-4 space-y-3 transition-colors duration-200">
+          {/* Installed Build Timestamp Row */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#34C759]/12 dark:bg-[#30D158]/20 text-[#248A3D] dark:text-[#30D158]">
+                <RefreshCw
+                  className={`h-[17px] w-[17px] ${pwaUpdate.isChecking || pwaUpdate.isUpdating ? 'animate-spin' : ''}`}
+                  strokeWidth={2}
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[15px] font-normal tracking-[-0.01em] text-[#1C1C1E] dark:text-white leading-tight truncate">
+                  Installed Version
+                </p>
+                <p className="text-[12px] text-[#8E8E93] dark:text-[#98989D] tabular-nums mt-0.5 truncate">
+                  Version: {pwaUpdate.appVersion}
+                </p>
+              </div>
+            </div>
+
+            {pwaUpdate.needRefresh && (
+              <span className="shrink-0 inline-flex items-center rounded-full bg-[#34C759]/14 dark:bg-[#30D158]/20 px-2 py-0.5 text-[10.5px] font-semibold text-[#1E8E3E] dark:text-[#30D158] whitespace-nowrap">
+                New
+              </span>
+            )}
+          </div>
+
+          {/* Primary Update / Check Button */}
+          {pwaUpdate.needRefresh ||
+          pwaUpdate.checkResult === 'update-available' ? (
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              disabled={pwaUpdate.isUpdating}
+              onClick={() => {
+                void pwaUpdate.applyUpdate();
+              }}
+              className="w-full min-h-11 rounded-[12px] accent-gradient-btn text-white text-[14px] font-semibold flex items-center justify-center gap-2 disabled:opacity-50 transition"
+            >
+              <Sparkles className="h-4 w-4" strokeWidth={2.2} />
+              <span>
+                {pwaUpdate.isUpdating
+                  ? 'Installing Update...'
+                  : 'Update Available — Tap to Install'}
+              </span>
+            </motion.button>
+          ) : (
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.98 }}
+              disabled={pwaUpdate.isChecking}
+              onClick={() => {
+                void pwaUpdate.checkForUpdates();
+              }}
+              className="w-full min-h-11 rounded-[12px] accent-bg-soft border accent-border-soft accent-text text-[14px] font-semibold flex items-center justify-center gap-2 disabled:opacity-55 transition"
+            >
+              <RefreshCw
+                className={`h-4 w-4 ${pwaUpdate.isChecking ? 'animate-spin' : ''}`}
+                strokeWidth={2.1}
+              />
+              <span>
+                {pwaUpdate.isChecking
+                  ? 'Checking for Updates...'
+                  : 'Check for Updates'}
+              </span>
+            </motion.button>
+          )}
+
+          {/* Status Feedback */}
+          {pwaUpdate.checkResult === 'up-to-date' && !pwaUpdate.needRefresh && (
+            <div
+              role="status"
+              className="flex items-center justify-center gap-1.5 text-[12.5px] font-medium text-[#248A3D] dark:text-[#30D158]"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" strokeWidth={2.3} />
+              <span>You&apos;re on the latest version</span>
+            </div>
+          )}
+
+          {pwaUpdate.checkResult === 'offline' && (
+            <p
+              role="status"
+              className="text-center text-[12px] font-medium text-[#B25000] dark:text-[#FF9F0A]"
+            >
+              Offline — connect to the internet to check for updates.
+            </p>
+          )}
+
+          {/* Subtle Safe Cache-Only Force Refresh Fallback */}
+          <div className="pt-2.5 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col items-center gap-1">
+            <button
+              type="button"
+              disabled={pwaUpdate.isForceRefreshing}
+              onClick={() => {
+                void pwaUpdate.forceRefreshApp();
+              }}
+              className="inline-flex items-center gap-1.5 min-h-8 px-2.5 rounded-lg text-[12.5px] font-medium text-[#8E8E93] dark:text-[#98989D] hover:text-[#1C1C1E] dark:hover:text-white active:opacity-60 disabled:opacity-45 transition"
+            >
+              <RotateCcw
+                className={`h-3.5 w-3.5 ${pwaUpdate.isForceRefreshing ? 'animate-spin' : ''}`}
+                strokeWidth={2}
+              />
+              <span>
+                {pwaUpdate.isForceRefreshing
+                  ? 'Refreshing App Cache...'
+                  : 'Force Refresh App'}
+              </span>
+            </button>
+            <p className="text-[11px] text-[#AEAEB2] dark:text-[#636366] text-center leading-snug">
+              Clears browser asset cache &amp; reloads — never deletes your
+              meals, weight, or settings.
+            </p>
           </div>
         </div>
       </section>
