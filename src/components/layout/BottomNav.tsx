@@ -46,7 +46,7 @@ export function BottomNav({
           onSelectTab(item.id);
         }}
         aria-current={isActive ? 'page' : undefined}
-        className={`relative flex flex-col items-center justify-center min-h-12 min-w-11 px-1 py-1 rounded-2xl transition-colors ${
+        className={`relative flex flex-col items-center justify-center min-h-11 min-w-11 px-1 py-1 rounded-2xl transition-colors ${
           isActive
             ? 'accent-text'
             : 'text-[#8E8E93] dark:text-[#98989D] hover:text-[#1C1C1E] dark:hover:text-white'
@@ -56,14 +56,14 @@ export function BottomNav({
           <motion.span
             layoutId="activeTab"
             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            className="pointer-events-none absolute inset-x-1 inset-y-0.5 rounded-[14px] accent-bg-soft border accent-border-soft shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+            className="pointer-events-none absolute inset-x-1.5 inset-y-0.5 rounded-[13px] accent-pill-airy"
           />
         )}
         <Icon
-          className="relative z-10 h-[22px] w-[22px]"
-          strokeWidth={isActive ? 2.1 : 1.85}
+          className="relative z-10 h-[21px] w-[21px]"
+          strokeWidth={isActive ? 2.1 : 1.8}
         />
-        <span className="relative z-10 text-[10px] font-medium tracking-[-0.01em] mt-1 leading-none">
+        <span className="relative z-10 text-[10px] font-medium tracking-[-0.01em] mt-0.5 leading-none">
           {item.label}
         </span>
       </motion.button>
@@ -71,36 +71,41 @@ export function BottomNav({
   };
 
   return (
-    <nav
-      aria-label="Tab bar"
-      className="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-md backdrop-blur-2xl bg-white/75 dark:bg-[#1C1C1E]/78 border-t border-white/80 dark:border-white/10 shadow-[0_-8px_30px_rgba(0,0,0,0.05)] dark:shadow-[0_-10px_34px_rgba(0,0,0,0.5)] px-2 pt-1.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] overflow-hidden transition-colors duration-200"
-    >
-      {/* Razor-thin glossy top specular sheen */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-white/50 to-transparent dark:from-white/[0.06]"
-      />
-      <div className="relative z-10 grid grid-cols-5 items-center">
-        {LEFT_TABS.map(renderTab)}
+    <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-30 flex justify-center">
+      <div className="relative w-full max-w-md">
+        {/* Soft vertical gradient fade so scrolling cards dissolve smoothly behind the bar */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-9 inset-x-0 bottom-0 bg-gradient-to-t from-[#F2F2F7]/90 via-[#F2F2F7]/50 to-transparent dark:from-black/80 dark:via-black/45 dark:to-transparent"
+        />
 
-        <div className="flex flex-col items-center justify-center">
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.9 }}
-            transition={{ type: 'spring', stiffness: 450, damping: 24 }}
-            onClick={() => {
-              hapticTap();
-              onOpenAddFood();
-            }}
-            aria-label="Add food"
-            className="relative flex h-12 w-12 items-center justify-center rounded-full accent-gradient-btn text-white hover:brightness-105 transition"
-          >
-            <Plus className="h-6 w-6" strokeWidth={2.25} />
-          </motion.button>
-        </div>
+        <nav
+          aria-label="Tab bar"
+          className="pointer-events-auto relative w-full bg-[#F2F2F7]/65 dark:bg-black/55 backdrop-blur-2xl border-t border-black/[0.04] dark:border-white/[0.05] px-2 pt-2 pb-[max(env(safe-area-inset-bottom),10px)] transition-colors duration-200"
+        >
+          <div className="relative z-10 grid grid-cols-5 items-center">
+            {LEFT_TABS.map(renderTab)}
 
-        {RIGHT_TABS.map(renderTab)}
+            <div className="flex flex-col items-center justify-center">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.9 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+                onClick={() => {
+                  hapticTap();
+                  onOpenAddFood();
+                }}
+                aria-label="Add food"
+                className="relative flex h-11 w-11 items-center justify-center rounded-full accent-fab-soft text-white hover:brightness-105 transition"
+              >
+                <Plus className="h-[22px] w-[22px]" strokeWidth={2.25} />
+              </motion.button>
+            </div>
+
+            {RIGHT_TABS.map(renderTab)}
+          </div>
+        </nav>
       </div>
-    </nav>
+    </div>
   );
 }
