@@ -36,6 +36,11 @@ function applyThemeToDocument(resolved: ResolvedTheme): void {
   root.classList.toggle('dark', resolved === 'dark');
 
   const themeColor = resolved === 'dark' ? '#000000' : '#F2F2F7';
+  root.style.backgroundColor = themeColor;
+  if (document.body) {
+    document.body.style.backgroundColor = themeColor;
+  }
+
   let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (!meta) {
     meta = document.createElement('meta');

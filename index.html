@@ -6,7 +6,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#F2F2F7" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta
@@ -25,11 +26,13 @@
             window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = pref === 'dark' || (pref === 'system' && prefersDark);
+          var bgColor = isDark ? '#000000' : '#F2F2F7';
           if (isDark) {
             document.documentElement.classList.add('dark');
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#000000');
           }
+          document.documentElement.style.backgroundColor = bgColor;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', bgColor);
           var isStandalone =
             (window.matchMedia &&
               window.matchMedia('(display-mode: standalone)').matches) ||
