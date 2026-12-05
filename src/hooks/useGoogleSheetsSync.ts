@@ -13,6 +13,7 @@ import {
   type CloudSyncStatus,
   type PulledCloudState,
 } from '../services/googleSheetsSync';
+import { playError } from '../utils/soundEffects';
 
 const AUTO_SYNC_DEBOUNCE_MS = 2000;
 
@@ -72,6 +73,7 @@ export function useGoogleSheetsSync({
     waterGoal: CloudSyncPayload['waterGoal'];
     energyUnit: CloudSyncPayload['energyUnit'];
     accentColor: CloudSyncPayload['accentColor'];
+    soundEnabled: CloudSyncPayload['soundEnabled'];
     userProfile: CloudSyncPayload['userProfile'];
     calculatorProfile: CloudSyncPayload['calculatorProfile'];
     favoriteFoodIds: CloudSyncPayload['favoriteFoodIds'];
@@ -138,6 +140,7 @@ export function useGoogleSheetsSync({
           err instanceof Error ? err.message : 'Cloud sync failed.';
         setSyncStatus('error');
         setLastError(message);
+        playError();
         return false;
       }
     },
@@ -156,6 +159,7 @@ export function useGoogleSheetsSync({
       prev.waterGoal !== payload.waterGoal ||
       prev.energyUnit !== payload.energyUnit ||
       prev.accentColor !== payload.accentColor ||
+      prev.soundEnabled !== payload.soundEnabled ||
       prev.userProfile !== payload.userProfile ||
       prev.calculatorProfile !== payload.calculatorProfile ||
       prev.favoriteFoodIds !== payload.favoriteFoodIds ||
@@ -316,8 +320,12 @@ export function useGoogleSheetsSync({
               err instanceof Error
                 ? err.message
                 : 'Unable to check Google Sheet before syncing.';
-            setSyncStatus(err instanceof SyncNetworkError ? 'pending' : 'error');
+            const nextStatus = err instanceof SyncNetworkError ? 'pending' : 'error';
+            setSyncStatus(nextStatus);
             setLastError(message);
+            if (nextStatus === 'error') {
+              playError();
+            }
             return { ok: false };
           } finally {
             setIsPulling(false);

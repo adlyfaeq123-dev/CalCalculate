@@ -4,6 +4,7 @@ import { Plus, Scale, TrendingDown, TrendingUp } from 'lucide-react';
 import type { WeightByDate, WeightGoal } from '../../types/nutrition';
 import { formatDateHeaderMeta } from '../../utils/dateUtils';
 import { hapticLight, hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 import {
   buildSmoothSvgPath,
   formatSignedWeightDelta,
@@ -117,12 +118,14 @@ export function BodyWeightCard({
   const handleToggleRange = (days: WeightRangeDays) => {
     if (days === rangeDays) return;
     hapticLight();
+    playTap();
     setRangeDays(days);
     setInspectedDateKey(null);
   };
 
   const handleSelectPoint = (dateKey: string) => {
     hapticTap();
+    playTap();
     setInspectedDateKey((prev) => (prev === dateKey ? null : dateKey));
   };
 

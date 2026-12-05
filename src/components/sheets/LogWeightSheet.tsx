@@ -7,6 +7,7 @@ import {
   shiftDateKey,
 } from '../../utils/dateUtils';
 import { hapticLight, hapticSuccess, hapticTap } from '../../utils/haptics';
+import { playDelete, playError, playTap } from '../../utils/soundEffects';
 import { MAX_WEIGHT_KG, MIN_WEIGHT_KG, roundWeightKg } from '../../utils/storage';
 import { formatWeightKg, getLatestWeightEntry } from '../../utils/weightUtils';
 import { MotionSheet } from '../ui/MotionSheet';
@@ -102,6 +103,7 @@ export function LogWeightSheet({
 
   const handleStep = (delta: number) => {
     hapticLight();
+    playTap();
     const base = Number.isFinite(parsedWeight) ? parsedWeight : 70.0;
     const next = Math.min(
       MAX_WEIGHT_KG,
@@ -112,7 +114,10 @@ export function LogWeightSheet({
 
   const handleSubmit = (event?: React.FormEvent) => {
     event?.preventDefault();
-    if (!isValid) return;
+    if (!isValid) {
+      playError();
+      return;
+    }
     hapticSuccess();
     onSaveWeight(targetDate, roundWeightKg(parsedWeight));
     onClose();
@@ -121,6 +126,7 @@ export function LogWeightSheet({
   const handleDelete = () => {
     if (!hasExistingEntry) return;
     hapticTap();
+    playDelete();
     onDeleteWeight(targetDate);
     onClose();
   };
@@ -202,6 +208,7 @@ export function LogWeightSheet({
                   aria-label="Previous day"
                   onClick={() => {
                     hapticLight();
+                    playTap();
                     handleChangeDate(shiftDateKey(targetDate, -1));
                   }}
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl accent-text hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-[0.94] transition"
@@ -242,6 +249,7 @@ export function LogWeightSheet({
                   disabled={isViewingToday}
                   onClick={() => {
                     hapticLight();
+                    playTap();
                     handleChangeDate(shiftDateKey(targetDate, 1));
                   }}
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl accent-text hover:bg-black/[0.04] dark:hover:bg-white/[0.06] active:scale-[0.94] disabled:opacity-30 disabled:pointer-events-none transition"

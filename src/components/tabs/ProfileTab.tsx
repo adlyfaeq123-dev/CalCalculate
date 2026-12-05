@@ -23,6 +23,8 @@ import {
   Sun,
   Trash2,
   Upload,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import type { PwaUpdateController } from '../../hooks/usePwaUpdate';
 import type { ThemePreference } from '../../hooks/useTheme';
@@ -40,6 +42,7 @@ import {
 import { WEIGHT_GOAL_LABELS } from '../../utils/aiInsightsEngine';
 import { formatEnergy, type EnergyUnit } from '../../utils/energyUtils';
 import { hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 import { calculateBmi } from '../../utils/profileUtils';
 import { UserAvatar } from '../ui/UserAvatar';
 
@@ -60,6 +63,7 @@ interface ProfileTabProps {
   databaseStats: FoodDatabaseStats;
   theme: ThemePreference;
   accentColor: AppAccentColor;
+  soundEnabled: boolean;
   syncConfig: CloudSyncConfig;
   syncStatus: CloudSyncStatus;
   isCloudConnected: boolean;
@@ -68,6 +72,7 @@ interface ProfileTabProps {
   onChangeTheme: (theme: ThemePreference) => void;
   onChangeAccentColor: (accent: AppAccentColor) => void;
   onChangeEnergyUnit: (unit: EnergyUnit) => void;
+  onToggleSoundEnabled: (enabled: boolean) => void;
   onEditGoalManual: () => void;
   onOpenCalculator: () => void;
   onOpenImportFoods: () => void;
@@ -107,6 +112,7 @@ export function ProfileTab({
   databaseStats,
   theme,
   accentColor,
+  soundEnabled,
   syncConfig,
   syncStatus,
   isCloudConnected,
@@ -115,6 +121,7 @@ export function ProfileTab({
   onChangeTheme,
   onChangeAccentColor,
   onChangeEnergyUnit,
+  onToggleSoundEnabled,
   onEditGoalManual,
   onOpenCalculator,
   onOpenImportFoods,
@@ -196,6 +203,7 @@ export function ProfileTab({
               type="button"
               onClick={() => {
                 hapticTap();
+                playTap();
                 onOpenEditProfile();
               }}
               className="flex items-center gap-3.5 min-w-0 flex-1 text-left active:opacity-80 transition"
@@ -225,6 +233,7 @@ export function ProfileTab({
               transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => {
                 hapticTap();
+                playTap();
                 onOpenEditProfile();
               }}
               aria-label="Edit Profile"
@@ -367,7 +376,11 @@ export function ProfileTab({
                   type="button"
                   role="radio"
                   aria-checked={isSelected}
-                  onClick={() => onChangeTheme(option.id)}
+                  onClick={() => {
+                    hapticTap();
+                    playTap();
+                    onChangeTheme(option.id);
+                  }}
                   className={`min-h-9 rounded-[8px] px-2 text-[13px] font-semibold tracking-[-0.01em] transition active:scale-[0.98] ${
                     isSelected
                       ? 'bg-white dark:bg-[#636366] text-[#1C1C1E] dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
@@ -408,6 +421,7 @@ export function ProfileTab({
                     whileTap={{ scale: 0.88 }}
                     onClick={() => {
                       hapticTap();
+                      playTap();
                       onChangeAccentColor(preset.id);
                     }}
                     className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-full ${preset.swatchClass} shadow-sm transition ${
@@ -874,7 +888,11 @@ export function ProfileTab({
                       type="button"
                       role="radio"
                       aria-checked={isSelected}
-                      onClick={() => onChangeEnergyUnit(option.id)}
+                      onClick={() => {
+                        hapticTap();
+                        playTap();
+                        onChangeEnergyUnit(option.id);
+                      }}
                       className={`min-h-8 rounded-[7px] px-2 text-[13px] font-semibold tracking-[-0.01em] transition active:scale-[0.98] ${
                         isSelected
                           ? 'bg-white dark:bg-[#636366] text-[#1C1C1E] dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
@@ -886,6 +904,57 @@ export function ProfileTab({
                   );
                 })}
               </div>
+            </div>
+          </div>
+
+          {/* Sound Effects Toggle Row */}
+          <div className="px-4">
+            <div className="flex items-center justify-between gap-3 py-3 border-t border-gray-100 dark:border-[#38383A]">
+              <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                <div
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors ${
+                    soundEnabled
+                      ? 'bg-[#34C759]/12 dark:bg-[#30D158]/20 text-[#248A3D] dark:text-[#30D158]'
+                      : 'bg-black/[0.06] dark:bg-white/10 text-[#8E8E93] dark:text-[#98989D]'
+                  }`}
+                >
+                  {soundEnabled ? (
+                    <Volume2 className="h-[18px] w-[18px]" strokeWidth={1.9} />
+                  ) : (
+                    <VolumeX className="h-[18px] w-[18px]" strokeWidth={1.9} />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[15px] font-normal tracking-[-0.01em] text-[#1C1C1E] dark:text-white truncate leading-tight">
+                    Sound Effects
+                  </p>
+                  <p className="text-[12px] text-[#8E8E93] dark:text-[#98989D] truncate mt-0.5">
+                    {soundEnabled ? 'Subtle tactile UI sounds' : 'Muted'}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={soundEnabled}
+                aria-label="Toggle Sound Effects"
+                onClick={() => {
+                  hapticTap();
+                  onToggleSoundEnabled(!soundEnabled);
+                }}
+                className={`relative inline-flex h-[31px] w-[51px] shrink-0 items-center rounded-full p-[2px] transition-colors duration-200 focus:outline-none ${
+                  soundEnabled
+                    ? 'bg-[#34C759] dark:bg-[#30D158]'
+                    : 'bg-[#E9E9EA] dark:bg-[#39393D]'
+                }`}
+              >
+                <span
+                  className={`inline-block h-[27px] w-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.18)] transition-transform duration-200 ${
+                    soundEnabled ? 'translate-x-[20px]' : 'translate-x-0'
+                  }`}
+                />
+              </button>
             </div>
           </div>
 

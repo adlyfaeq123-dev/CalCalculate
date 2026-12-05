@@ -18,6 +18,7 @@ import {
   type InsightsReport,
 } from '../../utils/aiInsightsEngine';
 import { hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 
 interface AiInsightsCardProps {
   report: InsightsReport;
@@ -134,6 +135,7 @@ export function AiInsightsCard({
               transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => {
                 hapticTap();
+                playTap();
                 onCycleWeightGoal();
               }}
               aria-label={`Switch objective, currently ${goalLabel}`}
@@ -263,6 +265,7 @@ export function AiInsightsCard({
               transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => {
                 hapticTap();
+                playTap();
                 onRefresh();
               }}
               className="shrink-0 inline-flex items-center gap-1.5 min-h-8 px-3 rounded-full bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[12px] font-semibold text-[#007AFF] dark:text-[#0A84FF] hover:bg-[#007AFF]/18 dark:hover:bg-[#0A84FF]/28 disabled:opacity-40 disabled:pointer-events-none transition-colors"

@@ -7,6 +7,7 @@ import {
   type EnergyUnit,
 } from '../../utils/energyUtils';
 import { hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 import { AnimatedNumber } from '../ui/AnimatedNumber';
 import { CalorieRing } from './CalorieRing';
 
@@ -156,6 +157,7 @@ export function CalorieSummaryCard({
               type="button"
               onClick={() => {
                 hapticTap();
+                playTap();
                 onToggleEnergyUnit();
               }}
               aria-label={`Toggle energy unit, currently ${energyUnit}`}
@@ -180,6 +182,7 @@ export function CalorieSummaryCard({
               type="button"
               onClick={() => {
                 hapticTap();
+                playTap();
                 onToggleEnergyUnit();
               }}
               aria-label={`Toggle energy unit, currently ${energyUnit}`}
@@ -196,6 +199,7 @@ export function CalorieSummaryCard({
               transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => {
                 hapticTap();
+                playTap();
                 onEditGoal();
               }}
               aria-label={`Edit Daily Goal, currently ${formatEnergy(summary.goal, energyUnit)}`}

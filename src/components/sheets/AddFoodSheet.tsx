@@ -28,6 +28,11 @@ import type {
 } from '../../types/nutrition';
 import { formatEnergy, type EnergyUnit } from '../../utils/energyUtils';
 import { hapticTap } from '../../utils/haptics';
+import {
+  playDelete,
+  playMealLogged,
+  playTap,
+} from '../../utils/soundEffects';
 import { MotionSheet } from '../ui/MotionSheet';
 import {
   AiQuickLogView,
@@ -251,6 +256,7 @@ export function AddFoodSheet({
   };
 
   const handleSelectCategory = (category: FoodCategoryFilter) => {
+    playTap();
     setActiveCategory(category);
     if (
       category === 'My Foods' ||
@@ -263,6 +269,7 @@ export function AddFoodSheet({
   };
 
   const handleSelectSource = (source: FoodSourceFilter) => {
+    playTap();
     setActiveSource(source);
     if (
       source !== 'All' &&
@@ -279,6 +286,7 @@ export function AddFoodSheet({
 
   const handleOpenAiQuickLog = () => {
     hapticTap();
+    playTap();
     if (!hasGeminiKey) {
       setAiGuardNotice((prev) => (prev === 'no-key' ? null : 'no-key'));
       return;
@@ -293,17 +301,24 @@ export function AddFoodSheet({
   };
 
   const handleConfirmAiEntries = (entries: ConfirmedAiLogEntry[]) => {
+    playMealLogged();
     onLogAiEntries(selectedMeal, entries);
     onClose();
   };
 
   const handleOpenCreateForm = (initialName = '') => {
+    playTap();
     setPrefillName(initialName.trim());
     setExpandedRowKey(null);
     setView('create');
   };
 
   const handleSaveCustomFood = (food: MyFCDFood, alsoLogToMeal: boolean) => {
+    if (alsoLogToMeal) {
+      playMealLogged();
+    } else {
+      playTap();
+    }
     onCreateCustomFood(food, alsoLogToMeal);
     if (alsoLogToMeal) {
       onClose();
@@ -323,6 +338,7 @@ export function AddFoodSheet({
     food: MyFCDFood,
     servingsToLog = 1
   ) => {
+    playMealLogged();
     onAddFood(selectedMeal, food, servingsToLog);
     setJustAddedRowKey(rowKey);
     if (checkTimerRef.current) window.clearTimeout(checkTimerRef.current);
@@ -343,12 +359,14 @@ export function AddFoodSheet({
     defaultServings = 1
   ) => {
     const servings = servingsByRow[rowKey] ?? defaultServings;
+    playMealLogged();
     onAddFood(selectedMeal, food, servings);
     setExpandedRowKey(null);
     onClose();
   };
 
   const handleToggleExpand = (rowKey: string, defaultServings = 1) => {
+    playTap();
     setExpandedRowKey((prev) => (prev === rowKey ? null : rowKey));
     setServingsByRow((prev) =>
       prev[rowKey] ? prev : { ...prev, [rowKey]: defaultServings }
@@ -356,6 +374,7 @@ export function AddFoodSheet({
   };
 
   const handleDeleteCustom = (food: MyFCDFood) => {
+    playDelete();
     onDeleteCustomFood(food.id);
     setExpandedRowKey(null);
     triggerToast(`Removed ${food.name} from My Foods`);

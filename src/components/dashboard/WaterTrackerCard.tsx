@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Droplets, Minus, Pencil, Plus } from 'lucide-react';
 import { hapticSuccess, hapticTap } from '../../utils/haptics';
+import {
+  playError,
+  playGoalReached,
+  playTap,
+  playWaterDrop,
+} from '../../utils/soundEffects';
 import { MAX_WATER_GOAL, MIN_WATER_GOAL } from '../../utils/storage';
 import { AnimatedNumber } from '../ui/AnimatedNumber';
 import { WaterBottleVisual } from './WaterBottleVisual';
@@ -70,12 +76,14 @@ export function WaterTrackerCard({
 
   const handleOpenEditor = () => {
     hapticTap();
+    playTap();
     setGoalInput(String(goalMl));
     setIsEditingGoal((prev) => !prev);
   };
 
   const handleStepGoal = (delta: number) => {
     hapticTap();
+    playTap();
     const base = Number.isFinite(parsedGoal) ? parsedGoal : goalMl;
     const next = Math.min(
       MAX_WATER_GOAL,
@@ -86,8 +94,12 @@ export function WaterTrackerCard({
 
   const handleSaveGoal = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!isGoalValid) return;
+    if (!isGoalValid) {
+      playError();
+      return;
+    }
     hapticTap();
+    playTap();
     onChangeGoal(parsedGoal);
     setIsEditingGoal(false);
   };
@@ -100,6 +112,7 @@ export function WaterTrackerCard({
 
     if (crossedGoal) {
       hapticSuccess();
+      playGoalReached();
       setCelebrating(true);
       if (celebrateTimerRef.current) {
         window.clearTimeout(celebrateTimerRef.current);
@@ -107,8 +120,12 @@ export function WaterTrackerCard({
       celebrateTimerRef.current = window.setTimeout(() => {
         setCelebrating(false);
       }, 900);
+    } else if (delta > 0) {
+      hapticTap();
+      playWaterDrop();
     } else {
       hapticTap();
+      playTap();
     }
 
     if (delta === 250 || delta === 500) {

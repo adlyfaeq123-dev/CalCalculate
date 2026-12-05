@@ -62,6 +62,7 @@ export interface CloudSyncPayload {
   waterGoal: number;
   energyUnit: EnergyUnit;
   accentColor: AppAccentColor;
+  soundEnabled: boolean;
   userProfile: UserProfile;
   calculatorProfile: CalculatorProfile;
   favoriteFoodIds: string[];
@@ -77,6 +78,7 @@ export interface PulledCloudState {
   waterGoal: number | null;
   energyUnit: EnergyUnit | null;
   accentColor: AppAccentColor | null;
+  soundEnabled: boolean | null;
   userProfile: UserProfile | null;
   calculatorProfile: CalculatorProfile | null;
   favoriteFoodIds: string[];
@@ -641,6 +643,15 @@ export async function pullFromCloud(
       ? (data.accentColor as AppAccentColor)
       : null;
 
+  const soundEnabled =
+    typeof data.soundEnabled === 'boolean'
+      ? data.soundEnabled
+      : data.soundEnabled === 'true'
+        ? true
+        : data.soundEnabled === 'false'
+          ? false
+          : null;
+
   return {
     mealsByDate: normalizePulledMeals(data.mealsByDate),
     waterByDate: normalizePulledWater(data.waterByDate),
@@ -650,6 +661,7 @@ export async function pullFromCloud(
     waterGoal,
     energyUnit,
     accentColor,
+    soundEnabled,
     userProfile:
       typeof data.userProfile === 'object' && data.userProfile !== null
         ? normalizeUserProfile(data.userProfile)

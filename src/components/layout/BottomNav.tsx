@@ -3,6 +3,7 @@ import { BarChart3, BookOpen, Heart, Plus, User } from 'lucide-react';
 import type { ComponentType } from 'react';
 import type { TabId } from '../../types/nutrition';
 import { hapticLight, hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 
 interface BottomNavProps {
   activeTab: TabId;
@@ -43,6 +44,7 @@ export function BottomNav({
         transition={{ type: 'spring', stiffness: 450, damping: 28 }}
         onClick={() => {
           hapticLight();
+          playTap();
           onSelectTab(item.id);
         }}
         aria-current={isActive ? 'page' : undefined}
@@ -93,6 +95,7 @@ export function BottomNav({
                 transition={{ type: 'spring', stiffness: 450, damping: 24 }}
                 onClick={() => {
                   hapticTap();
+                  playTap();
                   onOpenAddFood();
                 }}
                 aria-label="Add food"

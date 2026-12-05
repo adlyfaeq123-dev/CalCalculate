@@ -6,6 +6,7 @@ import {
   type EnergyUnit,
 } from '../../utils/energyUtils';
 import { hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 import type { DailyProgressPoint } from '../../utils/progress';
 import { AnimatedNumber } from '../ui/AnimatedNumber';
 
@@ -53,6 +54,7 @@ export function WeeklyCalorieChart({
 
   const handleToggleBar = (dateKey: string) => {
     hapticTap();
+    playTap();
     setSelectedDateKey((prev) => (prev === dateKey ? null : dateKey));
   };
 

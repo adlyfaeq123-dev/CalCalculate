@@ -8,6 +8,7 @@ import {
   type EnergyUnit,
 } from '../../utils/energyUtils';
 import { hapticSuccess, hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 
 interface FoodSearchRowProps {
   food: MyFCDFood;
@@ -90,11 +91,19 @@ export function FoodSearchRow({
 
   const handleDecrement = () => {
     const next = Math.max(0.5, Math.round((servings - 0.5) * 2) / 2);
+    if (next !== servings) {
+      hapticTap();
+      playTap();
+    }
     onChangeServings(next);
   };
 
   const handleIncrement = () => {
     const next = Math.min(10, Math.round((servings + 0.5) * 2) / 2);
+    if (next !== servings) {
+      hapticTap();
+      playTap();
+    }
     onChangeServings(next);
   };
 
@@ -113,6 +122,7 @@ export function FoodSearchRow({
             onClick={(event) => {
               event.stopPropagation();
               hapticTap();
+              playTap();
               onToggleFavorite();
             }}
             aria-pressed={isFavorite}
@@ -281,7 +291,11 @@ export function FoodSearchRow({
                     <button
                       key={preset}
                       type="button"
-                      onClick={() => onChangeServings(preset)}
+                      onClick={() => {
+                        hapticTap();
+                        playTap();
+                        onChangeServings(preset);
+                      }}
                       className={`min-h-9 rounded-[9px] text-[13px] font-semibold tabular-nums active:scale-[0.97] transition ${
                         isActive
                           ? 'bg-white dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF] border border-[#007AFF]/30 dark:border-[#0A84FF]/40 shadow-[0_1px_2px_rgba(0,0,0,0.05)]'

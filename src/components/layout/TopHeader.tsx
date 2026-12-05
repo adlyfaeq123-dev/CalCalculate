@@ -19,6 +19,7 @@ import type { TabId, UserProfile } from '../../types/nutrition';
 import type { SummaryViewMode } from '../../utils/storage';
 import { formatDateHeaderMeta } from '../../utils/dateUtils';
 import { hapticLight, hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 import { getTimeOfDayGreeting } from '../../utils/profileUtils';
 import { UserAvatar } from '../ui/UserAvatar';
 
@@ -94,6 +95,7 @@ export function TopHeader({
 
   const handleOpenDatePicker = () => {
     hapticLight();
+    playTap();
     const input = dateInputRef.current;
     if (!input) return;
     if (typeof input.showPicker === 'function') {
@@ -169,6 +171,7 @@ export function TopHeader({
                   transition={SPRING_TAP}
                   onClick={() => {
                     hapticLight();
+                    playTap();
                     onJumpToToday();
                   }}
                   aria-label="Jump to Today"
@@ -186,6 +189,7 @@ export function TopHeader({
                 transition={SPRING_TAP}
                 onClick={() => {
                   hapticTap();
+                  playTap();
                   onOpenCloudSync();
                 }}
                 aria-label={`Cloud sync: ${syncStatus} (tap to open settings)`}
@@ -233,6 +237,7 @@ export function TopHeader({
                 transition={SPRING_TAP}
                 onClick={() => {
                   hapticTap();
+                  playTap();
                   onToggleSummaryViewMode();
                 }}
                 aria-label={
@@ -269,6 +274,7 @@ export function TopHeader({
               transition={SPRING_TAP}
               onClick={() => {
                 hapticTap();
+                playTap();
                 onCycleTheme();
               }}
               aria-label={themeTooltip}
@@ -298,6 +304,7 @@ export function TopHeader({
               transition={SPRING_TAP}
               onClick={() => {
                 hapticLight();
+                playTap();
                 onOpenProfile();
               }}
               aria-label={`Open profile for ${userProfile.displayName}`}
@@ -317,6 +324,7 @@ export function TopHeader({
               transition={SPRING_TAP}
               onClick={() => {
                 hapticLight();
+                playTap();
                 onPreviousDay();
               }}
               aria-label="Previous day"
@@ -391,6 +399,7 @@ export function TopHeader({
               onClick={() => {
                 if (!canGoNext) return;
                 hapticLight();
+                playTap();
                 onNextDay();
               }}
               disabled={!canGoNext}

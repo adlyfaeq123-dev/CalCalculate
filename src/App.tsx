@@ -108,6 +108,14 @@ import {
   type EnergyUnit,
 } from './utils/energyUtils';
 import { hapticSuccess, hapticTap } from './utils/haptics';
+import {
+  loadStoredSoundEnabled,
+  playGoalReached,
+  playMealLogged,
+  playTap,
+  playWaterDrop,
+  saveSoundEnabled,
+} from './utils/soundEffects';
 import { DEFAULT_USER_PROFILE } from './utils/profileUtils';
 import { buildWeeklyProgressSummary } from './utils/progress';
 import {
@@ -241,6 +249,9 @@ export default function App() {
   const [summaryViewMode, setSummaryViewMode] = useState<SummaryViewMode>(() =>
     loadStoredSummaryViewMode('widget')
   );
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() =>
+    loadStoredSoundEnabled(true)
+  );
   const [userProfile, setUserProfile] = useState<UserProfile>(() =>
     loadStoredUserProfile(DEFAULT_USER_PROFILE)
   );
@@ -350,6 +361,10 @@ export default function App() {
   }, [summaryViewMode]);
 
   useEffect(() => {
+    saveSoundEnabled(soundEnabled);
+  }, [soundEnabled]);
+
+  useEffect(() => {
     saveUserProfile(userProfile);
   }, [userProfile]);
 
@@ -375,6 +390,10 @@ export default function App() {
       if (pulled.accentColor !== null) {
         setAccentColor(pulled.accentColor);
       }
+      if (pulled.soundEnabled !== null) {
+        saveSoundEnabled(pulled.soundEnabled);
+        setSoundEnabled(pulled.soundEnabled);
+      }
       if (pulled.userProfile !== null) {
         setUserProfile(pulled.userProfile);
       }
@@ -397,6 +416,7 @@ export default function App() {
       waterGoal,
       energyUnit,
       accentColor,
+      soundEnabled,
       userProfile,
       calculatorProfile,
       favoriteFoodIds,
@@ -411,6 +431,7 @@ export default function App() {
       waterGoal,
       energyUnit,
       accentColor,
+      soundEnabled,
       userProfile,
       calculatorProfile,
       favoriteFoodIds,
@@ -644,6 +665,14 @@ export default function App() {
       summaryViewMode === 'widget' ? 'classic' : 'widget';
     setSummaryViewMode(nextMode);
     showQuickToast({ kind: 'summaryView', viewMode: nextMode });
+  };
+
+  const handleToggleSoundEnabled = (enabled: boolean) => {
+    saveSoundEnabled(enabled);
+    setSoundEnabled(enabled);
+    if (enabled) {
+      playTap();
+    }
   };
 
   const handleToggleEnergyUnit = () => {
@@ -880,6 +909,7 @@ export default function App() {
     });
 
     hapticSuccess();
+    playMealLogged();
     triggerRecentlyAddedFlash(allNewIds);
 
     const sourceLabel = dateMeta.isToday ? 'Yesterday' : 'Previous Day';
@@ -980,11 +1010,25 @@ export default function App() {
 
   const handleSaveWeight = (dateKey: string, weightKg: number) => {
     const rounded = roundWeightKg(weightKg);
+    const otherWeights = Object.entries(weightByDate)
+      .filter(([k]) => k !== dateKey)
+      .map(([, val]) => val);
+    const isNewWeightMilestone =
+      otherWeights.length >= 2 &&
+      ((activeWeightGoal === 'lose' && rounded < Math.min(...otherWeights)) ||
+        (activeWeightGoal === 'gain' && rounded > Math.max(...otherWeights)));
+
     const nextMap: WeightByDate = {
       ...weightByDate,
       [dateKey]: rounded,
     };
     setWeightByDate(nextMap);
+
+    if (isNewWeightMilestone) {
+      playGoalReached();
+    } else {
+      playMealLogged();
+    }
 
     // Auto-sync Profile weight & BMI whenever the new log is Today or the latest logged date
     const latest = getLatestWeightEntry(nextMap);
@@ -1042,13 +1086,19 @@ export default function App() {
 
       setActiveTab('summary');
       setSelectedDate(latestToday);
-      setWaterByDate((prev) => ({
-        ...prev,
-        [latestToday]: Math.min(
-          MAX_DAILY_WATER,
-          (prev[latestToday] ?? 0) + amountMl
-        ),
-      }));
+      setWaterByDate((prev) => {
+        const before = prev[latestToday] ?? 0;
+        const after = Math.min(MAX_DAILY_WATER, before + amountMl);
+        if (before < waterGoal && after >= waterGoal) {
+          playGoalReached();
+        } else {
+          playWaterDrop();
+        }
+        return {
+          ...prev,
+          [latestToday]: after,
+        };
+      });
       hapticSuccess();
       setMealToast({ message: `+${amountMl} ml logged` });
       if (mealToastTimerRef.current) {
@@ -1501,6 +1551,7 @@ export default function App() {
             databaseStats={databaseStats}
             theme={theme}
             accentColor={accentColor}
+            soundEnabled={soundEnabled}
             syncConfig={cloudSync.syncConfig}
             syncStatus={cloudSync.syncStatus}
             isCloudConnected={cloudSync.isConnected}
@@ -1509,6 +1560,7 @@ export default function App() {
             onChangeTheme={setTheme}
             onChangeAccentColor={setAccentColor}
             onChangeEnergyUnit={setEnergyUnit}
+            onToggleSoundEnabled={handleToggleSoundEnabled}
             onEditGoalManual={() => handleOpenGoalSheet('manual')}
             onOpenCalculator={() => handleOpenGoalSheet('calculate')}
             onOpenImportFoods={() => setIsImportSheetOpen(true)}

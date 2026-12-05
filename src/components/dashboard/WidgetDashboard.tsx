@@ -9,6 +9,11 @@ import {
   type EnergyUnit,
 } from '../../utils/energyUtils';
 import { hapticSuccess, hapticTap } from '../../utils/haptics';
+import {
+  playGoalReached,
+  playTap,
+  playWaterDrop,
+} from '../../utils/soundEffects';
 import { MIN_WATER_GOAL } from '../../utils/storage';
 import { AnimatedNumber } from '../ui/AnimatedNumber';
 import { WaterBottleVisual } from './WaterBottleVisual';
@@ -147,6 +152,7 @@ export function WidgetDashboard({
 
     if (crossedGoal) {
       hapticSuccess();
+      playGoalReached();
       setCelebratingWater(true);
       if (celebrateTimerRef.current) {
         window.clearTimeout(celebrateTimerRef.current);
@@ -156,6 +162,7 @@ export function WidgetDashboard({
       }, 900);
     } else {
       hapticTap();
+      playWaterDrop();
     }
 
     setBubbleBurstKey((k) => k + 1);
@@ -222,6 +229,7 @@ export function WidgetDashboard({
             type="button"
             onClick={() => {
               hapticTap();
+              playTap();
               onOpenFoodLogger();
             }}
             aria-label={`Open Food Logger. ${
@@ -253,6 +261,7 @@ export function WidgetDashboard({
               onClick={(event) => {
                 event.stopPropagation();
                 hapticTap();
+                playTap();
                 onEditCalorieGoal();
               }}
               aria-label={`Edit daily calorie goal, currently ${formatEnergy(summary.goal, energyUnit)}`}

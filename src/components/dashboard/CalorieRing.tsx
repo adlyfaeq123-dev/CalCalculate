@@ -7,6 +7,7 @@ import {
   type EnergyUnit,
 } from '../../utils/energyUtils';
 import { hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 import { AnimatedNumber } from '../ui/AnimatedNumber';
 
 interface CalorieRingProps {
@@ -145,6 +146,7 @@ export function CalorieRing({
             transition={{ type: 'spring', stiffness: 450, damping: 28 }}
             onClick={() => {
               hapticTap();
+              playTap();
               onToggleEnergyUnit();
             }}
             aria-label={`Switch energy unit from ${energyUnit} to ${energyUnit === 'kcal' ? 'kJ' : 'kcal'}`}

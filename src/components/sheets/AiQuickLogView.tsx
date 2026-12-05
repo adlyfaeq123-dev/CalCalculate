@@ -26,6 +26,7 @@ import {
   type EnergyUnit,
 } from '../../utils/energyUtils';
 import { hapticLight, hapticSuccess, hapticTap } from '../../utils/haptics';
+import { playError, playTap } from '../../utils/soundEffects';
 
 export interface ConfirmedAiLogEntry {
   food: MyFCDFood;
@@ -106,7 +107,9 @@ export function AiQuickLogView({
       const compressed = await compressMealImage(file);
       setPhoto(compressed);
       hapticLight();
+      playTap();
     } catch (err) {
+      playError();
       setErrorMessage(
         err instanceof Error ? err.message : 'Could not process meal photo.'
       );
@@ -117,6 +120,7 @@ export function AiQuickLogView({
 
   const handleClearPhoto = () => {
     hapticLight();
+    playTap();
     setPhoto(null);
   };
 
@@ -125,6 +129,7 @@ export function AiQuickLogView({
     if (!canEstimate) return;
 
     hapticTap();
+    playTap();
     setErrorMessage(null);
     setIsEstimating(true);
     try {
@@ -141,7 +146,9 @@ export function AiQuickLogView({
       }
       setMultipliers(initialMultipliers);
       hapticSuccess();
+      playTap();
     } catch (err) {
+      playError();
       setErrorMessage(
         err instanceof Error ? err.message : 'Failed to estimate meal.'
       );
@@ -152,6 +159,7 @@ export function AiQuickLogView({
 
   const handleToggleItem = (id: string) => {
     hapticLight();
+    playTap();
     setCheckedIds((prev) => {
       const next = new Set(prev);
       if (next.has(id)) {
@@ -165,6 +173,7 @@ export function AiQuickLogView({
 
   const handleSetMultiplier = (id: string, mult: number) => {
     hapticLight();
+    playTap();
     setMultipliers((prev) => ({ ...prev, [id]: mult }));
     // Ensure item is checked when user explicitly adjusts its portion
     setCheckedIds((prev) => {

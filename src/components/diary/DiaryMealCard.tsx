@@ -29,6 +29,7 @@ import {
   type EnergyUnit,
 } from '../../utils/energyUtils';
 import { hapticTap } from '../../utils/haptics';
+import { playDelete, playTap } from '../../utils/soundEffects';
 
 interface DiaryMealCardProps {
   meal: MealSection;
@@ -165,6 +166,7 @@ export function DiaryMealCard({
 
   const handleToggleItem = (id: string) => {
     hapticTap();
+    playTap();
     setExpandedItemId((prev) => (prev === id ? null : id));
   };
 
@@ -175,6 +177,7 @@ export function DiaryMealCard({
     );
     if (next === item.servings) return;
     hapticTap();
+    playTap();
     onUpdateServings(meal.type, item.id, next);
   };
 
@@ -262,6 +265,7 @@ export function DiaryMealCard({
               transition={{ type: 'spring', stiffness: 450, damping: 26 }}
               onClick={() => {
                 hapticTap();
+                playTap();
                 onAddFood(meal.type);
               }}
               aria-label={`Add food to ${meal.label}`}
@@ -425,6 +429,7 @@ export function DiaryMealCard({
                                           onClick={() => {
                                             if (item.servings === preset) return;
                                             hapticTap();
+                                            playTap();
                                             onUpdateServings(
                                               meal.type,
                                               item.id,
@@ -448,6 +453,7 @@ export function DiaryMealCard({
                                     whileTap={{ scale: 0.92 }}
                                     onClick={() => {
                                       hapticTap();
+                                      playDelete();
                                       setExpandedItemId(null);
                                       onRemoveFood(meal.type, item.id);
                                     }}
@@ -478,6 +484,7 @@ export function DiaryMealCard({
               type="button"
               onClick={() => {
                 hapticTap();
+                playTap();
                 onAddFood(meal.type);
               }}
               className="w-full min-h-11 flex items-center justify-between text-left text-[14px] text-[#8E8E93] dark:text-[#98989D] hover:text-[#007AFF] dark:hover:text-[#0A84FF] active:scale-[0.98] transition"
