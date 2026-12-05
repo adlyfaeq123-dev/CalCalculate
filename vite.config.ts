@@ -89,6 +89,60 @@ export default defineConfig({
             purpose: 'maskable',
           },
         ],
+        shortcuts: [
+          {
+            name: '+250 ml Water',
+            short_name: '+250 ml',
+            description: 'Log 250 ml of water right away',
+            url: '/?action=add-water&ml=250',
+            icons: [
+              {
+                src: '/pwa-192x192.png',
+                sizes: '192x192',
+                type: 'image/png',
+              },
+            ],
+          },
+          {
+            name: 'Log Meal',
+            short_name: 'Log Meal',
+            description: 'Open the Food Logger to log a meal',
+            url: '/?action=log-meal',
+            icons: [
+              {
+                src: '/pwa-192x192.png',
+                sizes: '192x192',
+                type: 'image/png',
+              },
+            ],
+          },
+          {
+            name: 'AI Quick-Log',
+            short_name: 'AI Log',
+            description: 'Estimate calories from a photo or description',
+            url: '/?action=ai-log',
+            icons: [
+              {
+                src: '/pwa-192x192.png',
+                sizes: '192x192',
+                type: 'image/png',
+              },
+            ],
+          },
+          {
+            name: 'Log Weight',
+            short_name: 'Weight',
+            description: 'Log your daily body weight',
+            url: '/?action=log-weight',
+            icons: [
+              {
+                src: '/pwa-192x192.png',
+                sizes: '192x192',
+                type: 'image/png',
+              },
+            ],
+          },
+        ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],

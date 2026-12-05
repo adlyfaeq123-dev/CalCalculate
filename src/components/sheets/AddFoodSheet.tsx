@@ -36,8 +36,11 @@ import {
 import { CustomFoodForm } from './CustomFoodForm';
 import { FoodSearchRow } from './FoodSearchRow';
 
+export type AddFoodSheetView = 'search' | 'create' | 'ai';
+
 interface AddFoodSheetProps {
   isOpen: boolean;
+  initialView?: AddFoodSheetView;
   selectedMeal: MealType;
   dateLabel?: string;
   energyUnit: EnergyUnit;
@@ -57,7 +60,7 @@ interface AddFoodSheetProps {
   onClose: () => void;
 }
 
-type SheetView = 'search' | 'create' | 'ai';
+type SheetView = AddFoodSheetView;
 
 const COMPACT_SECTION_LIMIT = 5;
 
@@ -85,6 +88,7 @@ const SOURCE_CHIPS: { id: FoodSourceFilter; label: string }[] = [
 
 export function AddFoodSheet({
   isOpen,
+  initialView = 'search',
   selectedMeal,
   dateLabel,
   energyUnit,
@@ -141,11 +145,13 @@ export function AddFoodSheet({
       return;
     }
 
+    setView(initialView);
+
     return () => {
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
       if (checkTimerRef.current) window.clearTimeout(checkTimerRef.current);
     };
-  }, [isOpen]);
+  }, [isOpen, initialView]);
 
   const unifiedFoods = useMemo(
     () => getUnifiedFoodList(customFoods, importedFoods),

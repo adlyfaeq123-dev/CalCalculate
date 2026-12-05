@@ -8,7 +8,10 @@ import { WaterTrackerCard } from './components/dashboard/WaterTrackerCard';
 import { BottomNav } from './components/layout/BottomNav';
 import { MobileShell } from './components/layout/MobileShell';
 import { TopHeader } from './components/layout/TopHeader';
-import { AddFoodSheet } from './components/sheets/AddFoodSheet';
+import {
+  AddFoodSheet,
+  type AddFoodSheetView,
+} from './components/sheets/AddFoodSheet';
 import { AiCoachSheet } from './components/sheets/AiCoachSheet';
 import type { ConfirmedAiLogEntry } from './components/sheets/AiQuickLogView';
 import { AppleHealthSheet } from './components/sheets/AppleHealthSheet';
@@ -186,6 +189,7 @@ export default function App() {
   } | null>(null);
   const recentLogTimerRef = useRef<number | null>(null);
   const mealToastTimerRef = useRef<number | null>(null);
+  const handledDeepLinkRef = useRef<boolean>(false);
   const [mealsByDate, setMealsByDate] = useState<MealsByDate>(() =>
     loadStoredMealsByDate(createInitialMealsByDate(todayDate))
   );
@@ -229,6 +233,8 @@ export default function App() {
     () => loadStoredCalculatorProfile(DEFAULT_CALCULATOR_PROFILE)
   );
   const [isAddSheetOpen, setIsAddSheetOpen] = useState<boolean>(false);
+  const [addSheetInitialView, setAddSheetInitialView] =
+    useState<AddFoodSheetView>('search');
   const [isEditGoalOpen, setIsEditGoalOpen] = useState<boolean>(false);
   const [isEditProfileOpen, setIsEditProfileOpen] = useState<boolean>(false);
   const [isImportSheetOpen, setIsImportSheetOpen] = useState<boolean>(false);
@@ -640,11 +646,13 @@ export default function App() {
 
   const handleOpenAddForMeal = (mealType: MealType) => {
     setSelectedMeal(mealType);
+    setAddSheetInitialView('search');
     setIsAddSheetOpen(true);
   };
 
   const handleOpenQuickAdd = () => {
     setSelectedMeal(getDefaultMealForTimeOfDay());
+    setAddSheetInitialView('search');
     setIsAddSheetOpen(true);
   };
 
@@ -984,6 +992,69 @@ export default function App() {
     showMealToast('Weight entry deleted');
   };
 
+  // Handle native PWA Home Screen Icon Shortcut deep-links cleanly on mount
+  useEffect(() => {
+    if (typeof window === 'undefined' || handledDeepLinkRef.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const action = params.get('action');
+    if (!action) return;
+
+    handledDeepLinkRef.current = true;
+    // Clean URL immediately so refreshes never double-trigger the shortcut action
+    window.history.replaceState({}, '', '/');
+
+    const latestToday = getTodayDateKey();
+
+    if (action === 'add-water') {
+      const parsedMl = Number.parseInt(params.get('ml') ?? '250', 10);
+      const amountMl =
+        Number.isFinite(parsedMl) && parsedMl > 0
+          ? Math.min(2000, Math.max(50, parsedMl))
+          : 250;
+
+      setActiveTab('summary');
+      setSelectedDate(latestToday);
+      setWaterByDate((prev) => ({
+        ...prev,
+        [latestToday]: Math.min(
+          MAX_DAILY_WATER,
+          (prev[latestToday] ?? 0) + amountMl
+        ),
+      }));
+      hapticSuccess();
+      setMealToast({ message: `+${amountMl} ml logged` });
+      if (mealToastTimerRef.current) {
+        window.clearTimeout(mealToastTimerRef.current);
+      }
+      mealToastTimerRef.current = window.setTimeout(() => {
+        setMealToast(null);
+      }, 2400);
+      return;
+    }
+
+    if (action === 'log-meal') {
+      setSelectedDate(latestToday);
+      setSelectedMeal(getDefaultMealForTimeOfDay());
+      setAddSheetInitialView('search');
+      setIsAddSheetOpen(true);
+      return;
+    }
+
+    if (action === 'ai-log') {
+      setSelectedDate(latestToday);
+      setSelectedMeal(getDefaultMealForTimeOfDay());
+      setAddSheetInitialView('ai');
+      setIsAddSheetOpen(true);
+      return;
+    }
+
+    if (action === 'log-weight') {
+      setActiveTab('progress');
+      setLogWeightInitialDate(latestToday);
+      setIsLogWeightOpen(true);
+    }
+  }, []);
+
   const handleRemoveFood = (mealType: MealType, logId: string) => {
     setMealsByDate((prev) => {
       const existingDay = prev[selectedDate];
@@ -1034,6 +1105,7 @@ export default function App() {
         <>
           <AddFoodSheet
             isOpen={isAddSheetOpen}
+            initialView={addSheetInitialView}
             selectedMeal={selectedMeal}
             dateLabel={dateMeta.isToday ? undefined : dateMeta.switcherLabel}
             energyUnit={energyUnit}
