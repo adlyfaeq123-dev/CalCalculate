@@ -6,6 +6,8 @@ import {
   ChevronRight,
   Cloud,
   CloudOff,
+  LayoutGrid,
+  Maximize2,
   Monitor,
   Moon,
   Sun,
@@ -14,6 +16,7 @@ import {
 import type { ThemePreference } from '../../hooks/useTheme';
 import type { CloudSyncStatus } from '../../services/googleSheetsSync';
 import type { TabId, UserProfile } from '../../types/nutrition';
+import type { SummaryViewMode } from '../../utils/storage';
 import { formatDateHeaderMeta } from '../../utils/dateUtils';
 import { hapticLight, hapticTap } from '../../utils/haptics';
 import { getTimeOfDayGreeting } from '../../utils/profileUtils';
@@ -26,11 +29,13 @@ interface TopHeaderProps {
   dateDirection: number;
   progressRangeLabel: string;
   theme: ThemePreference;
+  summaryViewMode: SummaryViewMode;
   userProfile: UserProfile;
   isOnline: boolean;
   isCloudConnected: boolean;
   syncStatus: CloudSyncStatus;
   onCycleTheme: () => void;
+  onToggleSummaryViewMode: () => void;
   onOpenCloudSync: () => void;
   onPreviousDay: () => void;
   onNextDay: () => void;
@@ -61,11 +66,13 @@ export function TopHeader({
   dateDirection,
   progressRangeLabel,
   theme,
+  summaryViewMode,
   userProfile,
   isOnline,
   isCloudConnected,
   syncStatus,
   onCycleTheme,
+  onToggleSummaryViewMode,
   onOpenCloudSync,
   onPreviousDay,
   onNextDay,
@@ -219,6 +226,43 @@ export function TopHeader({
               </motion.button>
             )}
 
+            {activeTab === 'summary' && (
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                transition={SPRING_TAP}
+                onClick={() => {
+                  hapticTap();
+                  onToggleSummaryViewMode();
+                }}
+                aria-label={
+                  summaryViewMode === 'widget'
+                    ? 'Switch to Classic full-width Summary view'
+                    : 'Switch to compact iOS Widget Dashboard view'
+                }
+                title={
+                  summaryViewMode === 'widget'
+                    ? 'Classic View'
+                    : 'Widget View'
+                }
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/75 dark:bg-[#2C2C2E]/85 border border-white/80 dark:border-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md text-[#1C1C1E] dark:text-white transition-all">
+                  {summaryViewMode === 'widget' ? (
+                    <Maximize2
+                      className="h-[16px] w-[16px] accent-text"
+                      strokeWidth={2.1}
+                    />
+                  ) : (
+                    <LayoutGrid
+                      className="h-[17px] w-[17px] accent-text"
+                      strokeWidth={2.1}
+                    />
+                  )}
+                </span>
+              </motion.button>
+            )}
+
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
@@ -229,7 +273,7 @@ export function TopHeader({
               }}
               aria-label={themeTooltip}
               title={themeTooltip}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/75 dark:bg-[#2C2C2E]/85 border border-white/80 dark:border-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md text-[#1C1C1E] dark:text-white transition-all">
                 {theme === 'light' ? (

@@ -1,10 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
-import { CheckCircle2, Monitor, Moon, Scale, Sun } from 'lucide-react';
+import {
+  CheckCircle2,
+  LayoutGrid,
+  Maximize2,
+  Monitor,
+  Moon,
+  Scale,
+  Sun,
+} from 'lucide-react';
 import { CalorieSummaryCard } from './components/dashboard/CalorieSummaryCard';
 import { DailyInsightPill } from './components/dashboard/DailyInsightPill';
 import { MealsOverview } from './components/dashboard/MealsOverview';
 import { WaterTrackerCard } from './components/dashboard/WaterTrackerCard';
+import { WidgetDashboard } from './components/dashboard/WidgetDashboard';
 import { BottomNav } from './components/layout/BottomNav';
 import { MobileShell } from './components/layout/MobileShell';
 import { TopHeader } from './components/layout/TopHeader';
@@ -113,6 +122,7 @@ import {
   loadStoredImportedFoods,
   loadStoredMealsByDate,
   loadStoredRecentFoods,
+  loadStoredSummaryViewMode,
   loadStoredUserProfile,
   loadStoredWaterByDate,
   loadStoredWaterGoal,
@@ -129,10 +139,12 @@ import {
   saveImportedFoods,
   saveMealsByDate,
   saveRecentFoods,
+  saveSummaryViewMode,
   saveUserProfile,
   saveWaterByDate,
   saveWaterGoal,
   saveWeightByDate,
+  type SummaryViewMode,
 } from './utils/storage';
 import { formatWeightKg, getLatestWeightEntry } from './utils/weightUtils';
 
@@ -226,6 +238,9 @@ export default function App() {
   const [accentColor, setAccentColor] = useState<AppAccentColor>(() =>
     loadStoredAccentColor('blue')
   );
+  const [summaryViewMode, setSummaryViewMode] = useState<SummaryViewMode>(() =>
+    loadStoredSummaryViewMode('widget')
+  );
   const [userProfile, setUserProfile] = useState<UserProfile>(() =>
     loadStoredUserProfile(DEFAULT_USER_PROFILE)
   );
@@ -263,9 +278,10 @@ export default function App() {
     getDefaultMealForTimeOfDay()
   );
   const [quickToast, setQuickToast] = useState<{
-    kind: 'theme' | 'unit';
+    kind: 'theme' | 'unit' | 'summaryView';
     themeMode?: ThemePreference;
     unit?: EnergyUnit;
+    viewMode?: SummaryViewMode;
     visible: boolean;
   } | null>(null);
   const toastFadeTimerRef = useRef<number | null>(null);
@@ -328,6 +344,10 @@ export default function App() {
     saveAccentColor(accentColor);
     applyAccentToDocument(accentColor, resolvedTheme === 'dark');
   }, [accentColor, resolvedTheme]);
+
+  useEffect(() => {
+    saveSummaryViewMode(summaryViewMode);
+  }, [summaryViewMode]);
 
   useEffect(() => {
     saveUserProfile(userProfile);
@@ -595,6 +615,7 @@ export default function App() {
     next:
       | { kind: 'theme'; themeMode: ThemePreference }
       | { kind: 'unit'; unit: EnergyUnit }
+      | { kind: 'summaryView'; viewMode: SummaryViewMode }
   ) => {
     setQuickToast({ ...next, visible: true });
 
@@ -616,6 +637,13 @@ export default function App() {
     const nextMode = getNextTheme(theme);
     setTheme(nextMode);
     showQuickToast({ kind: 'theme', themeMode: nextMode });
+  };
+
+  const handleToggleSummaryViewMode = () => {
+    const nextMode: SummaryViewMode =
+      summaryViewMode === 'widget' ? 'classic' : 'widget';
+    setSummaryViewMode(nextMode);
+    showQuickToast({ kind: 'summaryView', viewMode: nextMode });
   };
 
   const handleToggleEnergyUnit = () => {
@@ -1081,11 +1109,13 @@ export default function App() {
             dateDirection={dateDirection}
             progressRangeLabel={weeklyProgress.rangeLabel}
             theme={theme}
+            summaryViewMode={summaryViewMode}
             userProfile={userProfile}
             isOnline={isOnline}
-          isCloudConnected={cloudSync.isConnected}
-          syncStatus={cloudSync.syncStatus}
-          onCycleTheme={handleCycleTheme}
+            isCloudConnected={cloudSync.isConnected}
+            syncStatus={cloudSync.syncStatus}
+            onCycleTheme={handleCycleTheme}
+            onToggleSummaryViewMode={handleToggleSummaryViewMode}
           onOpenCloudSync={() => setIsCloudSyncOpen(true)}
           onPreviousDay={handlePreviousDay}
           onNextDay={handleNextDay}
@@ -1229,6 +1259,25 @@ export default function App() {
                     />
                     <span>Energy Unit: {quickToast.unit}</span>
                   </>
+                ) : quickToast.kind === 'summaryView' ? (
+                  <>
+                    {quickToast.viewMode === 'widget' ? (
+                      <LayoutGrid
+                        className="h-4 w-4 accent-text shrink-0"
+                        strokeWidth={2.1}
+                      />
+                    ) : (
+                      <Maximize2
+                        className="h-4 w-4 accent-text shrink-0"
+                        strokeWidth={2.1}
+                      />
+                    )}
+                    <span>
+                      {quickToast.viewMode === 'widget'
+                        ? 'Widget Dashboard'
+                        : 'Classic View'}
+                    </span>
+                  </>
                 ) : (
                   <>
                     {quickToast.themeMode === 'light' ? (
@@ -1311,18 +1360,49 @@ export default function App() {
             transition={{ type: 'spring', stiffness: 380, damping: 32 }}
             className="space-y-5"
           >
-            <CalorieSummaryCard
-              summary={summary}
-              energyUnit={energyUnit}
-              onEditGoal={() => handleOpenGoalSheet('manual')}
-              onToggleEnergyUnit={handleToggleEnergyUnit}
-            />
-            <WaterTrackerCard
-              currentMl={currentWaterMl}
-              goalMl={waterGoal}
-              onAdjustWater={handleAdjustWater}
-              onChangeGoal={setWaterGoal}
-            />
+            <AnimatePresence mode="wait" initial={false}>
+              {summaryViewMode === 'widget' ? (
+                <motion.div
+                  key="summary-widget-mode"
+                  initial={{ opacity: 0, y: 6, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.985 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <WidgetDashboard
+                    summary={summary}
+                    energyUnit={energyUnit}
+                    currentWaterMl={currentWaterMl}
+                    waterGoalMl={waterGoal}
+                    onOpenFoodLogger={handleOpenQuickAdd}
+                    onEditCalorieGoal={() => handleOpenGoalSheet('manual')}
+                    onAdjustWater={handleAdjustWater}
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="summary-classic-mode"
+                  initial={{ opacity: 0, y: 6, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.985 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-5"
+                >
+                  <CalorieSummaryCard
+                    summary={summary}
+                    energyUnit={energyUnit}
+                    onEditGoal={() => handleOpenGoalSheet('manual')}
+                    onToggleEnergyUnit={handleToggleEnergyUnit}
+                  />
+                  <WaterTrackerCard
+                    currentMl={currentWaterMl}
+                    goalMl={waterGoal}
+                    onAdjustWater={handleAdjustWater}
+                    onChangeGoal={setWaterGoal}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
             <AnimatePresence initial={false}>
               {activeInsightsReport.dailyTip &&
                 dismissedDailyTipDate !== todayDate && (

@@ -8,6 +8,7 @@ interface WaterBottleVisualProps {
   bubbleBurstKey: number;
   floatingBadges: { id: number; amount: 250 | 500 }[];
   onQuickTap: () => void;
+  size?: 'default' | 'compact';
 }
 
 const BOTTLE_INNER_TOP = 24;
@@ -28,11 +29,15 @@ export function WaterBottleVisual({
   bubbleBurstKey,
   floatingBadges,
   onQuickTap,
+  size = 'default',
 }: WaterBottleVisualProps) {
   const clipId = useId();
   const liquidGradId = useId();
   const glassSheenId = useId();
   const prefersReducedMotion = useReducedMotion();
+  const isCompact = size === 'compact';
+  const svgWidth = isCompact ? 56 : 68;
+  const svgHeight = isCompact ? 96 : 118;
 
   const clamped = Math.min(Math.max(Number.isFinite(percent) ? percent : 0, 0), 100);
   const fillState: 'low' | 'mid' | 'full' = isGoalReached
@@ -91,8 +96,8 @@ export function WaterBottleVisual({
         className="relative flex items-center justify-center rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#32ADE6]/50"
       >
         <svg
-          width="68"
-          height="118"
+          width={svgWidth}
+          height={svgHeight}
           viewBox="0 0 70 122"
           className="overflow-visible select-none"
           style={
@@ -270,9 +275,14 @@ export function WaterBottleVisual({
               animate={{ scale: 1, rotate: 0, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 460, damping: 22 }}
-              className="pointer-events-none absolute -top-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-[#34C759] to-[#32ADE6] text-white shadow-[0_3px_10px_rgba(48,209,88,0.5)] ring-2 ring-white dark:ring-[#1C1C1E]"
+              className={`pointer-events-none absolute -top-0.5 -right-0.5 flex items-center justify-center rounded-full bg-gradient-to-br from-[#34C759] to-[#32ADE6] text-white shadow-[0_3px_10px_rgba(48,209,88,0.5)] ring-2 ring-white dark:ring-[#1C1C1E] ${
+                isCompact ? 'h-5 w-5' : 'h-6 w-6'
+              }`}
             >
-              <Check className="h-3.5 w-3.5" strokeWidth={3} />
+              <Check
+                className={isCompact ? 'h-3 w-3' : 'h-3.5 w-3.5'}
+                strokeWidth={3}
+              />
             </motion.span>
           )}
         </AnimatePresence>

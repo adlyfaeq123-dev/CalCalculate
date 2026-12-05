@@ -39,6 +39,9 @@ const CUSTOM_FOODS_STORAGE_KEY = 'customFoods';
 const IMPORTED_FOODS_STORAGE_KEY = 'importedFoods';
 const FAVORITE_FOOD_IDS_STORAGE_KEY = 'favoriteFoodIds';
 const RECENT_FOODS_STORAGE_KEY = 'recentFoods';
+const SUMMARY_VIEW_MODE_STORAGE_KEY = 'summaryViewMode';
+
+export type SummaryViewMode = 'widget' | 'classic';
 
 export const MAX_RECENT_FOODS = 10;
 
@@ -872,4 +875,35 @@ export function recordRecentFood(
     },
     ...filtered,
   ].slice(0, MAX_RECENT_FOODS);
+}
+
+export function loadStoredSummaryViewMode(
+  fallback: SummaryViewMode = 'widget'
+): SummaryViewMode {
+  if (typeof window === 'undefined') {
+    return fallback;
+  }
+
+  try {
+    const raw = window.localStorage.getItem(SUMMARY_VIEW_MODE_STORAGE_KEY);
+    if (raw === 'widget' || raw === 'classic') {
+      return raw;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  return fallback;
+}
+
+export function saveSummaryViewMode(mode: SummaryViewMode): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  try {
+    window.localStorage.setItem(SUMMARY_VIEW_MODE_STORAGE_KEY, mode);
+  } catch {
+    // Ignore storage quota or private browsing errors gracefully
+  }
 }
