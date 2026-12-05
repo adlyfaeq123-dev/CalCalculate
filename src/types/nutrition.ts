@@ -16,6 +16,7 @@ export type FoodCategory = MyFCDCategory | 'Custom' | 'Imported';
 export type FoodSource =
   | 'MyFCD'
   | 'SG HPB'
+  | 'USDA'
   | 'Custom'
   | 'Imported'
   | 'AI Estimate';

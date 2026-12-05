@@ -1,5 +1,6 @@
 import myfcdFoodsRaw from './myfcdFoods.json';
 import sgHpbFoodsRaw from './sgHpbFoods.json';
+import usdaFoodsRaw from './usdaFoods.json';
 import type {
   FoodSource,
   MyFCDCategory,
@@ -20,11 +21,18 @@ export const SG_HPB_FOODS: MyFCDFood[] = (sgHpbFoodsRaw as MyFCDFood[]).map(
   })
 );
 
+export const USDA_FOODS: MyFCDFood[] = (usdaFoodsRaw as MyFCDFood[]).map(
+  (item) => ({
+    ...item,
+    source: 'USDA',
+  })
+);
+
 export const BUILT_IN_FOODS: MyFCDFood[] = (() => {
   const seen = new Set<string>();
   const merged: MyFCDFood[] = [];
 
-  for (const item of [...MYFCD_FOODS, ...SG_HPB_FOODS]) {
+  for (const item of [...MYFCD_FOODS, ...SG_HPB_FOODS, ...USDA_FOODS]) {
     if (seen.has(item.id)) continue;
     seen.add(item.id);
     merged.push(item);

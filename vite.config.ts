@@ -4,6 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  server: {
+    watch: {
+      ignored: ['**/FoodData_Central_*/**'],
+    },
+  },
   build: {
     rollupOptions: {
       output: {
@@ -19,7 +24,11 @@ export default defineConfig({
               return 'react-vendor';
             }
           }
-          if (id.includes('myfcdFoods.json') || id.includes('sgHpbFoods.json')) {
+          if (
+            id.includes('myfcdFoods.json') ||
+            id.includes('sgHpbFoods.json') ||
+            id.includes('usdaFoods.json')
+          ) {
             return 'food-database';
           }
         },

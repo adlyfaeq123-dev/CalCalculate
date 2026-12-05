@@ -33,6 +33,7 @@ import {
   getUnifiedFoodList,
   MYFCD_FOODS,
   SG_HPB_FOODS,
+  USDA_FOODS,
 } from './data/foodDatabase';
 import {
   buildMealSections,
@@ -553,6 +554,7 @@ export default function App() {
       total: allExistingFoods.length,
       myfcd: MYFCD_FOODS.length,
       sgHpb: SG_HPB_FOODS.length,
+      usda: USDA_FOODS.length,
       custom: customFoods.length,
       imported: importedFoods.length,
     }),

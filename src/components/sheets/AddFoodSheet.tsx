@@ -80,6 +80,7 @@ const SOURCE_CHIPS: { id: FoodSourceFilter; label: string }[] = [
   { id: 'All', label: 'All' },
   { id: 'MyFCD', label: 'MyFCD' },
   { id: 'SG HPB', label: 'SG HPB' },
+  { id: 'USDA', label: 'USDA' },
 ];
 
 export function AddFoodSheet({
@@ -493,8 +494,8 @@ export function AddFoodSheet({
                     type="text"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search MyFCD, SG HPB, or custom foods"
-                    aria-label="Search MyFCD, SG HPB, or custom foods"
+                    placeholder="Search MyFCD, SG HPB, USDA, or custom foods"
+                    aria-label="Search MyFCD, SG HPB, USDA, or custom foods"
                     className="w-full h-11 rounded-[12px] bg-[#767680]/12 dark:bg-[#2C2C2E] pl-9 pr-11 text-[15px] text-[#1C1C1E] dark:text-white placeholder:text-[#8E8E93] dark:placeholder:text-[#636366] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/30 dark:focus:ring-[#0A84FF]/40 transition"
                   />
                   {query.length > 0 && (

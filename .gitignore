@@ -28,3 +28,7 @@ dev-dist
 .idea
 .DS_Store
 Thumbs.db
+
+# Raw local USDA dataset dumps
+FoodData_Central_*
+usda-foods.csv

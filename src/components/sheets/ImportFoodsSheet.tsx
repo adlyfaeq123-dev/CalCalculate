@@ -25,6 +25,7 @@ interface ImportFoodsSheetProps {
 const SOURCE_TAG_OPTIONS: { id: ImportSourceTag; label: string }[] = [
   { id: 'MyFCD', label: 'MyFCD' },
   { id: 'SG HPB', label: 'SG HPB' },
+  { id: 'USDA', label: 'USDA' },
   { id: 'Imported', label: 'Imported' },
 ];
 
@@ -33,6 +34,7 @@ const BADGE_CLASSES: Record<ImportSourceTag, string> = {
     'bg-[#34C759]/10 dark:bg-[#30D158]/18 text-[#248A3D] dark:text-[#30D158]',
   'SG HPB':
     'bg-[#007AFF]/10 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF]',
+  USDA: 'bg-[#32ADE6]/14 dark:bg-[#64D2FF]/20 text-[#0077A3] dark:text-[#64D2FF]',
   Imported:
     'bg-[#AF52DE]/10 dark:bg-[#BF5AF2]/20 text-[#AF52DE] dark:text-[#BF5AF2]',
 };
@@ -181,7 +183,7 @@ export function ImportFoodsSheet({
                 <div
                   role="radiogroup"
                   aria-label="Tag imported foods with source"
-                  className="grid grid-cols-3 gap-2"
+                  className="grid grid-cols-4 gap-1.5"
                 >
                   {SOURCE_TAG_OPTIONS.map((option) => {
                     const isSelected = sourceTag === option.id;

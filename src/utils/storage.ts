@@ -55,6 +55,7 @@ const VALID_FOOD_CATEGORIES: FoodCategory[] = [
 const VALID_FOOD_SOURCES: FoodSource[] = [
   'MyFCD',
   'SG HPB',
+  'USDA',
   'Custom',
   'Imported',
   'AI Estimate',

@@ -33,6 +33,7 @@ const SOURCE_BADGE_STYLES: Record<FoodSource, string> = {
   MyFCD: 'bg-[#34C759]/10 dark:bg-[#30D158]/18 text-[#248A3D] dark:text-[#30D158]',
   'SG HPB':
     'bg-[#007AFF]/10 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF]',
+  USDA: 'bg-[#32ADE6]/14 dark:bg-[#64D2FF]/20 text-[#0077A3] dark:text-[#64D2FF]',
   Imported:
     'bg-[#AF52DE]/10 dark:bg-[#BF5AF2]/20 text-[#AF52DE] dark:text-[#BF5AF2]',
   'AI Estimate':

@@ -43,6 +43,7 @@ export interface FoodDatabaseStats {
   total: number;
   myfcd: number;
   sgHpb: number;
+  usda: number;
   custom: number;
   imported: number;
 }
@@ -721,12 +722,12 @@ export function ProfileTab({
               </span>
             </div>
 
-            <div className="grid grid-cols-4 gap-1.5 rounded-[12px] bg-[#F2F2F7]/85 dark:bg-[#2C2C2E] px-2 py-2 text-center transition-colors duration-200">
+            <div className="grid grid-cols-5 gap-1 rounded-[12px] bg-[#F2F2F7]/85 dark:bg-[#2C2C2E] px-1.5 py-2 text-center transition-colors duration-200">
               <div>
                 <p className="text-[13px] font-semibold text-[#1C1C1E] dark:text-white tabular-nums leading-tight">
                   {databaseStats.myfcd}
                 </p>
-                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5">
+                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5 truncate">
                   MyFCD
                 </p>
               </div>
@@ -734,15 +735,23 @@ export function ProfileTab({
                 <p className="text-[13px] font-semibold text-[#1C1C1E] dark:text-white tabular-nums leading-tight">
                   {databaseStats.sgHpb}
                 </p>
-                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5">
+                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5 truncate">
                   SG HPB
+                </p>
+              </div>
+              <div>
+                <p className="text-[13px] font-semibold text-[#1C1C1E] dark:text-white tabular-nums leading-tight">
+                  {databaseStats.usda}
+                </p>
+                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5 truncate">
+                  USDA
                 </p>
               </div>
               <div>
                 <p className="text-[13px] font-semibold text-[#1C1C1E] dark:text-white tabular-nums leading-tight">
                   {databaseStats.custom}
                 </p>
-                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5">
+                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5 truncate">
                   Custom
                 </p>
               </div>
@@ -750,8 +759,8 @@ export function ProfileTab({
                 <p className="text-[13px] font-semibold text-[#1C1C1E] dark:text-white tabular-nums leading-tight">
                   {databaseStats.imported}
                 </p>
-                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5">
-                  Imported
+                <p className="text-[10px] font-medium text-[#8E8E93] dark:text-[#98989D] mt-0.5 truncate">
+                  Import
                 </p>
               </div>
             </div>
