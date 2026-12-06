@@ -10,9 +10,9 @@ interface DailyInsightPillProps {
 }
 
 const TONE_ACCENT = {
-  positive: 'text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/14 dark:bg-[#3B82F6]/20',
-  opportunity: 'text-[#EA580C] dark:text-[#FB923C] bg-[#F97316]/14 dark:bg-[#F97316]/20',
-  pattern: 'text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/14 dark:bg-[#3B82F6]/20',
+  positive: 'text-[#143A2C] dark:text-[#60A5FA] bg-[#1B4332]/12 dark:bg-[#3B82F6]/20',
+  opportunity: 'text-[#DB2777] dark:text-[#FB923C] bg-[#EC4899]/14 dark:bg-[#F97316]/20',
+  pattern: 'text-[#143A2C] dark:text-[#60A5FA] bg-[#1B4332]/12 dark:bg-[#3B82F6]/20',
 };
 
 export function DailyInsightPill({
@@ -43,9 +43,9 @@ export function DailyInsightPill({
           >
             <Sparkles className="h-3.5 w-3.5" strokeWidth={2.2} />
           </span>
-          <span className="flex-1 min-w-0 text-[13px] text-[#1C1C1E] dark:text-white truncate">
+          <span className="flex-1 min-w-0 text-[13px] text-[#143A2C] dark:text-white truncate">
             <span className="font-semibold">Daily Insight:</span>{' '}
-            <span className="text-[#3A3A3C] dark:text-[#EBEBF5]/85">
+            <span className="text-[#4A6358] dark:text-[#EBEBF5]/85">
               {insight.title}
             </span>
           </span>

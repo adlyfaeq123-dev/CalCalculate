@@ -48,10 +48,10 @@ export function WaterBottleVisual({
 
   const gradColors =
     fillState === 'full'
-      ? { top: '#60A5FA', bottom: '#2563EB' }
+      ? { top: 'var(--water-full-top)', bottom: 'var(--water-full-bottom)' }
       : fillState === 'mid'
-        ? { top: '#3B82F6', bottom: '#1D4ED8' }
-        : { top: '#60A5FA', bottom: '#2563EB' };
+        ? { top: 'var(--water-mid-top)', bottom: 'var(--water-mid-bottom)' }
+        : { top: 'var(--water-low-top)', bottom: 'var(--water-low-bottom)' };
 
   // When 0%, push liquid cleanly below the clip bottom; at 100%, lift slightly above top so wave fills completely
   const targetSurfaceY =
@@ -77,8 +77,8 @@ export function WaterBottleVisual({
             transition={{ duration: 0.62, ease: 'easeOut' }}
             className={`pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 z-20 text-[11px] font-bold tabular-nums whitespace-nowrap ${
               isGoalReached
-                ? 'text-[#EA580C] dark:text-[#FB923C]'
-                : 'text-[#2563EB] dark:text-[#60A5FA]'
+                ? 'text-[#EC4899] dark:text-[#FB923C]'
+                : 'text-[#143A2C] dark:text-[#60A5FA]'
             }`}
           >
             +{badge.amount} ml
@@ -103,14 +103,14 @@ export function WaterBottleVisual({
           style={
             isGoalReached
               ? {
-                  filter: 'drop-shadow(0 0 13px rgba(59, 130, 246, 0.55))',
+                  filter: 'drop-shadow(0 2px 12px var(--water-glow-full))',
                 }
               : clamped >= 50
                 ? {
-                    filter: 'drop-shadow(0 3px 11px rgba(37, 99, 235, 0.36))',
+                    filter: 'drop-shadow(0 3px 10px var(--water-glow-mid))',
                   }
                 : {
-                    filter: 'drop-shadow(0 2px 8px rgba(59, 130, 246, 0.24))',
+                    filter: 'drop-shadow(0 2px 8px var(--water-glow-low))',
                   }
           }
         >
@@ -140,7 +140,7 @@ export function WaterBottleVisual({
             width="24"
             height="10"
             rx="3.5"
-            className="fill-[#2563EB]/22 dark:fill-[#3B82F6]/28 stroke-[#2563EB]/55 dark:stroke-[#60A5FA]/55"
+            className="fill-[#1B4332]/20 dark:fill-[#3B82F6]/28 stroke-[#143A2C]/55 dark:stroke-[#60A5FA]/55"
             strokeWidth="1.4"
           />
           {/* Cap Rim Collar */}
@@ -260,8 +260,8 @@ export function WaterBottleVisual({
             strokeWidth="1.6"
             className={
               isGoalReached
-                ? 'text-[#3B82F6]/85 dark:text-[#60A5FA]/90 transition-colors duration-300'
-                : 'text-black/15 dark:text-white/25 transition-colors duration-300'
+                ? 'text-[#143A2C]/85 dark:text-[#60A5FA]/90 transition-colors duration-300'
+                : 'text-[#143A2C]/30 dark:text-white/25 transition-colors duration-300'
             }
           />
         </svg>
@@ -275,7 +275,7 @@ export function WaterBottleVisual({
               animate={{ scale: 1, rotate: 0, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 460, damping: 22 }}
-              className={`pointer-events-none absolute -top-0.5 -right-0.5 flex items-center justify-center rounded-full bg-gradient-to-br from-[#F97316] to-[#FF6B00] text-white shadow-[0_3px_12px_rgba(249,115,22,0.55)] ring-2 ring-white dark:ring-[#13151C] ${
+              className={`pointer-events-none absolute -top-0.5 -right-0.5 flex items-center justify-center rounded-full bg-gradient-to-br from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FF6B00] text-white shadow-[0_3px_12px_rgba(236,72,153,0.45)] dark:shadow-[0_3px_12px_rgba(249,115,22,0.55)] ring-2 ring-[#FFFDF9] dark:ring-[#13151C] ${
                 isCompact ? 'h-5 w-5' : 'h-6 w-6'
               }`}
             >

@@ -44,17 +44,17 @@ const CATEGORY_ICON: Record<
 
 const CATEGORY_ICON_STYLE: Record<InsightCategory, string> = {
   calories:
-    'bg-[#F97316]/14 dark:bg-[#F97316]/20 text-[#EA580C] dark:text-[#FB923C]',
+    'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]',
   protein:
-    'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
+    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
   balance:
-    'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
+    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
   timing:
-    'bg-[#F97316]/14 dark:bg-[#F97316]/20 text-[#EA580C] dark:text-[#FB923C]',
+    'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]',
   hydration:
-    'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
+    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
   weight:
-    'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
+    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
 };
 
 const TONE_STYLES: Record<
@@ -66,18 +66,18 @@ const TONE_STYLES: Record<
 > = {
   positive: {
     container:
-      'bg-[#2563EB]/[0.06] dark:bg-[#3B82F6]/[0.10] border-[#2563EB]/20 dark:border-[#3B82F6]/24',
-    tag: 'bg-[#2563EB]/14 dark:bg-[#3B82F6]/22 text-[#2563EB] dark:text-[#60A5FA]',
+      'bg-[#1B4332]/[0.05] dark:bg-[#3B82F6]/[0.10] border-[#143A2C]/14 dark:border-[#3B82F6]/24',
+    tag: 'bg-[#1B4332]/12 dark:bg-[#3B82F6]/22 text-[#143A2C] dark:text-[#60A5FA]',
   },
   opportunity: {
     container:
-      'bg-white/65 dark:bg-white/[0.04] border-black/[0.06] dark:border-white/[0.08]',
-    tag: 'bg-[#F97316]/14 dark:bg-[#F97316]/22 text-[#EA580C] dark:text-[#FB923C]',
+      'bg-[#FFFDF9]/75 dark:bg-white/[0.04] border-[#143A2C]/10 dark:border-white/[0.08]',
+    tag: 'bg-[#EC4899]/14 dark:bg-[#F97316]/22 text-[#DB2777] dark:text-[#FB923C]',
   },
   pattern: {
     container:
-      'bg-[#2563EB]/[0.05] dark:bg-[#2563EB]/[0.09] border-[#2563EB]/18 dark:border-[#3B82F6]/22',
-    tag: 'bg-[#2563EB]/14 dark:bg-[#3B82F6]/22 text-[#2563EB] dark:text-[#60A5FA]',
+      'bg-[#1B4332]/[0.05] dark:bg-[#2563EB]/[0.09] border-[#143A2C]/14 dark:border-[#3B82F6]/22',
+    tag: 'bg-[#1B4332]/12 dark:bg-[#3B82F6]/22 text-[#143A2C] dark:text-[#60A5FA]',
   },
 };
 
@@ -100,17 +100,17 @@ export function AiInsightsCard({
     >
       <div className="glass-card rounded-[20.5px] p-4 overflow-hidden transition-colors duration-200">
         <div aria-hidden="true" className="glass-sheen" />
-        {/* Subtle Electric Blue Ambient Wash */}
+        {/* Ambient Wash (Light: Forest Green & Pink · Dark: Electric Blue) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#2563EB]/[0.10] via-[#3B82F6]/[0.06] to-[#F97316]/[0.05] dark:from-[#2563EB]/[0.16] dark:via-[#3B82F6]/[0.09] dark:to-[#F97316]/[0.06]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1B4332]/[0.07] via-transparent to-[#EC4899]/[0.05] dark:from-[#2563EB]/[0.16] dark:via-[#3B82F6]/[0.09] dark:to-[#F97316]/[0.06]"
         />
 
         <div className="relative z-10 space-y-3.5">
           {/* Header Row: Sparkles + Title | Tappable Goal Pill */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[#2563EB]/14 dark:bg-[#3B82F6]/22 border border-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[#1B4332]/12 dark:bg-[#3B82F6]/22 border border-[#143A2C]/15 dark:border-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]">
                 <Sparkles className="h-4 w-4" strokeWidth={2.1} />
               </div>
               <div className="min-w-0">

@@ -47,37 +47,37 @@ const WIDGET_RING_PALETTE: Record<
   }
 > = {
   'on-track': {
-    trackClass: 'stroke-[#2563EB]/14 dark:stroke-white/[0.08]',
+    trackClass: 'stroke-[#143A2C]/12 dark:stroke-white/[0.08]',
     gradStart: 'var(--ring-green-start)',
     gradEnd: 'var(--ring-green-end)',
-    glowFilter: 'drop-shadow(0 0 9px rgba(249, 115, 22, 0.42))',
-    accentText: 'text-[#EA580C] dark:text-[#F97316]',
-    valueColor: 'text-[#0F172A] dark:text-white',
-    labelColor: 'text-[#64748B] dark:text-[#94A3B8]',
+    glowFilter: 'drop-shadow(0 0 8px rgba(var(--app-cta-rgb), 0.38))',
+    accentText: 'text-[#EC4899] dark:text-[#F97316]',
+    valueColor: 'text-[#143A2C] dark:text-white',
+    labelColor: 'text-[#4A6358] dark:text-[#94A3B8]',
     ambientTint:
-      'from-[#2563EB]/[0.07] via-transparent to-[#F97316]/[0.05] dark:from-[#2563EB]/[0.12] dark:to-[#F97316]/[0.07]',
+      'from-[#1B4332]/[0.06] via-transparent to-[#EC4899]/[0.05] dark:from-[#2563EB]/[0.12] dark:to-[#F97316]/[0.07]',
   },
   approaching: {
-    trackClass: 'stroke-[#F97316]/18 dark:stroke-[#F97316]/16',
+    trackClass: 'stroke-[#EC4899]/16 dark:stroke-[#F97316]/16',
     gradStart: 'var(--ring-orange-start)',
     gradEnd: 'var(--ring-orange-end)',
-    glowFilter: 'drop-shadow(0 0 10px rgba(249, 115, 22, 0.52))',
-    accentText: 'text-[#EA580C] dark:text-[#F97316]',
-    valueColor: 'text-[#0F172A] dark:text-white',
-    labelColor: 'text-[#EA580C] dark:text-[#FB923C]',
+    glowFilter: 'drop-shadow(0 0 9px rgba(var(--app-cta-rgb), 0.48))',
+    accentText: 'text-[#EC4899] dark:text-[#F97316]',
+    valueColor: 'text-[#143A2C] dark:text-white',
+    labelColor: 'text-[#EC4899] dark:text-[#FB923C]',
     ambientTint:
-      'from-[#F97316]/[0.09] via-transparent to-transparent dark:from-[#F97316]/[0.13]',
+      'from-[#EC4899]/[0.08] via-transparent to-transparent dark:from-[#F97316]/[0.13]',
   },
   exceeded: {
-    trackClass: 'stroke-[#EF4444]/18 dark:stroke-[#EF4444]/16',
+    trackClass: 'stroke-[#DC2626]/16 dark:stroke-[#EF4444]/16',
     gradStart: 'var(--ring-red-start)',
     gradEnd: 'var(--ring-red-end)',
-    glowFilter: 'drop-shadow(0 0 10px rgba(239, 68, 68, 0.52))',
+    glowFilter: 'drop-shadow(0 0 10px rgba(239, 68, 68, 0.48))',
     accentText: 'text-[#DC2626] dark:text-[#F87171]',
     valueColor: 'text-[#DC2626] dark:text-[#F87171]',
     labelColor: 'text-[#DC2626] dark:text-[#F87171]',
     ambientTint:
-      'from-[#EF4444]/[0.09] via-transparent to-transparent dark:from-[#EF4444]/[0.12]',
+      'from-[#EF4444]/[0.08] via-transparent to-transparent dark:from-[#EF4444]/[0.12]',
   },
 };
 
@@ -174,37 +174,37 @@ export function WidgetDashboard({
     }, 680);
   };
 
-  // Macro Pills data — harmonious Obsidian/Blue/Orange palette
+  // Macro Pills data — Light: Forest Green / Vibrant Pink / Soft Sage · Dark: Electric Blue / Vibrant Orange / Cool Slate
   const macroPills = [
     {
       id: 'protein',
       label: 'Protein',
       taken: summary.macros.taken.protein,
       target: summary.macros.targets.protein,
-      dotClass: 'bg-[#2563EB] dark:bg-[#3B82F6]',
-      labelClass: 'text-[#2563EB] dark:text-[#60A5FA]',
+      dotClass: 'bg-[#1B4332] dark:bg-[#3B82F6]',
+      labelClass: 'text-[#143A2C] dark:text-[#60A5FA]',
       barClass:
-        'bg-gradient-to-r from-[#2563EB] to-[#3B82F6] dark:from-[#2563EB] dark:to-[#60A5FA] shadow-[0_0_8px_rgba(59,130,246,0.45)]',
+        'bg-gradient-to-r from-[#2D6A4F] to-[#1B4332] dark:from-[#2563EB] dark:to-[#60A5FA] shadow-[0_0_6px_rgba(27,67,50,0.3)] dark:shadow-[0_0_8px_rgba(59,130,246,0.45)]',
     },
     {
       id: 'carbs',
       label: 'Carbs',
       taken: summary.macros.taken.carbs,
       target: summary.macros.targets.carbs,
-      dotClass: 'bg-[#F97316] dark:bg-[#F97316]',
-      labelClass: 'text-[#EA580C] dark:text-[#FB923C]',
+      dotClass: 'bg-[#EC4899] dark:bg-[#F97316]',
+      labelClass: 'text-[#DB2777] dark:text-[#FB923C]',
       barClass:
-        'bg-gradient-to-r from-[#F97316] to-[#FF6B00] dark:from-[#F97316] dark:to-[#FB923C] shadow-[0_0_8px_rgba(249,115,22,0.45)]',
+        'bg-gradient-to-r from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FB923C] shadow-[0_0_6px_rgba(236,72,153,0.35)] dark:shadow-[0_0_8px_rgba(249,115,22,0.45)]',
     },
     {
       id: 'fat',
       label: 'Fat',
       taken: summary.macros.taken.fat,
       target: summary.macros.targets.fat,
-      dotClass: 'bg-[#64748B] dark:bg-[#94A3B8]',
-      labelClass: 'text-[#475569] dark:text-[#94A3B8]',
+      dotClass: 'bg-[#52796F] dark:bg-[#94A3B8]',
+      labelClass: 'text-[#4A6358] dark:text-[#94A3B8]',
       barClass:
-        'bg-gradient-to-r from-[#64748B] to-[#94A3B8] dark:from-[#60A5FA]/80 dark:to-[#94A3B8] shadow-[0_0_6px_rgba(148,163,184,0.35)]',
+        'bg-gradient-to-r from-[#52796F] to-[#3D5A52] dark:from-[#60A5FA]/80 dark:to-[#94A3B8] shadow-[0_0_5px_rgba(82,121,111,0.28)] dark:shadow-[0_0_6px_rgba(148,163,184,0.35)]',
     },
   ];
 
@@ -340,13 +340,13 @@ export function WidgetDashboard({
 
           {/* Bottom Caption: Taken / Goal */}
           <div className="relative z-10 pointer-events-none text-center pt-0.5">
-            <p className="text-[11px] font-medium tabular-nums leading-tight text-[#8E8E93] dark:text-[#98989D] truncate">
-              <span className="font-semibold text-[#1C1C1E] dark:text-white">
+            <p className="text-[11px] font-medium tabular-nums leading-tight text-[#4A6358] dark:text-[#98989D] truncate">
+              <span className="font-semibold text-[#143A2C] dark:text-white">
                 {formattedTaken}
               </span>{' '}
               / {formattedGoal} {energyUnit}
             </p>
-            <p className="mt-0.5 text-[10px] font-medium text-[#8E8E93]/85 dark:text-[#98989D]/80 truncate">
+            <p className="mt-0.5 text-[10px] font-medium text-[#4A6358]/80 dark:text-[#98989D]/80 truncate">
               Tap to log meal
             </p>
           </div>
@@ -372,7 +372,7 @@ export function WidgetDashboard({
           <div aria-hidden="true" className="glass-sheen" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#2563EB]/[0.11] via-transparent to-[#3B82F6]/[0.06] dark:from-[#2563EB]/[0.16] dark:to-[#3B82F6]/[0.08]"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1B4332]/[0.07] via-transparent to-[#2D6A4F]/[0.05] dark:from-[#2563EB]/[0.16] dark:to-[#3B82F6]/[0.08]"
           />
 
           {/* Top Row: Title + Percentage / Goal Met Badge */}
@@ -386,7 +386,7 @@ export function WidgetDashboard({
                     animate={{ scale: 1, rotate: 0, opacity: 1 }}
                     exit={{ scale: 0.5, opacity: 0 }}
                     transition={SPRING_TAP}
-                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F97316]/18 dark:bg-[#F97316]/24 text-[#EA580C] dark:text-[#FB923C]"
+                    className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EC4899]/16 dark:bg-[#F97316]/24 text-[#EC4899] dark:text-[#FB923C]"
                   >
                     <Check className="h-2.5 w-2.5" strokeWidth={3} />
                   </motion.span>
@@ -400,13 +400,13 @@ export function WidgetDashboard({
                     className="inline-flex shrink-0"
                   >
                     <Droplets
-                      className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#3B82F6]"
+                      className="h-3.5 w-3.5 text-[#1B4332] dark:text-[#3B82F6]"
                       strokeWidth={2.2}
                     />
                   </motion.span>
                 )}
               </AnimatePresence>
-              <span className="text-[13px] font-semibold tracking-[-0.015em] truncate text-[#0F172A] dark:text-white">
+              <span className="text-[13px] font-semibold tracking-[-0.015em] truncate text-[#143A2C] dark:text-white">
                 Water
               </span>
             </div>
@@ -414,8 +414,8 @@ export function WidgetDashboard({
             <span
               className={`inline-flex shrink-0 items-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums whitespace-nowrap ${
                 isWaterGoalReached
-                  ? 'bg-[#F97316]/16 dark:bg-[#F97316]/22 text-[#EA580C] dark:text-[#FB923C]'
-                  : 'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]'
+                  ? 'bg-[#EC4899]/14 dark:bg-[#F97316]/22 text-[#DB2777] dark:text-[#FB923C]'
+                  : 'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]'
               }`}
             >
               {isWaterGoalReached ? '100%' : `${Math.round(waterPercent)}%`}
@@ -436,10 +436,10 @@ export function WidgetDashboard({
 
           {/* Bottom Readout + Quick +250 ml Pill Button */}
           <div className="relative z-10 space-y-1.5">
-            <p className="text-center text-[11px] font-medium tabular-nums leading-tight text-[#64748B] dark:text-[#94A3B8] truncate">
+            <p className="text-center text-[11px] font-medium tabular-nums leading-tight text-[#4A6358] dark:text-[#94A3B8] truncate">
               <AnimatedNumber
                 value={safeCurrentWater}
-                className="font-semibold text-[#0F172A] dark:text-white"
+                className="font-semibold text-[#143A2C] dark:text-white"
               />{' '}
               / {safeWaterGoal.toLocaleString('en-US')} ml
             </p>
@@ -450,7 +450,7 @@ export function WidgetDashboard({
               transition={SPRING_TAP}
               onClick={handleQuickAddWater}
               aria-label="Add 250 ml of water"
-              className="w-full min-h-8 rounded-full inline-flex items-center justify-center gap-1 px-2 text-[12px] font-semibold tabular-nums whitespace-nowrap bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white shadow-[0_3px_12px_rgba(37,99,235,0.36),inset_0_1px_0_rgba(255,255,255,0.34)] hover:brightness-110 transition"
+              className="w-full min-h-8 rounded-full inline-flex items-center justify-center gap-1 px-2 text-[12px] font-semibold tabular-nums whitespace-nowrap bg-gradient-to-r from-[#2D6A4F] to-[#143A2C] dark:from-[#2563EB] dark:to-[#3B82F6] text-white shadow-[0_3px_12px_rgba(20,58,44,0.28),inset_0_1px_0_rgba(255,255,255,0.28)] dark:shadow-[0_3px_12px_rgba(37,99,235,0.36),inset_0_1px_0_rgba(255,255,255,0.34)] hover:brightness-110 transition"
             >
               <Plus className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
               <span>250 ml</span>
@@ -495,9 +495,9 @@ export function WidgetDashboard({
                   <AnimatedNumber
                     value={macro.taken}
                     format={(val) => `${Math.round(val)}`}
-                    className="font-bold text-[#1C1C1E] dark:text-white"
+                    className="font-bold text-[#143A2C] dark:text-white"
                   />
-                  <span className="text-[#8E8E93] dark:text-[#98989D]">
+                  <span className="text-[#4A6358] dark:text-[#98989D]">
                     {' '}
                     / {macro.target}g
                   </span>
@@ -509,7 +509,7 @@ export function WidgetDashboard({
                   aria-valuenow={macro.taken}
                   aria-valuemin={0}
                   aria-valuemax={macro.target}
-                  className="mt-2 h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.1] overflow-hidden"
+                  className="mt-2 h-1.5 w-full rounded-full bg-[#143A2C]/[0.08] dark:bg-white/[0.1] overflow-hidden"
                 >
                   <motion.div
                     initial={{ width: 0 }}

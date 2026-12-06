@@ -37,9 +37,12 @@ interface DiaryTabProps {
 const MEAL_ORDER: MealType[] = ['breakfast', 'lunch', 'dinner', 'snacks'];
 
 const PROGRESS_BAR_COLOR: Record<CalorieStatus, string> = {
-  'on-track': 'bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#F97316]',
-  approaching: 'bg-gradient-to-r from-[#F97316] to-[#FF6B00]',
-  exceeded: 'bg-gradient-to-r from-[#FF6B00] to-[#EF4444]',
+  'on-track':
+    'bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#EC4899] dark:from-[#2563EB] dark:via-[#3B82F6] dark:to-[#F97316]',
+  approaching:
+    'bg-gradient-to-r from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FF6B00]',
+  exceeded:
+    'bg-gradient-to-r from-[#FF2D87] to-[#DC2626] dark:from-[#FF6B00] dark:to-[#EF4444]',
 };
 
 export function DiaryTab({
@@ -156,27 +159,27 @@ export function DiaryTab({
 
           {/* Compact Macro Totals Strip */}
           <div className="flex items-center justify-between gap-2 pt-0.5 text-[12.5px] font-semibold tabular-nums">
-            <span className="text-[#2563EB] dark:text-[#60A5FA] whitespace-nowrap">
+            <span className="text-[#143A2C] dark:text-[#60A5FA] whitespace-nowrap">
               P:{' '}
-              <span className="text-[#0F172A] dark:text-white">
+              <span className="text-[#143A2C] dark:text-white">
                 {summary.macros.taken.protein}g
               </span>
             </span>
-            <span className="text-[#94A3B8]/60 dark:text-[#475569]" aria-hidden="true">
+            <span className="text-[#4A6358]/50 dark:text-[#475569]" aria-hidden="true">
               ·
             </span>
-            <span className="text-[#EA580C] dark:text-[#FB923C] whitespace-nowrap">
+            <span className="text-[#DB2777] dark:text-[#FB923C] whitespace-nowrap">
               C:{' '}
-              <span className="text-[#0F172A] dark:text-white">
+              <span className="text-[#143A2C] dark:text-white">
                 {summary.macros.taken.carbs}g
               </span>
             </span>
-            <span className="text-[#94A3B8]/60 dark:text-[#475569]" aria-hidden="true">
+            <span className="text-[#4A6358]/50 dark:text-[#475569]" aria-hidden="true">
               ·
             </span>
-            <span className="text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
+            <span className="text-[#52796F] dark:text-[#94A3B8] whitespace-nowrap">
               F:{' '}
-              <span className="text-[#0F172A] dark:text-white">
+              <span className="text-[#143A2C] dark:text-white">
                 {summary.macros.taken.fat}g
               </span>
             </span>

@@ -26,7 +26,7 @@
             window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = pref === 'dark' || (pref === 'system' && prefersDark);
-          var bgColor = isDark ? '#090A0F' : '#F4F6FA';
+          var bgColor = isDark ? '#090A0F' : '#F5EFE6';
           if (isDark) {
             document.documentElement.classList.add('dark');
           }
@@ -44,7 +44,7 @@
       })();
     </script>
   </head>
-  <body class="bg-[#E2E8F0] dark:bg-[#090A0F] text-[#0F172A] dark:text-white antialiased selection:bg-[#2563EB]/15 dark:selection:bg-[#3B82F6]/30 selection:text-[#2563EB] dark:selection:text-[#60A5FA] transition-colors duration-200">
+  <body class="bg-[#EAE2D6] dark:bg-[#090A0F] text-[#143A2C] dark:text-white antialiased selection:bg-[#EC4899]/18 dark:selection:bg-[#3B82F6]/30 selection:text-[#143A2C] dark:selection:text-[#60A5FA] transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -58,12 +58,12 @@ const SERVING_PRESETS = [0.5, 1, 1.5, 2];
 
 const UNIFIED_DIARY_MEAL_STYLE = {
   iconBadge:
-    'bg-[#2563EB]/12 dark:bg-[#3B82F6]/16 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/15 dark:border-[#3B82F6]/22 shadow-[0_0_12px_rgba(37,99,235,0.16)]',
+    'bg-[#1B4332]/10 dark:bg-[#3B82F6]/16 text-[#143A2C] dark:text-[#60A5FA] border border-[#143A2C]/14 dark:border-[#3B82F6]/22 shadow-[0_0_10px_rgba(20,58,44,0.08)] dark:shadow-[0_0_12px_rgba(37,99,235,0.16)]',
   cardTint:
-    'bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.08),transparent_56%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.12),transparent_58%)]',
-  subtotalColor: 'text-[#2563EB] dark:text-[#60A5FA]',
+    'bg-[radial-gradient(ellipse_at_top_left,rgba(27,67,50,0.06),transparent_56%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.12),transparent_58%)]',
+  subtotalColor: 'text-[#1B4332] dark:text-[#60A5FA]',
   addBtn:
-    'bg-[#F97316]/12 dark:bg-[#F97316]/16 text-[#EA580C] dark:text-[#FB923C] border border-[#F97316]/20 dark:border-[#F97316]/26 hover:bg-[#F97316]/20 dark:hover:bg-[#F97316]/26',
+    'bg-[#EC4899]/12 dark:bg-[#F97316]/16 text-[#DB2777] dark:text-[#FB923C] border border-[#EC4899]/22 dark:border-[#F97316]/26 hover:bg-[#EC4899]/20 dark:hover:bg-[#F97316]/26',
 };
 
 const MEAL_VISUALS: Record<
@@ -193,19 +193,19 @@ export function DiaryMealCard({
 
               {hasItems ? (
                 <p className="text-[11.5px] font-medium tabular-nums leading-tight mt-0.5 truncate">
-                  <span className="text-[#2563EB] dark:text-[#60A5FA]">
+                  <span className="text-[#143A2C] dark:text-[#60A5FA]">
                     P {macros.protein}g
                   </span>
-                  <span className="text-[#94A3B8]/60 dark:text-[#64748B] mx-1">
+                  <span className="text-[#4A6358]/50 dark:text-[#64748B] mx-1">
                     ·
                   </span>
-                  <span className="text-[#EA580C] dark:text-[#FB923C]">
+                  <span className="text-[#DB2777] dark:text-[#FB923C]">
                     C {macros.carbs}g
                   </span>
-                  <span className="text-[#94A3B8]/60 dark:text-[#64748B] mx-1">
+                  <span className="text-[#4A6358]/50 dark:text-[#64748B] mx-1">
                     ·
                   </span>
-                  <span className="text-[#475569] dark:text-[#94A3B8]">
+                  <span className="text-[#52796F] dark:text-[#94A3B8]">
                     F {macros.fat}g
                   </span>
                 </p>

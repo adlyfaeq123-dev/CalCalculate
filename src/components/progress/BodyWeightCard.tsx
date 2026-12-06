@@ -146,17 +146,17 @@ export function BodyWeightCard({
       className="glass-card rounded-2xl p-4 sm:p-5 overflow-hidden transition-colors duration-200"
     >
       <div aria-hidden="true" className="glass-sheen" />
-      {/* Subtle Electric Blue Ambient Glass Wash */}
+      {/* Ambient Glass Wash (Light: Forest Green · Dark: Electric Blue) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.11),transparent_58%),radial-gradient(ellipse_at_bottom_right,rgba(59,130,246,0.08),transparent_55%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.16),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(59,130,246,0.10),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(27,67,50,0.08),transparent_58%),radial-gradient(ellipse_at_bottom_right,rgba(236,72,153,0.05),transparent_55%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.16),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(59,130,246,0.10),transparent_55%)]"
       />
 
       <div className="relative z-10 space-y-3.5">
         {/* Header Row: Scale Badge + Title | 7D/30D Toggle + "+ Log" Pill */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 border border-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA] shadow-[0_0_12px_rgba(37,99,235,0.2)]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 border border-[#143A2C]/15 dark:border-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA] shadow-[0_0_10px_rgba(20,58,44,0.1)] dark:shadow-[0_0_12px_rgba(37,99,235,0.2)]">
               <Scale className="h-[16px] w-[16px]" strokeWidth={2} />
             </div>
             <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#1C1C1E] dark:text-white leading-tight truncate">
@@ -305,9 +305,9 @@ export function BodyWeightCard({
                     x2="100%"
                     y2="0%"
                   >
-                    <stop offset="0%" stopColor="#1D4ED8" />
-                    <stop offset="55%" stopColor="#3B82F6" />
-                    <stop offset="100%" stopColor="#60A5FA" />
+                    <stop offset="0%" stopColor="var(--weight-line-start)" />
+                    <stop offset="55%" stopColor="var(--weight-line-mid)" />
+                    <stop offset="100%" stopColor="var(--weight-line-end)" />
                   </linearGradient>
 
                   <linearGradient
@@ -317,9 +317,9 @@ export function BodyWeightCard({
                     x2="0%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.30" />
-                    <stop offset="55%" stopColor="#2563EB" stopOpacity="0.11" />
-                    <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
+                    <stop offset="0%" stopColor="var(--weight-area-top)" stopOpacity="0.28" />
+                    <stop offset="55%" stopColor="var(--weight-area-mid)" stopOpacity="0.10" />
+                    <stop offset="100%" stopColor="var(--weight-area-mid)" stopOpacity="0" />
                   </linearGradient>
                 </defs>
 
@@ -398,7 +398,7 @@ export function BodyWeightCard({
                         y1={PAD_TOP}
                         x2={activeCoord.x}
                         y2={chartGeometry.baselineY}
-                        stroke="#3B82F6"
+                        stroke="var(--weight-dot)"
                         strokeOpacity={0.5}
                         strokeWidth={1.25}
                         strokeDasharray="3 3"
@@ -435,7 +435,7 @@ export function BodyWeightCard({
                         cx={x}
                         cy={y}
                         r={isInspected ? 9 : isLast ? 7 : 0}
-                        fill="#3B82F6"
+                        fill="var(--weight-dot)"
                         initial={false}
                         animate={{
                           r: isInspected ? 9.5 : isLast ? 6.5 : 0,
@@ -453,8 +453,8 @@ export function BodyWeightCard({
                         cx={x}
                         cy={y}
                         r={isInspected ? 5.2 : isLast ? 4.2 : 3.4}
-                        fill={isInspected ? '#3B82F6' : '#FFFFFF'}
-                        stroke={isInspected ? '#FFFFFF' : '#2563EB'}
+                        fill={isInspected ? 'var(--weight-dot)' : '#FFFFFF'}
+                        stroke={isInspected ? '#FFFFFF' : 'var(--weight-dot)'}
                         strokeWidth={isInspected ? 2.2 : 2}
                         initial={{ scale: 0.6, opacity: 0 }}
                         animate={{

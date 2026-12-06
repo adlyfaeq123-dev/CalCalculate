@@ -172,20 +172,20 @@ export function WeeklyCalorieChart({
                     ? Math.max((point.calories / chartMax) * 100, 7)
                     : 0;
 
-                let barColorClass = 'bg-[#E2E8F0] dark:bg-white/[0.08]';
+                let barColorClass = 'bg-[#143A2C]/[0.09] dark:bg-white/[0.08]';
                 let selectedGlowClass =
-                  'ring-2 ring-[#3B82F6]/65 ring-offset-1 dark:ring-offset-[#13151C] shadow-[0_4px_14px_rgba(37,99,235,0.34)]';
+                  'ring-2 ring-[#1B4332]/55 dark:ring-[#3B82F6]/65 ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#13151C] shadow-[0_4px_14px_rgba(20,58,44,0.22)] dark:shadow-[0_4px_14px_rgba(37,99,235,0.34)]';
                 if (point.calories > 0) {
                   if (point.withinGoal) {
                     barColorClass =
-                      'bg-gradient-to-t from-[#1D4ED8] via-[#2563EB] to-[#60A5FA]';
+                      'bg-gradient-to-t from-[#143A2C] via-[#1B4332] to-[#2D6A4F] dark:from-[#1D4ED8] dark:via-[#2563EB] dark:to-[#60A5FA]';
                     selectedGlowClass =
-                      'ring-2 ring-[#60A5FA]/80 ring-offset-1 dark:ring-offset-[#13151C] shadow-[0_0_18px_rgba(59,130,246,0.52)]';
+                      'ring-2 ring-[#2D6A4F]/75 dark:ring-[#60A5FA]/80 ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#13151C] shadow-[0_0_16px_rgba(20,58,44,0.34)] dark:shadow-[0_0_18px_rgba(59,130,246,0.52)]';
                   } else {
                     barColorClass =
-                      'bg-gradient-to-t from-[#EA580C] via-[#F97316] to-[#FB923C]';
+                      'bg-gradient-to-t from-[#DB2777] via-[#EC4899] to-[#FF2D87] dark:from-[#EA580C] dark:via-[#F97316] dark:to-[#FB923C]';
                     selectedGlowClass =
-                      'ring-2 ring-[#F97316]/80 ring-offset-1 dark:ring-offset-[#13151C] shadow-[0_0_18px_rgba(249,115,22,0.52)]';
+                      'ring-2 ring-[#EC4899]/75 dark:ring-[#F97316]/80 ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#13151C] shadow-[0_0_16px_rgba(236,72,153,0.4)] dark:shadow-[0_0_18px_rgba(249,115,22,0.52)]';
                   }
                 }
 

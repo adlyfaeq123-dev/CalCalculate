@@ -29,17 +29,17 @@ const STATUS_STYLE: Record<
 > = {
   'on-track': {
     label: 'On Track',
-    accentText: 'text-[#EA580C] dark:text-[#F97316]',
+    accentText: 'text-[#EC4899] dark:text-[#F97316]',
     pillBg:
-      'bg-[#2563EB]/12 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
-    dotBg: 'bg-[#2563EB] dark:bg-[#3B82F6]',
+      'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
+    dotBg: 'bg-[#1B4332] dark:bg-[#3B82F6]',
   },
   approaching: {
     label: 'Near Limit',
-    accentText: 'text-[#EA580C] dark:text-[#F97316]',
+    accentText: 'text-[#EC4899] dark:text-[#F97316]',
     pillBg:
-      'bg-[#F97316]/14 dark:bg-[#F97316]/20 text-[#EA580C] dark:text-[#FB923C]',
-    dotBg: 'bg-[#F97316] dark:bg-[#F97316]',
+      'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]',
+    dotBg: 'bg-[#EC4899] dark:bg-[#F97316]',
   },
   exceeded: {
     label: 'Over Limit',
@@ -72,9 +72,9 @@ export function CalorieSummaryCard({
       taken: summary.macros.taken.protein,
       target: summary.macros.targets.protein,
       barColor:
-        'bg-gradient-to-r from-[#2563EB] to-[#3B82F6] dark:from-[#2563EB] dark:to-[#60A5FA] shadow-[0_0_8px_rgba(59,130,246,0.45)]',
+        'bg-gradient-to-r from-[#2D6A4F] to-[#1B4332] dark:from-[#2563EB] dark:to-[#60A5FA] shadow-[0_0_6px_rgba(27,67,50,0.3)] dark:shadow-[0_0_8px_rgba(59,130,246,0.45)]',
       pillClass:
-        'bg-[#2563EB]/12 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
+        'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
     },
     {
       id: 'carbs',
@@ -82,9 +82,9 @@ export function CalorieSummaryCard({
       taken: summary.macros.taken.carbs,
       target: summary.macros.targets.carbs,
       barColor:
-        'bg-gradient-to-r from-[#F97316] to-[#FF6B00] dark:from-[#F97316] dark:to-[#FB923C] shadow-[0_0_8px_rgba(249,115,22,0.45)]',
+        'bg-gradient-to-r from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FB923C] shadow-[0_0_6px_rgba(236,72,153,0.35)] dark:shadow-[0_0_8px_rgba(249,115,22,0.45)]',
       pillClass:
-        'bg-[#F97316]/14 dark:bg-[#F97316]/20 text-[#EA580C] dark:text-[#FB923C]',
+        'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]',
     },
     {
       id: 'fat',
@@ -92,9 +92,9 @@ export function CalorieSummaryCard({
       taken: summary.macros.taken.fat,
       target: summary.macros.targets.fat,
       barColor:
-        'bg-gradient-to-r from-[#64748B] to-[#94A3B8] dark:from-[#60A5FA]/80 dark:to-[#94A3B8] shadow-[0_0_6px_rgba(148,163,184,0.35)]',
+        'bg-gradient-to-r from-[#52796F] to-[#3D5A52] dark:from-[#60A5FA]/80 dark:to-[#94A3B8] shadow-[0_0_5px_rgba(82,121,111,0.28)] dark:shadow-[0_0_6px_rgba(148,163,184,0.35)]',
       pillClass:
-        'bg-[#64748B]/12 dark:bg-[#94A3B8]/18 text-[#475569] dark:text-[#94A3B8]',
+        'bg-[#52796F]/14 dark:bg-[#94A3B8]/18 text-[#4A6358] dark:text-[#94A3B8]',
     },
   ];
 

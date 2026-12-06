@@ -111,7 +111,7 @@ export function TopHeader({
   };
 
   return (
-    <header className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-[#F4F6FA]/78 dark:bg-[#090A0F]/75 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.06] shadow-[0_1px_12px_rgba(15,23,42,0.03)] dark:shadow-none transition-colors duration-200">
+    <header className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-[#F5EFE6]/78 dark:bg-[#090A0F]/75 backdrop-blur-2xl border-b border-[#143A2C]/[0.08] dark:border-white/[0.06] shadow-[0_1px_12px_rgba(20,58,44,0.03)] dark:shadow-none transition-colors duration-200">
       <AnimatePresence>
         {!isOnline && (
           <motion.div
@@ -143,16 +143,16 @@ export function TopHeader({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16 }}
-                className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#8E8E93] dark:text-[#98989D] leading-tight truncate"
+                className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#4A6358] dark:text-[#98989D] leading-tight truncate"
               >
                 {overlineText}
               </motion.p>
             </AnimatePresence>
-            <h1 className="font-display text-[34px] font-bold tracking-[-0.025em] text-[#1C1C1E] dark:text-white leading-[1.1] mt-0.5">
+            <h1 className="font-display text-[34px] font-bold tracking-[-0.025em] text-[#143A2C] dark:text-white leading-[1.1] mt-0.5">
               {TAB_TITLES[activeTab]}
             </h1>
             {summaryGreeting && (
-              <p className="text-[13px] font-medium text-[#8E8E93] dark:text-[#98989D] leading-snug mt-0.5 truncate">
+              <p className="text-[13px] font-medium text-[#4A6358] dark:text-[#98989D] leading-snug mt-0.5 truncate">
                 {summaryGreeting}
               </p>
             )}
@@ -252,7 +252,7 @@ export function TopHeader({
                 }
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 dark:bg-[#13151C]/85 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md text-[#0F172A] dark:text-white transition-all">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFDF9]/85 dark:bg-[#13151C]/85 border border-[#143A2C]/10 dark:border-white/[0.08] shadow-[0_2px_8px_rgba(20,58,44,0.05)] backdrop-blur-md text-[#143A2C] dark:text-white transition-all">
                   {summaryViewMode === 'widget' ? (
                     <Maximize2
                       className="h-[16px] w-[16px] accent-text"
@@ -281,10 +281,10 @@ export function TopHeader({
               title={themeTooltip}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 dark:bg-[#13151C]/85 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md text-[#0F172A] dark:text-white transition-all">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFDF9]/85 dark:bg-[#13151C]/85 border border-[#143A2C]/10 dark:border-white/[0.08] shadow-[0_2px_8px_rgba(20,58,44,0.05)] backdrop-blur-md text-[#143A2C] dark:text-white transition-all">
                 {theme === 'light' ? (
                   <Sun
-                    className="h-[18px] w-[18px] text-[#F97316]"
+                    className="h-[18px] w-[18px] text-[#EC4899]"
                     strokeWidth={2}
                   />
                 ) : theme === 'dark' ? (
@@ -342,7 +342,7 @@ export function TopHeader({
                 className="flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-[11px] hover:bg-black/[0.03] dark:hover:bg-white/[0.06] active:scale-[0.98] transition"
               >
                 <Calendar
-                  className="h-3.5 w-3.5 text-[#8E8E93] dark:text-[#98989D] shrink-0"
+                  className="h-3.5 w-3.5 text-[#4A6358] dark:text-[#98989D] shrink-0"
                   strokeWidth={2}
                 />
                 <AnimatePresence mode="wait" initial={false}>
@@ -364,11 +364,11 @@ export function TopHeader({
                     }}
                     className="inline-flex items-center gap-1 whitespace-nowrap"
                   >
-                    <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#1C1C1E] dark:text-white">
+                    <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#143A2C] dark:text-white">
                       {meta.switcherLabel}
                     </span>
                     {(meta.isToday || meta.isYesterday) && (
-                      <span className="text-[13px] font-normal text-[#8E8E93] dark:text-[#98989D]">
+                      <span className="text-[13px] font-normal text-[#4A6358] dark:text-[#98989D]">
                         · {meta.shortDate}
                       </span>
                     )}

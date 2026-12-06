@@ -28,9 +28,9 @@ export function UpdateBanner({
           className="pointer-events-none fixed top-[max(0.85rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[75] w-[calc(100%-2rem)] max-w-[390px]"
         >
           <div className="pointer-events-auto rounded-full p-[1px] ai-iridescent-border shadow-[0_10px_32px_rgba(0,0,0,0.16)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
-            <div className="rounded-full bg-white/92 dark:bg-[#13151C]/94 backdrop-blur-2xl pl-3 pr-1.5 py-1.5 flex items-center justify-between gap-2">
+            <div className="rounded-full bg-[#FFFDF9]/94 dark:bg-[#13151C]/94 backdrop-blur-2xl pl-3 pr-1.5 py-1.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/14 dark:bg-[#3B82F6]/22 text-[#2563EB] dark:text-[#60A5FA]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#1B4332]/12 dark:bg-[#3B82F6]/22 text-[#143A2C] dark:text-[#60A5FA]">
                   {isUpdating ? (
                     <RefreshCw
                       className="h-3.5 w-3.5 animate-spin"
@@ -40,7 +40,7 @@ export function UpdateBanner({
                     <Sparkles className="h-3.5 w-3.5" strokeWidth={2.2} />
                   )}
                 </span>
-                <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#0F172A] dark:text-white truncate">
+                <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#143A2C] dark:text-white truncate">
                   {isUpdating ? 'Updating app...' : 'Update Available'}
                 </span>
               </div>

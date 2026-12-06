@@ -7,6 +7,8 @@ export interface AccentPreset {
   darkHex: string;
   lightRgb: string;
   darkRgb: string;
+  lightGradStart?: string;
+  lightGradEnd?: string;
   gradStart: string;
   gradEnd: string;
   swatchClass: string;
@@ -24,10 +26,12 @@ export const APP_ACCENT_PRESETS: AccentPreset[] = [
   {
     id: 'blue',
     label: 'Obsidian Blue & Orange',
-    lightHex: '#2563EB',
+    lightHex: '#143A2C',
     darkHex: '#3B82F6',
-    lightRgb: '37, 99, 235',
+    lightRgb: '20, 58, 44',
     darkRgb: '59, 130, 246',
+    lightGradStart: '#1B4332',
+    lightGradEnd: '#143A2C',
     gradStart: '#2563EB',
     gradEnd: '#3B82F6',
     swatchClass: 'bg-gradient-to-br from-[#2563EB] via-[#3B82F6] to-[#F97316]',
@@ -100,6 +104,12 @@ export function applyAccentToDocument(
     '--app-accent-rgb',
     isDark ? preset.darkRgb : preset.lightRgb
   );
-  root.style.setProperty('--app-accent-grad-start', preset.gradStart);
-  root.style.setProperty('--app-accent-grad-end', preset.gradEnd);
+  root.style.setProperty(
+    '--app-accent-grad-start',
+    isDark ? preset.gradStart : (preset.lightGradStart ?? preset.gradStart)
+  );
+  root.style.setProperty(
+    '--app-accent-grad-end',
+    isDark ? preset.gradEnd : (preset.lightGradEnd ?? preset.gradEnd)
+  );
 }

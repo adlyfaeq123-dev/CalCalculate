@@ -24,10 +24,10 @@ export function MealsOverview({
   return (
     <section aria-label="Meals overview" className="space-y-3">
       <div className="flex items-baseline justify-between px-1">
-        <h2 className="font-display text-[20px] font-bold tracking-[-0.02em] text-[#1C1C1E] dark:text-white">
+        <h2 className="font-display text-[20px] font-bold tracking-[-0.02em] text-[#143A2C] dark:text-white">
           {heading}
         </h2>
-        <span className="text-[13px] font-normal text-[#8E8E93] dark:text-[#98989D] tabular-nums">
+        <span className="text-[13px] font-normal text-[#4A6358] dark:text-[#98989D] tabular-nums">
           {totalItems === 0
             ? 'No items'
             : `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`}

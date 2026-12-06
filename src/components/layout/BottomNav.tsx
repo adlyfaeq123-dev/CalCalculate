@@ -51,7 +51,7 @@ export function BottomNav({
         className={`relative flex flex-col items-center justify-center min-h-11 min-w-11 px-1 py-1 rounded-2xl transition-colors ${
           isActive
             ? 'accent-text'
-            : 'text-[#8E8E93] dark:text-[#98989D] hover:text-[#1C1C1E] dark:hover:text-white'
+            : 'text-[#4A6358] dark:text-[#98989D] hover:text-[#143A2C] dark:hover:text-white'
         }`}
       >
         {isActive && (
@@ -78,12 +78,12 @@ export function BottomNav({
         {/* Soft vertical gradient fade so scrolling cards dissolve smoothly behind the bar */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-9 inset-x-0 bottom-0 bg-gradient-to-t from-[#F4F6FA]/92 via-[#F4F6FA]/55 to-transparent dark:from-[#090A0F]/92 dark:via-[#090A0F]/55 to-transparent"
+          className="pointer-events-none absolute -top-9 inset-x-0 bottom-0 bg-gradient-to-t from-[#F5EFE6]/94 via-[#F5EFE6]/60 to-transparent dark:from-[#090A0F]/92 dark:via-[#090A0F]/55 to-transparent"
         />
 
         <nav
           aria-label="Tab bar"
-          className="pointer-events-auto relative w-full bg-[#F4F6FA]/72 dark:bg-[#090A0F]/70 backdrop-blur-2xl border-t border-black/[0.05] dark:border-white/[0.06] px-2 pt-2 pb-[max(env(safe-area-inset-bottom),10px)] transition-colors duration-200"
+          className="pointer-events-auto relative w-full bg-[#F5EFE6]/75 dark:bg-[#090A0F]/70 backdrop-blur-2xl border-t border-[#143A2C]/[0.08] dark:border-white/[0.06] px-2 pt-2 pb-[max(env(safe-area-inset-bottom),10px)] transition-colors duration-200"
         >
           <div className="relative z-10 grid grid-cols-5 items-center">
             {LEFT_TABS.map(renderTab)}

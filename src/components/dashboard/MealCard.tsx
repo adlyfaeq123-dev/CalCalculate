@@ -29,12 +29,12 @@ const MEAL_TARGET_RANGES_KCAL: Record<MealType, [number, number]> = {
 
 const UNIFIED_MEAL_STYLE = {
   iconBadge:
-    'bg-[#2563EB]/12 dark:bg-[#3B82F6]/16 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/15 dark:border-[#3B82F6]/22 shadow-[0_0_12px_rgba(37,99,235,0.16)]',
+    'bg-[#1B4332]/10 dark:bg-[#3B82F6]/16 text-[#143A2C] dark:text-[#60A5FA] border border-[#143A2C]/14 dark:border-[#3B82F6]/22 shadow-[0_0_10px_rgba(20,58,44,0.08)] dark:shadow-[0_0_12px_rgba(37,99,235,0.16)]',
   cardTint:
-    'bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.08),transparent_56%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.12),transparent_58%)]',
-  subtotalColor: 'text-[#2563EB] dark:text-[#60A5FA]',
+    'bg-[radial-gradient(ellipse_at_top_left,rgba(27,67,50,0.06),transparent_56%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.12),transparent_58%)]',
+  subtotalColor: 'text-[#1B4332] dark:text-[#60A5FA]',
   addBtn:
-    'bg-[#F97316]/12 dark:bg-[#F97316]/16 text-[#EA580C] dark:text-[#FB923C] border border-[#F97316]/20 dark:border-[#F97316]/26 hover:bg-[#F97316]/20 dark:hover:bg-[#F97316]/26',
+    'bg-[#EC4899]/12 dark:bg-[#F97316]/16 text-[#DB2777] dark:text-[#FB923C] border border-[#EC4899]/22 dark:border-[#F97316]/26 hover:bg-[#EC4899]/20 dark:hover:bg-[#F97316]/26',
 };
 
 const MEAL_VISUALS: Record<
@@ -97,14 +97,14 @@ export function MealCard({
               <Icon className="h-[18px] w-[18px]" strokeWidth={1.95} />
             </div>
             <div className="min-w-0">
-              <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1C1C1E] dark:text-white leading-tight">
+              <h3 className="text-[17px] font-semibold tracking-[-0.015em] text-[#143A2C] dark:text-white leading-tight">
                 {meal.label}
               </h3>
               <p
                 className={`text-[13px] tabular-nums leading-tight mt-0.5 ${
                   hasItems
                     ? `font-semibold ${visual.subtotalColor}`
-                    : 'font-normal text-[#8E8E93] dark:text-[#98989D]'
+                    : 'font-normal text-[#4A6358] dark:text-[#98989D]'
                 }`}
               >
                 {hasItems
@@ -160,18 +160,18 @@ export function MealCard({
                       }`}
                     >
                       <div className="min-w-0 py-1">
-                        <p className="text-[15px] font-normal tracking-[-0.01em] text-[#1C1C1E] dark:text-white truncate">
+                        <p className="text-[15px] font-normal tracking-[-0.01em] text-[#143A2C] dark:text-white truncate">
                           {item.name}
                         </p>
-                        <p className="text-[13px] text-[#8E8E93] dark:text-[#98989D] truncate mt-0.5">
+                        <p className="text-[13px] text-[#4A6358] dark:text-[#98989D] truncate mt-0.5">
                           {formatLoggedServing(item.servingSize, item.servings)}
                         </p>
                       </div>
 
                       <div className="flex items-center shrink-0">
-                        <span className="text-[15px] font-semibold text-[#1C1C1E] dark:text-white tabular-nums whitespace-nowrap mr-0.5">
+                        <span className="text-[15px] font-semibold text-[#143A2C] dark:text-white tabular-nums whitespace-nowrap mr-0.5">
                           {formatEnergyNumber(item.calories, energyUnit)}
-                          <span className="text-[13px] font-normal text-[#8E8E93] dark:text-[#98989D] ml-1">
+                          <span className="text-[13px] font-normal text-[#4A6358] dark:text-[#98989D] ml-1">
                             {energyUnit}
                           </span>
                         </span>

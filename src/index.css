@@ -20,19 +20,34 @@
 
 :root {
   color-scheme: light;
-  --app-accent: #2563EB;
-  --app-accent-rgb: 37, 99, 235;
-  --app-accent-grad-start: #2563EB;
-  --app-accent-grad-end: #3B82F6;
-  --app-cta: #F97316;
-  --app-cta-end: #FF6B00;
-  --app-cta-rgb: 249, 115, 22;
-  --ring-green-start: #2563EB;
-  --ring-green-end: #F97316;
-  --ring-orange-start: #F97316;
-  --ring-orange-end: #FF6B00;
-  --ring-red-start: #FF6B00;
-  --ring-red-end: #EF4444;
+  --app-accent: #143A2C;
+  --app-accent-rgb: 20, 58, 44;
+  --app-accent-grad-start: #1B4332;
+  --app-accent-grad-end: #143A2C;
+  --app-cta: #EC4899;
+  --app-cta-end: #FF2D87;
+  --app-cta-rgb: 236, 72, 153;
+  --ring-green-start: #1B4332;
+  --ring-green-end: #EC4899;
+  --ring-orange-start: #EC4899;
+  --ring-orange-end: #FF2D87;
+  --ring-red-start: #FF2D87;
+  --ring-red-end: #DC2626;
+  --water-low-top: #52796F;
+  --water-low-bottom: #2D6A4F;
+  --water-mid-top: #2D6A4F;
+  --water-mid-bottom: #1B4332;
+  --water-full-top: #2D6A4F;
+  --water-full-bottom: #143A2C;
+  --water-glow-low: rgba(20, 58, 44, 0.16);
+  --water-glow-mid: rgba(20, 58, 44, 0.22);
+  --water-glow-full: rgba(20, 58, 44, 0.26);
+  --weight-line-start: #2D6A4F;
+  --weight-line-mid: #1B4332;
+  --weight-line-end: #143A2C;
+  --weight-area-top: #1B4332;
+  --weight-area-mid: #2D6A4F;
+  --weight-dot: #143A2C;
 }
 
 .dark {
@@ -50,6 +65,21 @@
   --ring-orange-end: #FF6B00;
   --ring-red-start: #FF6B00;
   --ring-red-end: #EF4444;
+  --water-low-top: #60A5FA;
+  --water-low-bottom: #2563EB;
+  --water-mid-top: #3B82F6;
+  --water-mid-bottom: #1D4ED8;
+  --water-full-top: #60A5FA;
+  --water-full-bottom: #2563EB;
+  --water-glow-low: rgba(59, 130, 246, 0.24);
+  --water-glow-mid: rgba(37, 99, 235, 0.36);
+  --water-glow-full: rgba(59, 130, 246, 0.55);
+  --weight-line-start: #1D4ED8;
+  --weight-line-mid: #3B82F6;
+  --weight-line-end: #60A5FA;
+  --weight-area-top: #3B82F6;
+  --weight-area-mid: #2563EB;
+  --weight-dot: #3B82F6;
 }
 
 @layer base {
@@ -123,16 +153,16 @@
   animation: ios-fade-in 0.22s ease-out forwards;
 }
 
-/* Apple Glass / Obsidian Matte-Glass Surfaces (60% Main) */
+/* Apple Glass / Warm Cream (Light) & Obsidian (Dark) Matte-Glass Surfaces */
 .glass-card {
   position: relative;
-  background-color: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
-  border: 1px solid rgba(226, 232, 240, 0.9);
+  background-color: rgba(255, 253, 249, 0.8);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(20, 58, 44, 0.1);
   box-shadow:
-    0 8px 30px rgba(15, 23, 42, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 8px 30px rgba(20, 58, 44, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 .dark .glass-card {
@@ -216,8 +246,15 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-/* 10% Loud Focal CTA Utilities (Vibrant Orange #F97316 / #FF6B00) */
+/* 10% Loud Focal CTA Utilities (Light: Vibrant Pink #EC4899/#FF2D87 · Dark: Vibrant Orange #F97316/#FF6B00) */
 .cta-orange-fab {
+  background: linear-gradient(135deg, #EC4899 0%, #FF2D87 100%);
+  box-shadow:
+    0 0 20px rgba(236, 72, 153, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.dark .cta-orange-fab {
   background: linear-gradient(135deg, #FF6B00 0%, #F97316 100%);
   box-shadow:
     0 0 24px rgba(249, 115, 22, 0.45),
@@ -225,6 +262,13 @@
 }
 
 .cta-orange-btn {
+  background: linear-gradient(135deg, #EC4899 0%, #FF2D87 100%);
+  box-shadow:
+    0 4px 18px rgba(236, 72, 153, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.dark .cta-orange-btn {
   background: linear-gradient(135deg, #F97316 0%, #FF6B00 100%);
   box-shadow:
     0 4px 18px rgba(249, 115, 22, 0.38),
@@ -277,9 +321,9 @@
 .ai-iridescent-border {
   background: linear-gradient(
     135deg,
-    rgba(37, 99, 235, 0.42) 0%,
-    rgba(59, 130, 246, 0.32) 55%,
-    rgba(249, 115, 22, 0.36) 100%
+    rgba(20, 58, 44, 0.32) 0%,
+    rgba(45, 106, 79, 0.24) 55%,
+    rgba(236, 72, 153, 0.34) 100%
   );
   background-size: 220% 220%;
   animation: ai-iridescent-flow 8s ease infinite;

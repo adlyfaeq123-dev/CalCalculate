@@ -31,23 +31,23 @@ const APPLE_RING_PALETTE: Record<
   }
 > = {
   'on-track': {
-    trackClass: 'stroke-[#2563EB]/14 dark:stroke-white/[0.08]',
+    trackClass: 'stroke-[#143A2C]/12 dark:stroke-white/[0.08]',
     gradStart: 'var(--ring-green-start)',
     gradEnd: 'var(--ring-green-end)',
-    glowFilter: 'drop-shadow(0 0 11px rgba(249, 115, 22, 0.42))',
-    valueColor: 'text-[#0F172A] dark:text-white',
-    labelColor: 'text-[#64748B] dark:text-[#94A3B8]',
+    glowFilter: 'drop-shadow(0 0 10px rgba(var(--app-cta-rgb), 0.38))',
+    valueColor: 'text-[#143A2C] dark:text-white',
+    labelColor: 'text-[#4A6358] dark:text-[#94A3B8]',
   },
   approaching: {
-    trackClass: 'stroke-[#F97316]/18 dark:stroke-[#F97316]/16',
+    trackClass: 'stroke-[#EC4899]/16 dark:stroke-[#F97316]/16',
     gradStart: 'var(--ring-orange-start)',
     gradEnd: 'var(--ring-orange-end)',
-    glowFilter: 'drop-shadow(0 0 11px rgba(249, 115, 22, 0.5))',
-    valueColor: 'text-[#0F172A] dark:text-white',
-    labelColor: 'text-[#EA580C] dark:text-[#FB923C]',
+    glowFilter: 'drop-shadow(0 0 11px rgba(var(--app-cta-rgb), 0.48))',
+    valueColor: 'text-[#143A2C] dark:text-white',
+    labelColor: 'text-[#EC4899] dark:text-[#FB923C]',
   },
   exceeded: {
-    trackClass: 'stroke-[#EF4444]/18 dark:stroke-[#EF4444]/16',
+    trackClass: 'stroke-[#DC2626]/16 dark:stroke-[#EF4444]/16',
     gradStart: 'var(--ring-red-start)',
     gradEnd: 'var(--ring-red-end)',
     glowFilter: 'drop-shadow(0 0 12px rgba(239, 68, 68, 0.5))',
