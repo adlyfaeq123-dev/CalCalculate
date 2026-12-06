@@ -56,6 +56,16 @@ const MEAL_TARGET_RANGES_KCAL: Record<MealType, [number, number]> = {
 
 const SERVING_PRESETS = [0.5, 1, 1.5, 2];
 
+const UNIFIED_DIARY_MEAL_STYLE = {
+  iconBadge:
+    'bg-[#2563EB]/12 dark:bg-[#3B82F6]/16 text-[#2563EB] dark:text-[#60A5FA] border border-[#2563EB]/15 dark:border-[#3B82F6]/22 shadow-[0_0_12px_rgba(37,99,235,0.16)]',
+  cardTint:
+    'bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.08),transparent_56%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.12),transparent_58%)]',
+  subtotalColor: 'text-[#2563EB] dark:text-[#60A5FA]',
+  addBtn:
+    'bg-[#F97316]/12 dark:bg-[#F97316]/16 text-[#EA580C] dark:text-[#FB923C] border border-[#F97316]/20 dark:border-[#F97316]/26 hover:bg-[#F97316]/20 dark:hover:bg-[#F97316]/26',
+};
+
 const MEAL_VISUALS: Record<
   MealType,
   {
@@ -66,46 +76,10 @@ const MEAL_VISUALS: Record<
     addBtn: string;
   }
 > = {
-  breakfast: {
-    icon: Sunrise,
-    iconBadge:
-      'bg-gradient-to-br from-[#FFB340]/25 to-[#FF9500]/18 dark:from-[#FFB340]/28 dark:to-[#FF9F0A]/18 text-[#D97706] dark:text-[#FF9F0A] shadow-[0_0_12px_rgba(255,149,0,0.22)]',
-    cardTint:
-      'bg-[radial-gradient(ellipse_at_top_left,rgba(255,149,0,0.12),transparent_58%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(255,159,10,0.14),transparent_60%)]',
-    subtotalColor: 'text-[#C26D00] dark:text-[#FFB340]',
-    addBtn:
-      'bg-[#FF9500]/14 dark:bg-[#FF9F0A]/20 text-[#D97706] dark:text-[#FF9F0A] hover:bg-[#FF9500]/22 dark:hover:bg-[#FF9F0A]/28',
-  },
-  lunch: {
-    icon: Utensils,
-    iconBadge:
-      'bg-gradient-to-br from-[#4CD964]/25 to-[#34C759]/18 dark:from-[#4AE06E]/28 dark:to-[#30D158]/18 text-[#1E8E3E] dark:text-[#30D158] shadow-[0_0_12px_rgba(52,199,89,0.22)]',
-    cardTint:
-      'bg-[radial-gradient(ellipse_at_top_left,rgba(52,199,89,0.12),transparent_58%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(48,209,88,0.14),transparent_60%)]',
-    subtotalColor: 'text-[#1E8E3E] dark:text-[#30D158]',
-    addBtn:
-      'bg-[#34C759]/14 dark:bg-[#30D158]/20 text-[#1E8E3E] dark:text-[#30D158] hover:bg-[#34C759]/22 dark:hover:bg-[#30D158]/28',
-  },
-  dinner: {
-    icon: Moon,
-    iconBadge:
-      'bg-gradient-to-br from-[#7D7AFF]/25 to-[#5856D6]/18 dark:from-[#7D7AFF]/28 dark:to-[#5E5CE6]/18 text-[#5856D6] dark:text-[#8E8CFF] shadow-[0_0_12px_rgba(88,86,214,0.24)]',
-    cardTint:
-      'bg-[radial-gradient(ellipse_at_top_left,rgba(88,86,214,0.12),transparent_58%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(94,92,230,0.16),transparent_60%)]',
-    subtotalColor: 'text-[#5856D6] dark:text-[#9896FF]',
-    addBtn:
-      'bg-[#5856D6]/14 dark:bg-[#5E5CE6]/22 text-[#5856D6] dark:text-[#9896FF] hover:bg-[#5856D6]/22 dark:hover:bg-[#5E5CE6]/30',
-  },
-  snacks: {
-    icon: Cookie,
-    iconBadge:
-      'bg-gradient-to-br from-[#FF6482]/25 to-[#FF2D55]/18 dark:from-[#FF6482]/28 dark:to-[#FF375F]/18 text-[#E01E48] dark:text-[#FF375F] shadow-[0_0_12px_rgba(255,45,85,0.22)]',
-    cardTint:
-      'bg-[radial-gradient(ellipse_at_top_left,rgba(255,45,85,0.11),transparent_58%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(255,55,95,0.14),transparent_60%)]',
-    subtotalColor: 'text-[#D61F46] dark:text-[#FF6482]',
-    addBtn:
-      'bg-[#FF2D55]/14 dark:bg-[#FF375F]/20 text-[#E01E48] dark:text-[#FF6482] hover:bg-[#FF2D55]/22 dark:hover:bg-[#FF375F]/28',
-  },
+  breakfast: { icon: Sunrise, ...UNIFIED_DIARY_MEAL_STYLE },
+  lunch: { icon: Utensils, ...UNIFIED_DIARY_MEAL_STYLE },
+  dinner: { icon: Moon, ...UNIFIED_DIARY_MEAL_STYLE },
+  snacks: { icon: Cookie, ...UNIFIED_DIARY_MEAL_STYLE },
 };
 
 const SOURCE_BADGE_STYLES: Record<FoodSource, string> = {
@@ -219,19 +193,19 @@ export function DiaryMealCard({
 
               {hasItems ? (
                 <p className="text-[11.5px] font-medium tabular-nums leading-tight mt-0.5 truncate">
-                  <span className="text-[#007AFF] dark:text-[#0A84FF]">
+                  <span className="text-[#2563EB] dark:text-[#60A5FA]">
                     P {macros.protein}g
                   </span>
-                  <span className="text-[#AEAEB2] dark:text-[#636366] mx-1">
+                  <span className="text-[#94A3B8]/60 dark:text-[#64748B] mx-1">
                     ·
                   </span>
-                  <span className="text-[#FF9500] dark:text-[#FF9F0A]">
+                  <span className="text-[#EA580C] dark:text-[#FB923C]">
                     C {macros.carbs}g
                   </span>
-                  <span className="text-[#AEAEB2] dark:text-[#636366] mx-1">
+                  <span className="text-[#94A3B8]/60 dark:text-[#64748B] mx-1">
                     ·
                   </span>
-                  <span className="text-[#AF52DE] dark:text-[#BF5AF2]">
+                  <span className="text-[#475569] dark:text-[#94A3B8]">
                     F {macros.fat}g
                   </span>
                 </p>

@@ -393,12 +393,12 @@ export function AiQuickLogView({
           />
         </section>
 
-        {/* Estimate CTA */}
+        {/* Estimate CTA — 10% Loud Vibrant Orange */}
         <motion.button
           type="submit"
           whileTap={canEstimate ? { scale: 0.98 } : undefined}
           disabled={!canEstimate}
-          className="w-full min-h-12 rounded-[14px] bg-gradient-to-r from-[#007AFF] via-[#8E5BF5] to-[#AF52DE] text-white text-[15.5px] font-semibold tracking-[-0.015em] shadow-[0_6px_20px_rgba(142,91,245,0.34),inset_0_1px_0_rgba(255,255,255,0.35)] flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none transition"
+          className="w-full min-h-12 rounded-[14px] cta-orange-btn text-white text-[15.5px] font-semibold tracking-[-0.015em] flex items-center justify-center gap-2 disabled:opacity-40 disabled:pointer-events-none hover:brightness-105 transition"
         >
           {isEstimating ? (
             <>
@@ -630,13 +630,13 @@ export function AiQuickLogView({
               </div>
             </div>
 
-            {/* Confirm Log CTA */}
+            {/* Confirm Log CTA — 10% Loud Vibrant Orange */}
             <motion.button
               type="button"
               whileTap={checkedTotals.count > 0 ? { scale: 0.98 } : undefined}
               disabled={checkedTotals.count === 0}
               onClick={handleConfirmLog}
-              className="w-full min-h-12 rounded-[14px] accent-gradient-btn text-white text-[15.5px] font-semibold tracking-[-0.015em] disabled:opacity-40 disabled:pointer-events-none transition"
+              className="w-full min-h-12 rounded-[14px] cta-orange-btn text-white text-[15.5px] font-semibold tracking-[-0.015em] disabled:opacity-40 disabled:pointer-events-none hover:brightness-105 transition"
             >
               {checkedTotals.count === 0
                 ? 'Select at least 1 item to log'

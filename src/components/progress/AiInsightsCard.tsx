@@ -44,17 +44,17 @@ const CATEGORY_ICON: Record<
 
 const CATEGORY_ICON_STYLE: Record<InsightCategory, string> = {
   calories:
-    'bg-gradient-to-br from-[#FF9500]/22 to-[#FF3B30]/18 dark:from-[#FF9F0A]/26 dark:to-[#FF453A]/20 text-[#E04F26] dark:text-[#FF7A59]',
+    'bg-[#F97316]/14 dark:bg-[#F97316]/20 text-[#EA580C] dark:text-[#FB923C]',
   protein:
-    'bg-gradient-to-br from-[#007AFF]/22 to-[#32ADE6]/18 dark:from-[#0A84FF]/26 dark:to-[#64D2FF]/20 text-[#007AFF] dark:text-[#64D2FF]',
+    'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
   balance:
-    'bg-gradient-to-br from-[#AF52DE]/22 to-[#FF2D55]/18 dark:from-[#BF5AF2]/26 dark:to-[#FF375F]/20 text-[#9B3CD6] dark:text-[#DA8FFF]',
+    'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
   timing:
-    'bg-gradient-to-br from-[#FFD60A]/24 to-[#FF9500]/18 dark:from-[#FFD60A]/24 dark:to-[#FF9F0A]/20 text-[#C26D00] dark:text-[#FFB340]',
+    'bg-[#F97316]/14 dark:bg-[#F97316]/20 text-[#EA580C] dark:text-[#FB923C]',
   hydration:
-    'bg-gradient-to-br from-[#32ADE6]/22 to-[#007AFF]/18 dark:from-[#64D2FF]/26 dark:to-[#0A84FF]/20 text-[#0077A3] dark:text-[#64D2FF]',
+    'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
   weight:
-    'bg-gradient-to-br from-[#AF52DE]/24 to-[#32ADE6]/22 dark:from-[#BF5AF2]/28 dark:to-[#64D2FF]/22 text-[#8944AB] dark:text-[#DA8FFF]',
+    'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]',
 };
 
 const TONE_STYLES: Record<
@@ -66,18 +66,18 @@ const TONE_STYLES: Record<
 > = {
   positive: {
     container:
-      'bg-[#34C759]/[0.07] dark:bg-[#30D158]/[0.10] border-[#34C759]/22 dark:border-[#30D158]/25',
-    tag: 'bg-[#34C759]/14 dark:bg-[#30D158]/22 text-[#1E8E3E] dark:text-[#30D158]',
+      'bg-[#2563EB]/[0.06] dark:bg-[#3B82F6]/[0.10] border-[#2563EB]/20 dark:border-[#3B82F6]/24',
+    tag: 'bg-[#2563EB]/14 dark:bg-[#3B82F6]/22 text-[#2563EB] dark:text-[#60A5FA]',
   },
   opportunity: {
     container:
-      'bg-white/65 dark:bg-white/[0.045] border-black/[0.06] dark:border-white/10',
-    tag: 'bg-[#FF9500]/14 dark:bg-[#FF9F0A]/22 text-[#B25000] dark:text-[#FFB340]',
+      'bg-white/65 dark:bg-white/[0.04] border-black/[0.06] dark:border-white/[0.08]',
+    tag: 'bg-[#F97316]/14 dark:bg-[#F97316]/22 text-[#EA580C] dark:text-[#FB923C]',
   },
   pattern: {
     container:
-      'bg-[#007AFF]/[0.06] dark:bg-[#0A84FF]/[0.10] border-[#007AFF]/18 dark:border-[#0A84FF]/24',
-    tag: 'bg-[#007AFF]/14 dark:bg-[#0A84FF]/22 text-[#007AFF] dark:text-[#64D2FF]',
+      'bg-[#2563EB]/[0.05] dark:bg-[#2563EB]/[0.09] border-[#2563EB]/18 dark:border-[#3B82F6]/22',
+    tag: 'bg-[#2563EB]/14 dark:bg-[#3B82F6]/22 text-[#2563EB] dark:text-[#60A5FA]',
   },
 };
 
@@ -100,17 +100,17 @@ export function AiInsightsCard({
     >
       <div className="glass-card rounded-[20.5px] p-4 overflow-hidden transition-colors duration-200">
         <div aria-hidden="true" className="glass-sheen" />
-        {/* Apple Intelligence Subtle Iridescent Gradient Wash */}
+        {/* Subtle Electric Blue Ambient Wash */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#007AFF]/[0.09] via-[#AF52DE]/[0.09] to-[#FF2D55]/[0.08] dark:from-[#0A84FF]/[0.14] dark:via-[#BF5AF2]/[0.14] dark:to-[#FF375F]/[0.12]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#2563EB]/[0.10] via-[#3B82F6]/[0.06] to-[#F97316]/[0.05] dark:from-[#2563EB]/[0.16] dark:via-[#3B82F6]/[0.09] dark:to-[#F97316]/[0.06]"
         />
 
         <div className="relative z-10 space-y-3.5">
           {/* Header Row: Sparkles + Title | Tappable Goal Pill */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-gradient-to-br from-[#007AFF]/18 via-[#AF52DE]/18 to-[#34C759]/18 dark:from-[#0A84FF]/25 dark:via-[#BF5AF2]/25 dark:to-[#30D158]/25 text-[#AF52DE] dark:text-[#BF5AF2]">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[#2563EB]/14 dark:bg-[#3B82F6]/22 border border-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]">
                 <Sparkles className="h-4 w-4" strokeWidth={2.1} />
               </div>
               <div className="min-w-0">

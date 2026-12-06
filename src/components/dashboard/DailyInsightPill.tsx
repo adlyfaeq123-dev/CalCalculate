@@ -10,9 +10,9 @@ interface DailyInsightPillProps {
 }
 
 const TONE_ACCENT = {
-  positive: 'text-[#248A3D] dark:text-[#30D158] bg-[#34C759]/14 dark:bg-[#30D158]/20',
-  opportunity: 'text-[#B25000] dark:text-[#FF9F0A] bg-[#FF9500]/14 dark:bg-[#FF9F0A]/20',
-  pattern: 'text-[#007AFF] dark:text-[#0A84FF] bg-[#007AFF]/14 dark:bg-[#0A84FF]/20',
+  positive: 'text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/14 dark:bg-[#3B82F6]/20',
+  opportunity: 'text-[#EA580C] dark:text-[#FB923C] bg-[#F97316]/14 dark:bg-[#F97316]/20',
+  pattern: 'text-[#2563EB] dark:text-[#60A5FA] bg-[#2563EB]/14 dark:bg-[#3B82F6]/20',
 };
 
 export function DailyInsightPill({

@@ -13,7 +13,7 @@ export function getNextTheme(current: ThemePreference): ThemePreference {
 }
 
 function loadStoredTheme(): ThemePreference {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (raw && VALID_THEMES.includes(raw as ThemePreference)) {
@@ -22,7 +22,7 @@ function loadStoredTheme(): ThemePreference {
   } catch {
     // Ignore storage errors
   }
-  return 'system';
+  return 'dark';
 }
 
 function getSystemPrefersDark(): boolean {
@@ -35,7 +35,7 @@ function applyThemeToDocument(resolved: ResolvedTheme): void {
   const root = document.documentElement;
   root.classList.toggle('dark', resolved === 'dark');
 
-  const themeColor = resolved === 'dark' ? '#000000' : '#F2F2F7';
+  const themeColor = resolved === 'dark' ? '#090A0F' : '#F4F6FA';
   root.style.backgroundColor = themeColor;
   if (document.body) {
     document.body.style.backgroundColor = themeColor;

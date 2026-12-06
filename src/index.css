@@ -20,30 +20,36 @@
 
 :root {
   color-scheme: light;
-  --app-accent: #007AFF;
-  --app-accent-rgb: 0, 122, 255;
-  --app-accent-grad-start: #007AFF;
-  --app-accent-grad-end: #5856D6;
-  --ring-green-start: #30D158;
-  --ring-green-end: #32ADE6;
-  --ring-orange-start: #FFD60A;
-  --ring-orange-end: #FF9500;
-  --ring-red-start: #FF6482;
-  --ring-red-end: #FF3B30;
+  --app-accent: #2563EB;
+  --app-accent-rgb: 37, 99, 235;
+  --app-accent-grad-start: #2563EB;
+  --app-accent-grad-end: #3B82F6;
+  --app-cta: #F97316;
+  --app-cta-end: #FF6B00;
+  --app-cta-rgb: 249, 115, 22;
+  --ring-green-start: #2563EB;
+  --ring-green-end: #F97316;
+  --ring-orange-start: #F97316;
+  --ring-orange-end: #FF6B00;
+  --ring-red-start: #FF6B00;
+  --ring-red-end: #EF4444;
 }
 
 .dark {
   color-scheme: dark;
-  --app-accent: #0A84FF;
-  --app-accent-rgb: 10, 132, 255;
-  --app-accent-grad-start: #0A84FF;
-  --app-accent-grad-end: #5E5CE6;
-  --ring-green-start: #30D158;
-  --ring-green-end: #64D2FF;
-  --ring-orange-start: #FFD60A;
-  --ring-orange-end: #FF9F0A;
-  --ring-red-start: #FF6482;
-  --ring-red-end: #FF453A;
+  --app-accent: #3B82F6;
+  --app-accent-rgb: 59, 130, 246;
+  --app-accent-grad-start: #2563EB;
+  --app-accent-grad-end: #3B82F6;
+  --app-cta: #F97316;
+  --app-cta-end: #FF6B00;
+  --app-cta-rgb: 249, 115, 22;
+  --ring-green-start: #3B82F6;
+  --ring-green-end: #F97316;
+  --ring-orange-start: #F97316;
+  --ring-orange-end: #FF6B00;
+  --ring-red-start: #FF6B00;
+  --ring-red-end: #EF4444;
 }
 
 @layer base {
@@ -117,24 +123,24 @@
   animation: ios-fade-in 0.22s ease-out forwards;
 }
 
-/* Apple Glass / Gloss / Matte Surfaces */
+/* Apple Glass / Obsidian Matte-Glass Surfaces (60% Main) */
 .glass-card {
   position: relative;
-  background-color: rgba(255, 255, 255, 0.76);
+  background-color: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(28px) saturate(165%);
   -webkit-backdrop-filter: blur(28px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(226, 232, 240, 0.9);
   box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.045),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 8px 30px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .dark .glass-card {
-  background-color: rgba(28, 28, 30, 0.74);
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(19, 21, 28, 0.75);
+  border-color: rgba(255, 255, 255, 0.08);
   box-shadow:
-    0 10px 34px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    0 12px 36px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .glass-sheen {
@@ -146,7 +152,7 @@
   border-top-right-radius: inherit;
   background: linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.48) 0%,
     rgba(255, 255, 255, 0) 100%
   );
 }
@@ -154,12 +160,12 @@
 .dark .glass-sheen {
   background: linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.06) 0%,
+    rgba(148, 163, 184, 0.07) 0%,
     rgba(255, 255, 255, 0) 100%
   );
 }
 
-/* Dynamic App Accent Utilities */
+/* Dynamic App Accent Utilities (30% Secondary Electric Blue) */
 .accent-text {
   color: var(--app-accent);
 }
@@ -169,7 +175,7 @@
 }
 
 .dark .accent-bg-soft {
-  background-color: rgba(var(--app-accent-rgb), 0.22);
+  background-color: rgba(var(--app-accent-rgb), 0.2);
 }
 
 .accent-border-soft {
@@ -187,8 +193,8 @@
     var(--app-accent-grad-end) 100%
   );
   box-shadow:
-    0 5px 18px rgba(var(--app-accent-rgb), 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    0 5px 18px rgba(var(--app-accent-rgb), 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
 }
 
 .accent-pill-airy {
@@ -196,7 +202,7 @@
 }
 
 .dark .accent-pill-airy {
-  background-color: rgba(var(--app-accent-rgb), 0.14);
+  background-color: rgba(var(--app-accent-rgb), 0.18);
 }
 
 .accent-fab-soft {
@@ -207,6 +213,21 @@
   );
   box-shadow:
     0 4px 14px rgba(var(--app-accent-rgb), 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* 10% Loud Focal CTA Utilities (Vibrant Orange #F97316 / #FF6B00) */
+.cta-orange-fab {
+  background: linear-gradient(135deg, #FF6B00 0%, #F97316 100%);
+  box-shadow:
+    0 0 24px rgba(249, 115, 22, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.cta-orange-btn {
+  background: linear-gradient(135deg, #F97316 0%, #FF6B00 100%);
+  box-shadow:
+    0 4px 18px rgba(249, 115, 22, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
@@ -256,9 +277,9 @@
 .ai-iridescent-border {
   background: linear-gradient(
     135deg,
-    rgba(0, 122, 255, 0.34) 0%,
-    rgba(175, 82, 222, 0.34) 50%,
-    rgba(52, 199, 89, 0.34) 100%
+    rgba(37, 99, 235, 0.42) 0%,
+    rgba(59, 130, 246, 0.32) 55%,
+    rgba(249, 115, 22, 0.36) 100%
   );
   background-size: 220% 220%;
   animation: ai-iridescent-flow 8s ease infinite;
@@ -267,9 +288,9 @@
 .dark .ai-iridescent-border {
   background: linear-gradient(
     135deg,
-    rgba(10, 132, 255, 0.42) 0%,
-    rgba(191, 90, 242, 0.42) 50%,
-    rgba(48, 209, 88, 0.4) 100%
+    rgba(37, 99, 235, 0.55) 0%,
+    rgba(59, 130, 246, 0.38) 55%,
+    rgba(249, 115, 22, 0.42) 100%
   );
   background-size: 220% 220%;
   animation: ai-iridescent-flow 8s ease infinite;

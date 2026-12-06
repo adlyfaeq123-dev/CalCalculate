@@ -345,7 +345,7 @@ export function FoodSearchRow({
                   hapticSuccess();
                   onConfirmAdd();
                 }}
-                className="w-full min-h-11 rounded-[12px] bg-[#007AFF] dark:bg-[#0A84FF] text-white text-[15px] font-semibold tracking-[-0.01em] tabular-nums shadow-[0_2px_10px_rgba(0,122,255,0.28),inset_0_1px_0_rgba(255,255,255,0.3)] hover:brightness-105 transition flex items-center justify-center gap-1.5"
+                className="w-full min-h-11 rounded-[12px] cta-orange-btn text-white text-[15px] font-semibold tracking-[-0.01em] tabular-nums hover:brightness-105 transition flex items-center justify-center gap-1.5"
               >
                 <span>Add to {mealLabel}</span>
                 <span className="opacity-80">·</span>

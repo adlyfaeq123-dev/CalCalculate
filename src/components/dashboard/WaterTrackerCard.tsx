@@ -161,11 +161,7 @@ export function WaterTrackerCard({
       <div aria-hidden="true" className="glass-sheen" />
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-br transition-opacity duration-500 ${
-          isGoalReached
-            ? 'from-[#34C759]/[0.11] via-transparent to-[#32ADE6]/[0.07] dark:from-[#30D158]/[0.13] dark:to-[#64D2FF]/[0.08]'
-            : 'from-[#32ADE6]/[0.11] via-transparent to-[#007AFF]/[0.06] dark:from-[#64D2FF]/[0.13] dark:to-[#0A84FF]/[0.08]'
-        }`}
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#2563EB]/[0.10] via-transparent to-[#3B82F6]/[0.06] dark:from-[#2563EB]/[0.15] dark:to-[#3B82F6]/[0.08]"
       />
 
       <div className="relative z-10 space-y-3">
@@ -197,7 +193,7 @@ export function WaterTrackerCard({
                           stiffness: 460,
                           damping: 24,
                         }}
-                        className="inline-flex h-[19px] w-[19px] items-center justify-center rounded-full bg-[#34C759]/18 dark:bg-[#30D158]/24 text-[#248A3D] dark:text-[#30D158]"
+                        className="inline-flex h-[19px] w-[19px] items-center justify-center rounded-full bg-[#F97316]/18 dark:bg-[#F97316]/24 text-[#EA580C] dark:text-[#FB923C]"
                       >
                         <Check className="h-3 w-3" strokeWidth={2.8} />
                       </motion.span>
@@ -211,7 +207,7 @@ export function WaterTrackerCard({
                         className="inline-flex items-center justify-center"
                       >
                         <Droplets
-                          className="h-[17px] w-[17px] text-[#32ADE6] dark:text-[#64D2FF]"
+                          className="h-[17px] w-[17px] text-[#2563EB] dark:text-[#3B82F6]"
                           strokeWidth={2}
                         />
                       </motion.span>
@@ -219,13 +215,7 @@ export function WaterTrackerCard({
                   </AnimatePresence>
                 </div>
 
-                <span
-                  className={`text-[15px] font-semibold tracking-[-0.015em] whitespace-nowrap transition-colors duration-300 ${
-                    isGoalReached
-                      ? 'text-[#248A3D] dark:text-[#30D158]'
-                      : 'text-[#1C1C1E] dark:text-white'
-                  }`}
-                >
+                <span className="text-[15px] font-semibold tracking-[-0.015em] whitespace-nowrap text-[#0F172A] dark:text-white">
                   Water
                 </span>
               </div>
@@ -233,8 +223,8 @@ export function WaterTrackerCard({
               <span
                 className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums whitespace-nowrap ${
                   isGoalReached
-                    ? 'bg-[#34C759]/14 dark:bg-[#30D158]/20 text-[#1E8E3E] dark:text-[#30D158]'
-                    : 'bg-[#32ADE6]/14 dark:bg-[#64D2FF]/18 text-[#0077A3] dark:text-[#64D2FF]'
+                    ? 'bg-[#F97316]/16 dark:bg-[#F97316]/22 text-[#EA580C] dark:text-[#FB923C]'
+                    : 'bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 text-[#2563EB] dark:text-[#60A5FA]'
                 }`}
               >
                 {isGoalReached ? 'Goal Met' : `${Math.round(progressPercent)}%`}
@@ -289,7 +279,7 @@ export function WaterTrackerCard({
                 transition={{ type: 'spring', stiffness: 450, damping: 26 }}
                 onClick={() => handleWaterButtonClick(250)}
                 aria-label="Add 250 ml glass of water"
-                className="flex-1 min-h-8 px-2 rounded-full bg-[#32ADE6]/14 dark:bg-[#64D2FF]/18 border border-[#32ADE6]/20 dark:border-[#64D2FF]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] text-[#0077A3] dark:text-[#64D2FF] text-[12px] font-semibold tabular-nums whitespace-nowrap hover:bg-[#32ADE6]/20 dark:hover:bg-[#64D2FF]/26 transition-colors"
+                className="flex-1 min-h-8 px-2 rounded-full bg-[#2563EB]/14 dark:bg-[#3B82F6]/20 border border-[#2563EB]/22 dark:border-[#3B82F6]/28 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] text-[#2563EB] dark:text-[#60A5FA] text-[12px] font-semibold tabular-nums whitespace-nowrap hover:bg-[#2563EB]/20 dark:hover:bg-[#3B82F6]/28 transition-colors"
               >
                 +250 ml
               </motion.button>
@@ -300,7 +290,7 @@ export function WaterTrackerCard({
                 transition={{ type: 'spring', stiffness: 450, damping: 26 }}
                 onClick={() => handleWaterButtonClick(500)}
                 aria-label="Add 500 ml bottle of water"
-                className="flex-1 min-h-8 px-2 rounded-full bg-gradient-to-r from-[#32ADE6] to-[#007AFF] dark:from-[#32ADE6] dark:to-[#0A84FF] shadow-[0_3px_10px_rgba(0,122,255,0.3),inset_0_1px_0_rgba(255,255,255,0.4)] text-white text-[12px] font-semibold tabular-nums whitespace-nowrap hover:brightness-105 transition"
+                className="flex-1 min-h-8 px-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] shadow-[0_3px_12px_rgba(37,99,235,0.36),inset_0_1px_0_rgba(255,255,255,0.34)] text-white text-[12px] font-semibold tabular-nums whitespace-nowrap hover:brightness-110 transition"
               >
                 +500 ml
               </motion.button>

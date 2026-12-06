@@ -331,7 +331,7 @@ export function LogWeightSheet({
               <button
                 type="submit"
                 disabled={!isValid}
-                className="w-full min-h-12 rounded-[14px] accent-gradient-btn text-white text-[16px] font-semibold tracking-[-0.015em] active:scale-[0.98] disabled:opacity-35 disabled:pointer-events-none transition"
+                className="w-full min-h-12 rounded-[14px] cta-orange-btn text-white text-[16px] font-semibold tracking-[-0.015em] active:scale-[0.98] disabled:opacity-35 disabled:pointer-events-none hover:brightness-105 transition"
               >
                 Save Weight
               </button>

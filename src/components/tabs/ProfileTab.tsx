@@ -1037,7 +1037,7 @@ export function ProfileTab({
               onClick={() => {
                 void pwaUpdate.applyUpdate();
               }}
-              className="w-full min-h-11 rounded-[12px] accent-gradient-btn text-white text-[14px] font-semibold flex items-center justify-center gap-2 disabled:opacity-50 transition"
+              className="w-full min-h-11 rounded-[12px] cta-orange-btn text-white text-[14px] font-semibold flex items-center justify-center gap-2 disabled:opacity-50 hover:brightness-105 transition"
             >
               <Sparkles className="h-4 w-4" strokeWidth={2.2} />
               <span>

@@ -23,14 +23,14 @@ export const VALID_APP_ACCENTS: AppAccentColor[] = [
 export const APP_ACCENT_PRESETS: AccentPreset[] = [
   {
     id: 'blue',
-    label: 'Apple Blue',
-    lightHex: '#007AFF',
-    darkHex: '#0A84FF',
-    lightRgb: '0, 122, 255',
-    darkRgb: '10, 132, 255',
-    gradStart: '#007AFF',
-    gradEnd: '#5856D6',
-    swatchClass: 'bg-gradient-to-br from-[#2B95FF] to-[#5856D6]',
+    label: 'Obsidian Blue & Orange',
+    lightHex: '#2563EB',
+    darkHex: '#3B82F6',
+    lightRgb: '37, 99, 235',
+    darkRgb: '59, 130, 246',
+    gradStart: '#2563EB',
+    gradEnd: '#3B82F6',
+    swatchClass: 'bg-gradient-to-br from-[#2563EB] via-[#3B82F6] to-[#F97316]',
   },
   {
     id: 'green',

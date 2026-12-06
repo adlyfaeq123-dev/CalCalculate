@@ -172,20 +172,20 @@ export function WeeklyCalorieChart({
                     ? Math.max((point.calories / chartMax) * 100, 7)
                     : 0;
 
-                let barColorClass = 'bg-[#E5E5EA]/90 dark:bg-[#2C2C2E]';
+                let barColorClass = 'bg-[#E2E8F0] dark:bg-white/[0.08]';
                 let selectedGlowClass =
-                  'ring-2 ring-[#007AFF]/55 dark:ring-[#0A84FF]/70 ring-offset-1 dark:ring-offset-[#1C1C1E] shadow-[0_4px_14px_rgba(0,122,255,0.28)]';
+                  'ring-2 ring-[#3B82F6]/65 ring-offset-1 dark:ring-offset-[#13151C] shadow-[0_4px_14px_rgba(37,99,235,0.34)]';
                 if (point.calories > 0) {
                   if (point.withinGoal) {
                     barColorClass =
-                      'bg-gradient-to-t from-[#24B44B] via-[#34C759] to-[#32ADE6] dark:from-[#24B44B] dark:via-[#30D158] dark:to-[#64D2FF]';
+                      'bg-gradient-to-t from-[#1D4ED8] via-[#2563EB] to-[#60A5FA]';
                     selectedGlowClass =
-                      'ring-2 ring-[#32ADE6]/75 dark:ring-[#64D2FF]/80 ring-offset-1 dark:ring-offset-[#1C1C1E] shadow-[0_0_18px_rgba(50,173,230,0.48)]';
+                      'ring-2 ring-[#60A5FA]/80 ring-offset-1 dark:ring-offset-[#13151C] shadow-[0_0_18px_rgba(59,130,246,0.52)]';
                   } else {
                     barColorClass =
-                      'bg-gradient-to-t from-[#FF3B30] via-[#FF5E57] to-[#FF9500] dark:from-[#FF453A] dark:via-[#FF6482] dark:to-[#FF9F0A]';
+                      'bg-gradient-to-t from-[#EA580C] via-[#F97316] to-[#FB923C]';
                     selectedGlowClass =
-                      'ring-2 ring-[#FF9500]/75 dark:ring-[#FF9F0A]/80 ring-offset-1 dark:ring-offset-[#1C1C1E] shadow-[0_0_18px_rgba(255,94,87,0.5)]';
+                      'ring-2 ring-[#F97316]/80 ring-offset-1 dark:ring-offset-[#13151C] shadow-[0_0_18px_rgba(249,115,22,0.52)]';
                   }
                 }
 

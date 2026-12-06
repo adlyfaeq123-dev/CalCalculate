@@ -31,28 +31,28 @@ const APPLE_RING_PALETTE: Record<
   }
 > = {
   'on-track': {
-    trackClass: 'stroke-[#30D158]/16 dark:stroke-[#30D158]/14',
+    trackClass: 'stroke-[#2563EB]/14 dark:stroke-white/[0.08]',
     gradStart: 'var(--ring-green-start)',
     gradEnd: 'var(--ring-green-end)',
-    glowFilter: 'drop-shadow(0 0 11px rgba(48, 209, 88, 0.45))',
-    valueColor: 'text-[#1C1C1E] dark:text-white',
-    labelColor: 'text-[#8E8E93] dark:text-[#98989D]',
+    glowFilter: 'drop-shadow(0 0 11px rgba(249, 115, 22, 0.42))',
+    valueColor: 'text-[#0F172A] dark:text-white',
+    labelColor: 'text-[#64748B] dark:text-[#94A3B8]',
   },
   approaching: {
-    trackClass: 'stroke-[#FF9500]/18 dark:stroke-[#FF9F0A]/15',
+    trackClass: 'stroke-[#F97316]/18 dark:stroke-[#F97316]/16',
     gradStart: 'var(--ring-orange-start)',
     gradEnd: 'var(--ring-orange-end)',
-    glowFilter: 'drop-shadow(0 0 11px rgba(255, 149, 0, 0.48))',
-    valueColor: 'text-[#1C1C1E] dark:text-white',
-    labelColor: 'text-[#FF9500] dark:text-[#FF9F0A]',
+    glowFilter: 'drop-shadow(0 0 11px rgba(249, 115, 22, 0.5))',
+    valueColor: 'text-[#0F172A] dark:text-white',
+    labelColor: 'text-[#EA580C] dark:text-[#FB923C]',
   },
   exceeded: {
-    trackClass: 'stroke-[#FF3B30]/18 dark:stroke-[#FF453A]/16',
+    trackClass: 'stroke-[#EF4444]/18 dark:stroke-[#EF4444]/16',
     gradStart: 'var(--ring-red-start)',
     gradEnd: 'var(--ring-red-end)',
-    glowFilter: 'drop-shadow(0 0 12px rgba(255, 59, 48, 0.5))',
-    valueColor: 'text-[#FF3B30] dark:text-[#FF453A]',
-    labelColor: 'text-[#FF3B30] dark:text-[#FF453A]',
+    glowFilter: 'drop-shadow(0 0 12px rgba(239, 68, 68, 0.5))',
+    valueColor: 'text-[#DC2626] dark:text-[#F87171]',
+    labelColor: 'text-[#DC2626] dark:text-[#F87171]',
   },
 };
 

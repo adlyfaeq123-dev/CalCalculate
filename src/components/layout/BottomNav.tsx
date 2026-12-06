@@ -78,12 +78,12 @@ export function BottomNav({
         {/* Soft vertical gradient fade so scrolling cards dissolve smoothly behind the bar */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-9 inset-x-0 bottom-0 bg-gradient-to-t from-[#F2F2F7]/90 via-[#F2F2F7]/50 to-transparent dark:from-black/80 dark:via-black/45 dark:to-transparent"
+          className="pointer-events-none absolute -top-9 inset-x-0 bottom-0 bg-gradient-to-t from-[#F4F6FA]/92 via-[#F4F6FA]/55 to-transparent dark:from-[#090A0F]/92 dark:via-[#090A0F]/55 to-transparent"
         />
 
         <nav
           aria-label="Tab bar"
-          className="pointer-events-auto relative w-full bg-[#F2F2F7]/65 dark:bg-black/55 backdrop-blur-2xl border-t border-black/[0.04] dark:border-white/[0.05] px-2 pt-2 pb-[max(env(safe-area-inset-bottom),10px)] transition-colors duration-200"
+          className="pointer-events-auto relative w-full bg-[#F4F6FA]/72 dark:bg-[#090A0F]/70 backdrop-blur-2xl border-t border-black/[0.05] dark:border-white/[0.06] px-2 pt-2 pb-[max(env(safe-area-inset-bottom),10px)] transition-colors duration-200"
         >
           <div className="relative z-10 grid grid-cols-5 items-center">
             {LEFT_TABS.map(renderTab)}
@@ -99,7 +99,7 @@ export function BottomNav({
                   onOpenAddFood();
                 }}
                 aria-label="Add food"
-                className="relative flex h-11 w-11 items-center justify-center rounded-full accent-fab-soft text-white hover:brightness-105 transition"
+                className="relative flex h-11 w-11 items-center justify-center rounded-full cta-orange-fab text-white hover:brightness-105 transition"
               >
                 <Plus className="h-[22px] w-[22px]" strokeWidth={2.25} />
               </motion.button>

@@ -111,7 +111,7 @@ export function TopHeader({
   };
 
   return (
-    <header className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-[#F2F2F7]/72 dark:bg-[#000000]/72 backdrop-blur-2xl border-b border-white/60 dark:border-white/10 shadow-[0_1px_12px_rgba(0,0,0,0.03)] dark:shadow-none transition-colors duration-200">
+    <header className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-[#F4F6FA]/78 dark:bg-[#090A0F]/75 backdrop-blur-2xl border-b border-black/[0.05] dark:border-white/[0.06] shadow-[0_1px_12px_rgba(15,23,42,0.03)] dark:shadow-none transition-colors duration-200">
       <AnimatePresence>
         {!isOnline && (
           <motion.div
@@ -252,7 +252,7 @@ export function TopHeader({
                 }
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/75 dark:bg-[#2C2C2E]/85 border border-white/80 dark:border-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md text-[#1C1C1E] dark:text-white transition-all">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 dark:bg-[#13151C]/85 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md text-[#0F172A] dark:text-white transition-all">
                   {summaryViewMode === 'widget' ? (
                     <Maximize2
                       className="h-[16px] w-[16px] accent-text"
@@ -281,15 +281,15 @@ export function TopHeader({
               title={themeTooltip}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/75 dark:bg-[#2C2C2E]/85 border border-white/80 dark:border-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md text-[#1C1C1E] dark:text-white transition-all">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/80 dark:bg-[#13151C]/85 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md text-[#0F172A] dark:text-white transition-all">
                 {theme === 'light' ? (
                   <Sun
-                    className="h-[18px] w-[18px] text-[#FF9500]"
+                    className="h-[18px] w-[18px] text-[#F97316]"
                     strokeWidth={2}
                   />
                 ) : theme === 'dark' ? (
                   <Moon
-                    className="h-[18px] w-[18px] text-[#0A84FF]"
+                    className="h-[18px] w-[18px] text-[#3B82F6]"
                     strokeWidth={2}
                   />
                 ) : (
