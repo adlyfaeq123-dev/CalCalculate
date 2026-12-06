@@ -8,7 +8,8 @@ import {
 import { formatEnergy } from '../utils/energyUtils';
 
 const GEMINI_API_KEY_STORAGE_KEY = 'calcounter_gemini_api_key_v1';
-const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-3.5-flash-lite'] as const;
+const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'] as const;
+const INSIGHTS_TIMEOUT_MS = 35000;
 
 const VALID_CATEGORIES: InsightCategory[] = [
   'calories',
@@ -172,14 +173,38 @@ function stripJsonCodeFences(rawText: string): string {
 
 async function readGoogleErrorMessage(response: Response): Promise<string> {
   try {
-    const errorJson = (await response.json()) as GeminiErrorBody;
-    if (typeof errorJson?.error?.message === 'string' && errorJson.error.message.trim()) {
-      return errorJson.error.message.trim();
+    const rawText = await response.text();
+    if (rawText.trim()) {
+      try {
+        const errorJson = JSON.parse(rawText) as GeminiErrorBody;
+        if (
+          typeof errorJson?.error?.message === 'string' &&
+          errorJson.error.message.trim()
+        ) {
+          return errorJson.error.message.trim();
+        }
+      } catch {
+        return rawText.trim();
+      }
     }
   } catch {
-    // Non-JSON error body
+    // Ignore body read failures
   }
   return response.statusText || `HTTP ${response.status}`;
+}
+
+function isModelNotFoundError(status: number, googleMessage: string): boolean {
+  if (status === 404) return true;
+  if (status !== 400) return false;
+  const lower = googleMessage.toLowerCase();
+  if (lower.includes('api key')) return false;
+  return (
+    lower.includes('model') &&
+    (lower.includes('not found') ||
+      lower.includes('not supported') ||
+      lower.includes('unavailable') ||
+      lower.includes('invalid'))
+  );
 }
 
 function buildFriendlyGeminiError(
@@ -187,27 +212,47 @@ function buildFriendlyGeminiError(
   googleMessage: string
 ): string {
   const lower = googleMessage.toLowerCase();
+  const concise =
+    googleMessage.length > 160
+      ? `${googleMessage.slice(0, 157)}...`
+      : googleMessage;
 
-  if (
-    status === 401 ||
-    status === 403 ||
-    (status === 400 &&
-      (lower.includes('api key') || lower.includes('invalid') || lower.includes('permission')))
-  ) {
-    return 'Invalid Gemini API key. Check your key in Profile → AI Coach.';
+  if (status === 429 || lower.includes('quota') || lower.includes('rate limit')) {
+    return 'Gemini Error 429: Rate limit exceeded — wait 1 min';
   }
 
   if (status === 404) {
-    return 'Gemini model not found (HTTP 404).';
+    return concise && concise !== 'Not Found'
+      ? `Gemini Error 404: ${concise}`
+      : 'Gemini Error 404: Model unavailable';
   }
 
-  if (status === 429 || lower.includes('quota') || lower.includes('rate limit')) {
-    return 'Gemini rate limit reached (HTTP 429). Try again shortly.';
+  return `Gemini Error ${status}: ${concise || 'Request failed'}`;
+}
+
+function buildFetchFailureError(err: unknown): Error {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return new Error('Offline. Check your internet connection and retry.');
   }
 
-  const concise =
-    googleMessage.length > 90 ? `${googleMessage.slice(0, 87)}...` : googleMessage;
-  return `Gemini error (HTTP ${status}): ${concise}`;
+  if (
+    (err instanceof DOMException && err.name === 'AbortError') ||
+    (err instanceof Error && err.name === 'AbortError')
+  ) {
+    return new Error('Gemini request timed out after 35s. Please try again.');
+  }
+
+  if (err instanceof TypeError) {
+    return new Error(
+      'Network error reaching Gemini. Check your internet connection and retry.'
+    );
+  }
+
+  if (err instanceof Error && err.message.trim()) {
+    return new Error(`Gemini request failed: ${err.message.trim()}`);
+  }
+
+  return new Error('Gemini request failed unexpectedly. Please try again.');
 }
 
 async function requestGeminiModel(
@@ -215,33 +260,43 @@ async function requestGeminiModel(
   cleanKey: string,
   prompt: string
 ): Promise<Response> {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cleanKey.trim())}`;
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(
+    () => controller.abort(),
+    INSIGHTS_TIMEOUT_MS
+  );
 
-  return fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      contents: [
-        {
-          parts: [{ text: prompt }],
-        },
-      ],
-      generationConfig: {
-        temperature: 0.45,
-        maxOutputTokens: 650,
-        responseMimeType: 'application/json',
+  try {
+    return await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
       },
-    }),
-  });
+      signal: controller.signal,
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [{ text: prompt }],
+          },
+        ],
+        generationConfig: {
+          temperature: 0.45,
+          maxOutputTokens: 1500,
+          responseMimeType: 'application/json',
+        },
+      }),
+    });
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
 }
 
 /**
- * Calls the Gemini REST API (`gemini-flash-latest` with fallback to
- * `gemini-3.5-flash-lite` on HTTP 404) with an anonymized 7-day summary.
- * Logs exact Google error messages to the console and throws concise UI-ready
- * errors so callers can fall back gracefully to the On-Device Pattern Engine.
+ * Calls the Gemini REST API (`gemini-2.5-flash` with fallback to
+ * `gemini-2.0-flash` on HTTP 404 or HTTP 400 model-not-found) with an
+ * anonymized 7-day summary. Logs exact Google error messages to the console
+ * and throws clear UI-ready errors so callers can fall back gracefully.
  */
 export async function fetchGeminiNutritionInsights(
   apiKey: string,
@@ -252,7 +307,7 @@ export async function fetchGeminiNutritionInsights(
     throw new Error('No Gemini API key configured.');
   }
   if (typeof navigator !== 'undefined' && !navigator.onLine) {
-    throw new Error('Offline — using On-Device Pattern Engine.');
+    throw new Error('Offline. Check your internet connection and retry.');
   }
 
   const prompt = buildGeminiPrompt(snapshot);
@@ -266,9 +321,9 @@ export async function fetchGeminiNutritionInsights(
     let response: Response;
     try {
       response = await requestGeminiModel(model, cleanKey, prompt);
-    } catch (networkErr) {
-      console.error(`[Gemini AI] Network error calling ${model}:`, networkErr);
-      throw new Error('Unable to reach Gemini right now.');
+    } catch (fetchErr) {
+      console.error(`[Gemini AI] Request failed calling ${model}:`, fetchErr);
+      throw buildFetchFailureError(fetchErr);
     }
 
     if (!response.ok) {
@@ -279,9 +334,9 @@ export async function fetchGeminiNutritionInsights(
       lastStatus = response.status;
       lastGoogleMessage = googleMessage;
 
-      if (response.status === 404 && hasFallback) {
+      if (isModelNotFoundError(response.status, googleMessage) && hasFallback) {
         console.warn(
-          `[Gemini AI] Falling back from ${model} to ${GEMINI_MODELS[i + 1]} after HTTP 404.`
+          `[Gemini AI] Falling back from ${model} to ${GEMINI_MODELS[i + 1]} after HTTP ${response.status}.`
         );
         continue;
       }
@@ -292,13 +347,21 @@ export async function fetchGeminiNutritionInsights(
     const data = (await response.json()) as {
       candidates?: {
         content?: {
-          parts?: { text?: string }[];
+          parts?: { text?: string; thought?: boolean }[];
         };
       }[];
     };
 
-    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
-    if (!rawText.trim()) {
+    const responseParts = data.candidates?.[0]?.content?.parts ?? [];
+    const rawText =
+      responseParts
+        .filter((part) => !part.thought && typeof part.text === 'string')
+        .map((part) => part.text ?? '')
+        .join('')
+        .trim() ||
+      responseParts.find((part) => typeof part.text === 'string')?.text?.trim() ||
+      '';
+    if (!rawText) {
       throw new Error('Empty response from Gemini.');
     }
 
