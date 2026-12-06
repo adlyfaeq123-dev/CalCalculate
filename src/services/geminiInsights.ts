@@ -8,7 +8,7 @@ import {
 import { formatEnergy } from '../utils/energyUtils';
 
 const GEMINI_API_KEY_STORAGE_KEY = 'calcounter_gemini_api_key_v1';
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'] as const;
+const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'] as const;
 const INSIGHTS_TIMEOUT_MS = 35000;
 
 const VALID_CATEGORIES: InsightCategory[] = [
@@ -293,8 +293,8 @@ async function requestGeminiModel(
 }
 
 /**
- * Calls the Gemini REST API (`gemini-2.5-flash` with fallback to
- * `gemini-2.0-flash` on HTTP 404 or HTTP 400 model-not-found) with an
+ * Calls the Gemini REST API (`gemini-3.8-flash` with fallback to
+ * `gemini-flash-latest` on HTTP 404 or HTTP 400 model-not-found) with an
  * anonymized 7-day summary. Logs exact Google error messages to the console
  * and throws clear UI-ready errors so callers can fall back gracefully.
  */

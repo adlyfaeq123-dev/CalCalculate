@@ -240,16 +240,8 @@ export function AiInsightsCard({
             </p>
           )}
 
-          {/* Footer: Source Summary + Smooth Refresh Button */}
-          <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#143A2C]/[0.08] dark:border-white/[0.08]">
-            <p className="text-[11px] text-[#5C7267] dark:text-[#8E8E93] truncate">
-              {hasGeminiKey
-                ? isGeminiSource
-                  ? 'Live Gemini analysis · 7-day window'
-                  : 'Tap Refresh for live Gemini advice'
-                : '7-day on-device pattern analysis'}
-            </p>
-
+          {/* Footer: Refresh Button Stacked on Left (clear of floating + button) */}
+          <div className="flex flex-col items-start gap-2 pt-2.5 pr-16 border-t border-[#143A2C]/[0.08] dark:border-white/[0.08]">
             <motion.button
               type="button"
               disabled={isRefreshing || !report.hasEnoughData}
@@ -260,7 +252,7 @@ export function AiInsightsCard({
                 playTap();
                 onRefresh();
               }}
-              className="shrink-0 inline-flex items-center gap-1.5 min-h-8 px-3 rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[12px] font-semibold text-[#143A2C] dark:text-[#60A5FA] hover:opacity-85 disabled:opacity-40 disabled:pointer-events-none transition-opacity"
+              className="inline-flex items-center gap-1.5 min-h-8 px-3 rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[12px] font-semibold text-[#143A2C] dark:text-[#60A5FA] hover:opacity-85 disabled:opacity-40 disabled:pointer-events-none transition-opacity"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -268,6 +260,14 @@ export function AiInsightsCard({
               />
               <span>{hasGeminiKey ? 'Refresh Analysis' : 'Refresh'}</span>
             </motion.button>
+
+            <p className="text-[11px] text-[#5C7267] dark:text-[#8E8E93] leading-snug">
+              {hasGeminiKey
+                ? isGeminiSource
+                  ? 'Live Gemini analysis · 7-day window'
+                  : 'Tap Refresh for live Gemini advice'
+                : '7-day on-device pattern analysis'}
+            </p>
           </div>
       </div>
     </section>

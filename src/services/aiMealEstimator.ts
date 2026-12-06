@@ -1,6 +1,6 @@
 import { roundMacro, safeMacroValue } from '../utils/calories';
 
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash'] as const;
+const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'] as const;
 const MAX_IMAGE_DIMENSION = 1024;
 const JPEG_QUALITY = 0.75;
 const ESTIMATOR_TIMEOUT_MS = 35000;
