@@ -77,14 +77,14 @@ export function WeeklyCalorieChart({
 
     if (selectedPoint.withinGoal) {
       return (
-        <span className="inline-flex items-center rounded-full bg-[#34C759]/14 dark:bg-[#30D158]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#248A3D] dark:text-[#30D158] whitespace-nowrap">
+        <span className="inline-flex items-center rounded-md bg-[#143A2C]/10 dark:bg-[#2563EB]/18 px-2 py-0.5 text-[11px] font-semibold text-[#143A2C] dark:text-[#60A5FA] whitespace-nowrap">
           Within Goal
         </span>
       );
     }
 
     return (
-      <span className="inline-flex items-center rounded-full bg-[#FF3B30]/14 dark:bg-[#FF453A]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#D70015] dark:text-[#FF453A] whitespace-nowrap">
+      <span className="inline-flex items-center rounded-md bg-[#E11D74]/12 dark:bg-[#F97316]/18 px-2 py-0.5 text-[11px] font-semibold text-[#E11D74] dark:text-[#F97316] whitespace-nowrap">
         Over Goal
       </span>
     );
@@ -98,17 +98,15 @@ export function WeeklyCalorieChart({
       }}
       className="glass-card rounded-2xl p-5 overflow-hidden transition-colors duration-200"
     >
-      <div aria-hidden="true" className="glass-sheen" />
-
-      <div className="relative z-10">
-        {/* Dynamic Apple Health Highlight Header */}
+      <div>
+        {/* Dynamic Highlight Header */}
         <div className="flex items-start justify-between gap-2 mb-5">
           <div className="min-w-0">
             <p
-              className={`text-[11px] font-semibold uppercase tracking-[0.04em] leading-tight transition-colors ${
+              className={`text-[11px] font-semibold uppercase tracking-[0.06em] leading-tight transition-colors ${
                 selectedPoint
-                  ? 'text-[#007AFF] dark:text-[#0A84FF]'
-                  : 'text-[#8E8E93] dark:text-[#98989D]'
+                  ? 'text-[#143A2C] dark:text-[#2563EB]'
+                  : 'text-[#5C7267] dark:text-[#8E8E93]'
               }`}
             >
               {selectedPoint ? selectedPoint.inspectLabel : '7-Day Average'}
@@ -116,9 +114,9 @@ export function WeeklyCalorieChart({
             <div className="flex items-baseline gap-1.5 mt-1">
               <AnimatedNumber
                 value={displayedEnergyValue}
-                className="font-display text-[32px] font-bold tracking-[-0.03em] text-[#1C1C1E] dark:text-white whitespace-nowrap leading-none"
+                className="font-display text-[32px] font-semibold tracking-tight text-[#143A2C] dark:text-[#F5F5F7] whitespace-nowrap leading-none"
               />
-              <span className="text-[15px] font-semibold text-[#8E8E93] dark:text-[#98989D]">
+              <span className="text-[15px] font-medium text-[#5C7267] dark:text-[#8E8E93]">
                 {energyUnit}
               </span>
             </div>
@@ -135,9 +133,9 @@ export function WeeklyCalorieChart({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex flex-col justify-between"
             >
-              <div className="border-t border-black/[0.05] dark:border-white/[0.07]" />
-              <div className="border-t border-black/[0.05] dark:border-white/[0.07]" />
-              <div className="border-t border-black/[0.07] dark:border-white/10" />
+              <div className="border-t border-[#143A2C]/[0.06] dark:border-white/[0.06]" />
+              <div className="border-t border-[#143A2C]/[0.06] dark:border-white/[0.06]" />
+              <div className="border-t border-[#143A2C]/[0.1] dark:border-white/[0.1]" />
             </div>
 
             {/* Daily Goal Dashed Reference Line */}
@@ -146,12 +144,12 @@ export function WeeklyCalorieChart({
               style={{ bottom: `${goalLinePercent}%` }}
               className="pointer-events-none absolute inset-x-0 z-10 flex items-center"
             >
-              <div className="w-full border-t border-dashed border-[#8E8E93]/65 dark:border-white/25" />
+              <div className="w-full border-t border-dashed border-[#5C7267]/55 dark:border-white/25" />
             </div>
             <span
               aria-hidden="true"
               style={{ bottom: `calc(${goalLinePercent}% + 5px)` }}
-              className="pointer-events-none absolute left-0 z-30 rounded-md bg-white/88 dark:bg-[#1C1C1E]/92 backdrop-blur-sm px-1.5 py-0.5 text-[10px] font-semibold text-[#8E8E93] dark:text-[#98989D] tabular-nums whitespace-nowrap"
+              className="pointer-events-none absolute left-0 z-30 rounded px-1.5 py-0.5 bg-[#FFFDF9] dark:bg-[#111215] text-[10px] font-semibold text-[#5C7267] dark:text-[#8E8E93] tabular-nums whitespace-nowrap"
             >
               Goal: {formatEnergy(dailyGoal, energyUnit)}
             </span>
@@ -172,21 +170,13 @@ export function WeeklyCalorieChart({
                     ? Math.max((point.calories / chartMax) * 100, 7)
                     : 0;
 
-                let barColorClass = 'bg-[#143A2C]/[0.09] dark:bg-white/[0.08]';
-                let selectedGlowClass =
-                  'ring-2 ring-[#1B4332]/55 dark:ring-[#3B82F6]/65 ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#13151C] shadow-[0_4px_14px_rgba(20,58,44,0.22)] dark:shadow-[0_4px_14px_rgba(37,99,235,0.34)]';
+                let barColorClass = 'bg-[#143A2C]/[0.08] dark:bg-white/[0.08]';
+                const selectedRingClass =
+                  'ring-2 ring-[#143A2C] dark:ring-[#F5F5F7] ring-offset-2 ring-offset-[#FFFDF9] dark:ring-offset-[#111215]';
                 if (point.calories > 0) {
-                  if (point.withinGoal) {
-                    barColorClass =
-                      'bg-gradient-to-t from-[#143A2C] via-[#1B4332] to-[#2D6A4F] dark:from-[#1D4ED8] dark:via-[#2563EB] dark:to-[#60A5FA]';
-                    selectedGlowClass =
-                      'ring-2 ring-[#2D6A4F]/75 dark:ring-[#60A5FA]/80 ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#13151C] shadow-[0_0_16px_rgba(20,58,44,0.34)] dark:shadow-[0_0_18px_rgba(59,130,246,0.52)]';
-                  } else {
-                    barColorClass =
-                      'bg-gradient-to-t from-[#DB2777] via-[#EC4899] to-[#FF2D87] dark:from-[#EA580C] dark:via-[#F97316] dark:to-[#FB923C]';
-                    selectedGlowClass =
-                      'ring-2 ring-[#EC4899]/75 dark:ring-[#F97316]/80 ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#13151C] shadow-[0_0_16px_rgba(236,72,153,0.4)] dark:shadow-[0_0_18px_rgba(249,115,22,0.52)]';
-                  }
+                  barColorClass = point.withinGoal
+                    ? 'bg-[#143A2C] dark:bg-[#2563EB]'
+                    : 'bg-[#E11D74] dark:bg-[#F97316]';
                 }
 
                 return (
@@ -217,32 +207,14 @@ export function WeeklyCalorieChart({
                         height:
                           point.calories > 0 ? `${heightPercent}%` : '6px',
                         opacity: isDimmed ? 0.3 : 1,
-                        scaleX: isSelected ? 1.12 : 1,
-                        scaleY: isSelected ? 1.03 : 1,
                       }}
-                      whileTap={{ scale: 0.94 }}
-                      transition={{
-                        type: 'spring',
-                        stiffness: 340,
-                        damping: 26,
-                      }}
+                      whileTap={{ scale: 0.98 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                       style={{ transformOrigin: 'bottom center' }}
-                      className={`relative w-full max-w-[26px] rounded-t-lg overflow-hidden ${barColorClass} ${
-                        isSelected ? selectedGlowClass : ''
+                      className={`relative w-full max-w-[26px] rounded-t-md ${barColorClass} ${
+                        isSelected ? selectedRingClass : ''
                       }`}
-                    >
-                      {/* Glossy specular sheen on active/colored bar */}
-                      {point.calories > 0 && (
-                        <span
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b ${
-                            isSelected
-                              ? 'from-white/55 to-transparent'
-                              : 'from-white/30 to-transparent'
-                          }`}
-                        />
-                      )}
-                    </motion.div>
+                    />
                   </button>
                 );
               })}
@@ -258,17 +230,18 @@ export function WeeklyCalorieChart({
               <motion.button
                 key={point.dateKey}
                 type="button"
-                whileTap={{ scale: 0.9 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ duration: 0.14 }}
                 onClick={(event) => {
                   event.stopPropagation();
                   handleToggleBar(point.dateKey);
                 }}
                 className={`min-h-7 flex items-center justify-center rounded-md text-[11px] font-semibold transition-colors ${
                   isSelected
-                    ? 'text-[#007AFF] dark:text-[#0A84FF] bg-[#007AFF]/12 dark:bg-[#0A84FF]/22'
+                    ? 'text-[#143A2C] dark:text-[#60A5FA] bg-[#143A2C]/10 dark:bg-[#2563EB]/20'
                     : point.isToday
-                      ? 'text-[#1C1C1E] dark:text-white'
-                      : 'text-[#8E8E93] dark:text-[#98989D]'
+                      ? 'text-[#143A2C] dark:text-[#F5F5F7]'
+                      : 'text-[#5C7267] dark:text-[#8E8E93]'
                 }`}
               >
                 {point.weekdayInitial}

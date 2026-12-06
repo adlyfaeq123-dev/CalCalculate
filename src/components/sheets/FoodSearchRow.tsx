@@ -38,7 +38,7 @@ const SOURCE_BADGE_STYLES: Record<FoodSource, string> = {
   Imported:
     'bg-[#AF52DE]/10 dark:bg-[#BF5AF2]/20 text-[#AF52DE] dark:text-[#BF5AF2]',
   'AI Estimate':
-    'bg-gradient-to-r from-[#007AFF]/14 via-[#AF52DE]/16 to-[#FF2D55]/14 dark:from-[#0A84FF]/22 dark:via-[#BF5AF2]/24 dark:to-[#FF375F]/22 text-[#8944AB] dark:text-[#DA8FFF]',
+    'bg-[#E11D74]/10 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316]',
   Custom: 'bg-[#767680]/12 dark:bg-white/10 text-[#8E8E93] dark:text-[#98989D]',
 };
 

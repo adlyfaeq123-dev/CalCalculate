@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { ChevronRight, Sparkles, X } from 'lucide-react';
+import { ChevronRight, X } from 'lucide-react';
 import type { NutritionInsight } from '../../utils/aiInsightsEngine';
 import { hapticLight, hapticTap } from '../../utils/haptics';
+import { playTap } from '../../utils/soundEffects';
 
 interface DailyInsightPillProps {
   insight: NutritionInsight;
@@ -9,10 +10,10 @@ interface DailyInsightPillProps {
   onDismiss: () => void;
 }
 
-const TONE_ACCENT = {
-  positive: 'text-[#143A2C] dark:text-[#60A5FA] bg-[#1B4332]/12 dark:bg-[#3B82F6]/20',
-  opportunity: 'text-[#DB2777] dark:text-[#FB923C] bg-[#EC4899]/14 dark:bg-[#F97316]/20',
-  pattern: 'text-[#143A2C] dark:text-[#60A5FA] bg-[#1B4332]/12 dark:bg-[#3B82F6]/20',
+const TONE_DOT = {
+  positive: 'bg-[#143A2C] dark:bg-[#2563EB]',
+  opportunity: 'bg-[#E11D74] dark:bg-[#F97316]',
+  pattern: 'bg-[#143A2C] dark:bg-[#2563EB]',
 };
 
 export function DailyInsightPill({
@@ -23,51 +24,50 @@ export function DailyInsightPill({
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: -6, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, height: 0, scale: 0.96 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-      className="rounded-2xl p-[1px] ai-iridescent-border"
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, height: 0 }}
+      transition={{ duration: 0.18, ease: 'easeOut' }}
+      className="glass-card rounded-2xl flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 overflow-hidden"
     >
-      <div className="glass-card rounded-[15px] flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 overflow-hidden">
-        <button
-          type="button"
-          onClick={() => {
-            hapticTap();
-            onOpenInsights();
-          }}
-          className="flex-1 min-w-0 min-h-9 flex items-center gap-2 text-left active:opacity-70 transition"
-        >
-          <span
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${TONE_ACCENT[insight.tone]}`}
-          >
-            <Sparkles className="h-3.5 w-3.5" strokeWidth={2.2} />
+      <button
+        type="button"
+        onClick={() => {
+          hapticTap();
+          playTap();
+          onOpenInsights();
+        }}
+        className="flex-1 min-w-0 min-h-9 flex items-center gap-2.5 text-left active:opacity-75 transition-opacity"
+      >
+        <span
+          aria-hidden="true"
+          className={`h-2 w-2 shrink-0 rounded-full ${TONE_DOT[insight.tone]}`}
+        />
+        <span className="flex-1 min-w-0 text-[13px] text-[#143A2C] dark:text-[#F5F5F7] truncate">
+          <span className="font-semibold">Insight:</span>{' '}
+          <span className="text-[#5C7267] dark:text-[#8E8E93]">
+            {insight.title}
           </span>
-          <span className="flex-1 min-w-0 text-[13px] text-[#143A2C] dark:text-white truncate">
-            <span className="font-semibold">Daily Insight:</span>{' '}
-            <span className="text-[#4A6358] dark:text-[#EBEBF5]/85">
-              {insight.title}
-            </span>
-          </span>
-          <ChevronRight
-            className="h-4 w-4 shrink-0 text-[#8E8E93] dark:text-[#98989D]"
-            strokeWidth={2.1}
-          />
-        </button>
+        </span>
+        <ChevronRight
+          className="h-4 w-4 shrink-0 text-[#5C7267] dark:text-[#8E8E93]"
+          strokeWidth={2}
+        />
+      </button>
 
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            hapticLight();
-            onDismiss();
-          }}
-          aria-label="Dismiss daily insight"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#8E8E93] dark:text-[#98989D] hover:bg-black/[0.05] dark:hover:bg-white/10 active:scale-90 transition"
-        >
-          <X className="h-3.5 w-3.5" strokeWidth={2.3} />
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+          hapticLight();
+          playTap();
+          onDismiss();
+        }}
+        aria-label="Dismiss daily insight"
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#5C7267] dark:text-[#8E8E93] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors"
+      >
+        <X className="h-3.5 w-3.5" strokeWidth={2.2} />
+      </button>
     </motion.div>
   );
 }

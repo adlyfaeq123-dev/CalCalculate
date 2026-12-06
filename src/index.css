@@ -5,81 +5,75 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
 
-  /* Apple iOS Light Mode System Palette */
-  --color-ios-bg: #F2F2F7;
-  --color-ios-backdrop: #E5E5EA;
-  --color-ios-card: #FFFFFF;
-  --color-ios-label: #1C1C1E;
-  --color-ios-secondary: #8E8E93;
-  --color-ios-tertiary: #AEAEB2;
-  --color-ios-blue: #007AFF;
-  --color-ios-green: #34C759;
-  --color-ios-orange: #FF9500;
-  --color-ios-red: #FF3B30;
+  /* Native Editorial Surface Tokens */
+  --color-ios-bg: #F5EFE6;
+  --color-ios-backdrop: #EAE3D8;
+  --color-ios-card: #FFFDF9;
+  --color-ios-label: #143A2C;
+  --color-ios-secondary: #5C7267;
+  --color-ios-tertiary: #8E8E93;
+  --color-ios-blue: #2563EB;
+  --color-ios-green: #143A2C;
+  --color-ios-orange: #F97316;
+  --color-ios-red: #DC2626;
 }
 
 :root {
   color-scheme: light;
   --app-accent: #143A2C;
   --app-accent-rgb: 20, 58, 44;
-  --app-accent-grad-start: #1B4332;
+  --app-accent-grad-start: #143A2C;
   --app-accent-grad-end: #143A2C;
-  --app-cta: #EC4899;
-  --app-cta-end: #FF2D87;
-  --app-cta-rgb: 236, 72, 153;
-  --ring-green-start: #1B4332;
-  --ring-green-end: #EC4899;
-  --ring-orange-start: #EC4899;
-  --ring-orange-end: #FF2D87;
-  --ring-red-start: #FF2D87;
+  --app-cta: #E11D74;
+  --app-cta-end: #E11D74;
+  --app-cta-rgb: 225, 29, 116;
+  --ring-green-start: #E11D74;
+  --ring-green-end: #E11D74;
+  --ring-orange-start: #E11D74;
+  --ring-orange-end: #E11D74;
+  --ring-red-start: #DC2626;
   --ring-red-end: #DC2626;
-  --water-low-top: #52796F;
-  --water-low-bottom: #2D6A4F;
-  --water-mid-top: #2D6A4F;
-  --water-mid-bottom: #1B4332;
-  --water-full-top: #2D6A4F;
+  --water-low-top: #143A2C;
+  --water-low-bottom: #143A2C;
+  --water-mid-top: #143A2C;
+  --water-mid-bottom: #143A2C;
+  --water-full-top: #143A2C;
   --water-full-bottom: #143A2C;
-  --water-glow-low: rgba(20, 58, 44, 0.16);
-  --water-glow-mid: rgba(20, 58, 44, 0.22);
-  --water-glow-full: rgba(20, 58, 44, 0.26);
-  --weight-line-start: #2D6A4F;
-  --weight-line-mid: #1B4332;
+  --weight-line-start: #143A2C;
+  --weight-line-mid: #143A2C;
   --weight-line-end: #143A2C;
-  --weight-area-top: #1B4332;
-  --weight-area-mid: #2D6A4F;
+  --weight-area-top: #143A2C;
+  --weight-area-mid: #143A2C;
   --weight-dot: #143A2C;
 }
 
 .dark {
   color-scheme: dark;
-  --app-accent: #3B82F6;
-  --app-accent-rgb: 59, 130, 246;
+  --app-accent: #2563EB;
+  --app-accent-rgb: 37, 99, 235;
   --app-accent-grad-start: #2563EB;
-  --app-accent-grad-end: #3B82F6;
+  --app-accent-grad-end: #2563EB;
   --app-cta: #F97316;
-  --app-cta-end: #FF6B00;
+  --app-cta-end: #F97316;
   --app-cta-rgb: 249, 115, 22;
-  --ring-green-start: #3B82F6;
+  --ring-green-start: #F97316;
   --ring-green-end: #F97316;
   --ring-orange-start: #F97316;
-  --ring-orange-end: #FF6B00;
-  --ring-red-start: #FF6B00;
+  --ring-orange-end: #F97316;
+  --ring-red-start: #EF4444;
   --ring-red-end: #EF4444;
-  --water-low-top: #60A5FA;
+  --water-low-top: #2563EB;
   --water-low-bottom: #2563EB;
-  --water-mid-top: #3B82F6;
-  --water-mid-bottom: #1D4ED8;
-  --water-full-top: #60A5FA;
+  --water-mid-top: #2563EB;
+  --water-mid-bottom: #2563EB;
+  --water-full-top: #2563EB;
   --water-full-bottom: #2563EB;
-  --water-glow-low: rgba(59, 130, 246, 0.24);
-  --water-glow-mid: rgba(37, 99, 235, 0.36);
-  --water-glow-full: rgba(59, 130, 246, 0.55);
-  --weight-line-start: #1D4ED8;
-  --weight-line-mid: #3B82F6;
-  --weight-line-end: #60A5FA;
-  --weight-area-top: #3B82F6;
+  --weight-line-start: #2563EB;
+  --weight-line-mid: #2563EB;
+  --weight-line-end: #2563EB;
+  --weight-area-top: #2563EB;
   --weight-area-mid: #2563EB;
-  --weight-dot: #3B82F6;
+  --weight-dot: #2563EB;
 }
 
 @layer base {
@@ -127,175 +121,88 @@
   scrollbar-width: none;
 }
 
-@keyframes ios-sheet-up {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes ios-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.animate-ios-sheet {
-  animation: ios-sheet-up 0.32s cubic-bezier(0.32, 0.72, 0, 1) forwards;
-}
-
-.animate-ios-fade {
-  animation: ios-fade-in 0.22s ease-out forwards;
-}
-
-/* Apple Glass / Warm Cream (Light) & Obsidian (Dark) Matte-Glass Surfaces */
+/* Crisp Solid Elevated Surfaces (Zero Blur, Zero Colored Shadows) */
 .glass-card {
   position: relative;
-  background-color: rgba(255, 253, 249, 0.8);
-  backdrop-filter: blur(28px) saturate(160%);
-  -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid rgba(20, 58, 44, 0.1);
-  box-shadow:
-    0 8px 30px rgba(20, 58, 44, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background-color: #FFFDF9;
+  border: 1px solid rgba(20, 58, 44, 0.12);
 }
 
 .dark .glass-card {
-  background-color: rgba(19, 21, 28, 0.75);
+  background-color: #111215;
   border-color: rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 12px 36px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
+/* Glossy glass sheens removed for clean matte tactile cards */
 .glass-sheen {
-  pointer-events: none;
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 44%;
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  display: none;
 }
 
-.dark .glass-sheen {
-  background: linear-gradient(
-    to bottom,
-    rgba(148, 163, 184, 0.07) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-}
-
-/* Dynamic App Accent Utilities (30% Secondary Electric Blue) */
+/* Crisp Hairline Accent Utilities (Secondary Accent: Light #143A2C · Dark #2563EB) */
 .accent-text {
   color: var(--app-accent);
 }
 
 .accent-bg-soft {
-  background-color: rgba(var(--app-accent-rgb), 0.13);
+  background-color: rgba(var(--app-accent-rgb), 0.1);
 }
 
 .dark .accent-bg-soft {
-  background-color: rgba(var(--app-accent-rgb), 0.2);
+  background-color: rgba(var(--app-accent-rgb), 0.16);
 }
 
 .accent-border-soft {
-  border-color: rgba(var(--app-accent-rgb), 0.24);
+  border-color: rgba(var(--app-accent-rgb), 0.22);
 }
 
 .dark .accent-border-soft {
-  border-color: rgba(var(--app-accent-rgb), 0.34);
+  border-color: rgba(var(--app-accent-rgb), 0.3);
 }
 
 .accent-gradient-btn {
-  background: linear-gradient(
-    135deg,
-    var(--app-accent-grad-start) 0%,
-    var(--app-accent-grad-end) 100%
-  );
-  box-shadow:
-    0 5px 18px rgba(var(--app-accent-rgb), 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  background-color: var(--app-accent);
 }
 
 .accent-pill-airy {
-  background-color: rgba(var(--app-accent-rgb), 0.12);
+  background-color: rgba(var(--app-accent-rgb), 0.1);
 }
 
 .dark .accent-pill-airy {
-  background-color: rgba(var(--app-accent-rgb), 0.18);
+  background-color: rgba(var(--app-accent-rgb), 0.16);
 }
 
 .accent-fab-soft {
-  background: linear-gradient(
-    135deg,
-    var(--app-accent-grad-start) 0%,
-    var(--app-accent-grad-end) 100%
-  );
-  box-shadow:
-    0 4px 14px rgba(var(--app-accent-rgb), 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  background-color: var(--app-accent);
 }
 
-/* 10% Loud Focal CTA Utilities (Light: Vibrant Pink #EC4899/#FF2D87 · Dark: Vibrant Orange #F97316/#FF6B00) */
+/* Flat Solid Primary CTA Utilities (Light: #E11D74 · Dark: #F97316, Zero Glow) */
 .cta-orange-fab {
-  background: linear-gradient(135deg, #EC4899 0%, #FF2D87 100%);
-  box-shadow:
-    0 0 20px rgba(236, 72, 153, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  background-color: #E11D74;
+  box-shadow: 0 2px 8px rgba(20, 58, 44, 0.16);
 }
 
 .dark .cta-orange-fab {
-  background: linear-gradient(135deg, #FF6B00 0%, #F97316 100%);
-  box-shadow:
-    0 0 24px rgba(249, 115, 22, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  background-color: #F97316;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .cta-orange-btn {
-  background: linear-gradient(135deg, #EC4899 0%, #FF2D87 100%);
-  box-shadow:
-    0 4px 18px rgba(236, 72, 153, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  background-color: #E11D74;
 }
 
 .dark .cta-orange-btn {
-  background: linear-gradient(135deg, #F97316 0%, #FF6B00 100%);
-  box-shadow:
-    0 4px 18px rgba(249, 115, 22, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  background-color: #F97316;
 }
 
-@keyframes water-shimmer-sweep {
-  0% {
-    transform: translateX(-120%) skewX(-18deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateX(260%) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-.animate-water-shimmer {
-  animation: water-shimmer-sweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* Neutral hairline wrapper (replaces rainbow iridescent borders) */
+.ai-iridescent-border {
+  background: transparent;
+  padding: 0;
 }
 
 @keyframes emerald-row-flash {
   0% {
-    background-color: rgba(52, 199, 89, 0.2);
+    background-color: rgba(var(--app-accent-rgb), 0.14);
   }
   100% {
     background-color: transparent;
@@ -303,49 +210,11 @@
 }
 
 .animate-emerald-flash {
-  animation: emerald-row-flash 0.95s ease-out forwards;
-}
-
-@keyframes ai-iridescent-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.ai-iridescent-border {
-  background: linear-gradient(
-    135deg,
-    rgba(20, 58, 44, 0.32) 0%,
-    rgba(45, 106, 79, 0.24) 55%,
-    rgba(236, 72, 153, 0.34) 100%
-  );
-  background-size: 220% 220%;
-  animation: ai-iridescent-flow 8s ease infinite;
-}
-
-.dark .ai-iridescent-border {
-  background: linear-gradient(
-    135deg,
-    rgba(37, 99, 235, 0.55) 0%,
-    rgba(59, 130, 246, 0.38) 55%,
-    rgba(249, 115, 22, 0.42) 100%
-  );
-  background-size: 220% 220%;
-  animation: ai-iridescent-flow 8s ease infinite;
+  animation: emerald-row-flash 0.65s ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-water-shimmer,
-  .animate-emerald-flash,
-  .animate-ios-sheet,
-  .animate-ios-fade,
-  .ai-iridescent-border {
+  .animate-emerald-flash {
     animation: none !important;
   }
 }

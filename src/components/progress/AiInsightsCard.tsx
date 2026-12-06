@@ -5,7 +5,6 @@ import {
   Flame,
   RefreshCw,
   Scale,
-  Sparkles,
   TrendingUp,
   Zap,
 } from 'lucide-react';
@@ -44,17 +43,17 @@ const CATEGORY_ICON: Record<
 
 const CATEGORY_ICON_STYLE: Record<InsightCategory, string> = {
   calories:
-    'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]',
+    'bg-[#E11D74]/12 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316]',
   protein:
-    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
+    'bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]',
   balance:
-    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
+    'bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]',
   timing:
-    'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]',
+    'bg-[#E11D74]/12 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316]',
   hydration:
-    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
+    'bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]',
   weight:
-    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
+    'bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]',
 };
 
 const TONE_STYLES: Record<
@@ -66,18 +65,18 @@ const TONE_STYLES: Record<
 > = {
   positive: {
     container:
-      'bg-[#1B4332]/[0.05] dark:bg-[#3B82F6]/[0.10] border-[#143A2C]/14 dark:border-[#3B82F6]/24',
-    tag: 'bg-[#1B4332]/12 dark:bg-[#3B82F6]/22 text-[#143A2C] dark:text-[#60A5FA]',
+      'bg-[#F5EFE6]/70 dark:bg-[#181A20] border-[#143A2C]/12 dark:border-white/[0.08]',
+    tag: 'bg-[#143A2C]/10 dark:bg-[#2563EB]/18 text-[#143A2C] dark:text-[#60A5FA]',
   },
   opportunity: {
     container:
-      'bg-[#FFFDF9]/75 dark:bg-white/[0.04] border-[#143A2C]/10 dark:border-white/[0.08]',
-    tag: 'bg-[#EC4899]/14 dark:bg-[#F97316]/22 text-[#DB2777] dark:text-[#FB923C]',
+      'bg-[#F5EFE6]/70 dark:bg-[#181A20] border-[#143A2C]/12 dark:border-white/[0.08]',
+    tag: 'bg-[#E11D74]/12 dark:bg-[#F97316]/18 text-[#E11D74] dark:text-[#F97316]',
   },
   pattern: {
     container:
-      'bg-[#1B4332]/[0.05] dark:bg-[#2563EB]/[0.09] border-[#143A2C]/14 dark:border-[#3B82F6]/22',
-    tag: 'bg-[#1B4332]/12 dark:bg-[#3B82F6]/22 text-[#143A2C] dark:text-[#60A5FA]',
+      'bg-[#F5EFE6]/70 dark:bg-[#181A20] border-[#143A2C]/12 dark:border-white/[0.08]',
+    tag: 'bg-[#143A2C]/10 dark:bg-[#2563EB]/18 text-[#143A2C] dark:text-[#60A5FA]',
   },
 };
 
@@ -95,61 +94,54 @@ export function AiInsightsCard({
 
   return (
     <section
-      aria-label="AI nutrition insights"
-      className="rounded-[22px] p-[1.5px] ai-iridescent-border shadow-[0_10px_32px_rgba(0,122,255,0.08)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)]"
+      aria-label="Nutrition insights"
+      className="glass-card rounded-2xl p-4 overflow-hidden transition-colors duration-200"
     >
-      <div className="glass-card rounded-[20.5px] p-4 overflow-hidden transition-colors duration-200">
-        <div aria-hidden="true" className="glass-sheen" />
-        {/* Ambient Wash (Light: Forest Green & Pink · Dark: Electric Blue) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1B4332]/[0.07] via-transparent to-[#EC4899]/[0.05] dark:from-[#2563EB]/[0.16] dark:via-[#3B82F6]/[0.09] dark:to-[#F97316]/[0.06]"
-        />
-
-        <div className="relative z-10 space-y-3.5">
-          {/* Header Row: Sparkles + Title | Tappable Goal Pill */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[#1B4332]/12 dark:bg-[#3B82F6]/22 border border-[#143A2C]/15 dark:border-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]">
-                <Sparkles className="h-4 w-4" strokeWidth={2.1} />
-              </div>
-              <div className="min-w-0">
-                <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#1C1C1E] dark:text-white leading-tight whitespace-nowrap">
-                  AI Insights
-                </h2>
-                <span
-                  className={`mt-0.5 inline-flex items-center rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none whitespace-nowrap ${
-                    isGeminiSource
-                      ? 'bg-[#AF52DE]/14 dark:bg-[#BF5AF2]/22 text-[#8944AB] dark:text-[#DA8FFF]'
-                      : 'bg-black/[0.05] dark:bg-white/10 text-[#8E8E93] dark:text-[#98989D]'
-                  }`}
-                >
-                  {isGeminiSource ? 'Gemini' : 'On-Device'}
-                </span>
-              </div>
+      <div className="space-y-3.5">
+        {/* Header Row: Dot + Title | Tappable Goal Pill */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-start gap-2 min-w-0">
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#E11D74] dark:bg-[#F97316]"
+            />
+            <div className="min-w-0">
+              <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#143A2C] dark:text-[#F5F5F7] leading-tight truncate">
+                Nutrition Insights
+              </h2>
+              <span
+                className={`mt-1 inline-flex items-center rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.04em] leading-none whitespace-nowrap ${
+                  isGeminiSource
+                    ? 'bg-[#E11D74]/12 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316]'
+                    : 'bg-[#143A2C]/[0.07] dark:bg-white/[0.08] text-[#5C7267] dark:text-[#8E8E93]'
+                }`}
+              >
+                {isGeminiSource ? 'Gemini' : 'On-Device'}
+              </span>
             </div>
-
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-              onClick={() => {
-                hapticTap();
-                playTap();
-                onCycleWeightGoal();
-              }}
-              aria-label={`Switch objective, currently ${goalLabel}`}
-              title="Tap to cycle between Lose Weight, Maintain, and Gain Weight"
-              className="shrink-0 min-h-8 px-2.5 rounded-full bg-white/80 dark:bg-[#2C2C2E]/90 border border-black/[0.06] dark:border-white/12 text-[11px] font-semibold text-[#1C1C1E] dark:text-white whitespace-nowrap shadow-[0_1px_4px_rgba(0,0,0,0.04)] hover:border-[#007AFF]/40 dark:hover:border-[#0A84FF]/50 transition-colors"
-            >
-              <span className="text-[#8E8E93] dark:text-[#98989D] font-medium">
-                Goal:{' '}
-              </span>
-              <span className="text-[#007AFF] dark:text-[#0A84FF]">
-                {goalLabel}
-              </span>
-            </motion.button>
           </div>
+
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.14 }}
+            onClick={() => {
+              hapticTap();
+              playTap();
+              onCycleWeightGoal();
+            }}
+            aria-label={`Switch objective, currently ${goalLabel}`}
+            title="Tap to cycle between Lose Weight, Maintain, and Gain Weight"
+            className="shrink-0 min-h-8 px-2.5 rounded-lg bg-[#F5EFE6] dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] text-[11px] font-semibold whitespace-nowrap transition-colors"
+          >
+            <span className="text-[#5C7267] dark:text-[#8E8E93] font-medium">
+              Goal:{' '}
+            </span>
+            <span className="text-[#143A2C] dark:text-[#F5F5F7]">
+              {goalLabel}
+            </span>
+          </motion.button>
+        </div>
 
           {/* Shimmer Loading State vs Empty State vs Insight Cards */}
           {isRefreshing ? (
@@ -249,8 +241,8 @@ export function AiInsightsCard({
           )}
 
           {/* Footer: Source Summary + Smooth Refresh Button */}
-          <div className="flex items-center justify-between gap-2 pt-1 border-t border-black/[0.05] dark:border-white/[0.08]">
-            <p className="text-[11px] text-[#8E8E93] dark:text-[#98989D] truncate">
+          <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#143A2C]/[0.08] dark:border-white/[0.08]">
+            <p className="text-[11px] text-[#5C7267] dark:text-[#8E8E93] truncate">
               {hasGeminiKey
                 ? isGeminiSource
                   ? 'Live Gemini analysis · 7-day window'
@@ -261,23 +253,22 @@ export function AiInsightsCard({
             <motion.button
               type="button"
               disabled={isRefreshing || !report.hasEnoughData}
-              whileTap={{ scale: 0.94 }}
-              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.14 }}
               onClick={() => {
                 hapticTap();
                 playTap();
                 onRefresh();
               }}
-              className="shrink-0 inline-flex items-center gap-1.5 min-h-8 px-3 rounded-full bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[12px] font-semibold text-[#007AFF] dark:text-[#0A84FF] hover:bg-[#007AFF]/18 dark:hover:bg-[#0A84FF]/28 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+              className="shrink-0 inline-flex items-center gap-1.5 min-h-8 px-3 rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[12px] font-semibold text-[#143A2C] dark:text-[#60A5FA] hover:opacity-85 disabled:opacity-40 disabled:pointer-events-none transition-opacity"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
                 strokeWidth={2.2}
               />
-              <span>{hasGeminiKey ? 'Refresh AI Analysis' : 'Refresh'}</span>
+              <span>{hasGeminiKey ? 'Refresh Analysis' : 'Refresh'}</span>
             </motion.button>
           </div>
-        </div>
       </div>
     </section>
   );

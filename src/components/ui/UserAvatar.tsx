@@ -25,19 +25,19 @@ const SIZE_CLASSES: Record<
     container: 'h-9 w-9',
     initialsText: 'text-[13px]',
     emojiText: 'text-[18px]',
-    ring: 'ring-1 ring-white/80 dark:ring-white/15 shadow-[0_2px_8px_rgba(0,0,0,0.08)]',
+    ring: 'border border-[#143A2C]/12 dark:border-white/12',
   },
   lg: {
     container: 'h-16 w-16',
     initialsText: 'text-[22px]',
     emojiText: 'text-[32px]',
-    ring: 'ring-2 ring-white/90 dark:ring-white/20 shadow-[0_6px_20px_rgba(0,0,0,0.14)]',
+    ring: 'border border-[#143A2C]/15 dark:border-white/15',
   },
   xl: {
     container: 'h-20 w-20',
     initialsText: 'text-[28px]',
     emojiText: 'text-[38px]',
-    ring: 'ring-[2.5px] ring-white/90 dark:ring-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.16)]',
+    ring: 'border border-[#143A2C]/15 dark:border-white/15',
   },
 };
 
@@ -47,7 +47,7 @@ export function UserAvatar({
   className = '',
 }: UserAvatarProps) {
   const styles = SIZE_CLASSES[size];
-  const gradient = getAvatarGradientClass(profile.avatarColor);
+  const bgClass = getAvatarGradientClass(profile.avatarColor);
   const hasValidPhoto =
     profile.avatarType === 'photo' &&
     profile.avatarValue.startsWith('data:image/');
@@ -55,16 +55,12 @@ export function UserAvatar({
   if (hasValidPhoto) {
     return (
       <span
-        className={`relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden bg-[#2C2C2E] ${styles.container} ${styles.ring} ${className}`}
+        className={`relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden bg-[#181A20] ${styles.container} ${styles.ring} ${className}`}
       >
         <img
           src={profile.avatarValue}
           alt={profile.displayName || 'User avatar'}
           className="h-full w-full object-cover"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)]"
         />
       </span>
     );
@@ -77,17 +73,13 @@ export function UserAvatar({
 
   return (
     <span
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden bg-gradient-to-br ${gradient} ${styles.container} ${styles.ring} ${className}`}
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden ${bgClass} ${styles.container} ${styles.ring} ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/30 to-transparent"
-      />
       <span
         className={`relative z-10 select-none leading-none ${
           isEmoji
             ? styles.emojiText
-            : `font-display font-bold tracking-[-0.02em] text-white ${styles.initialsText}`
+            : `font-display font-semibold tracking-tight text-white ${styles.initialsText}`
         }`}
       >
         {displayGlyph}

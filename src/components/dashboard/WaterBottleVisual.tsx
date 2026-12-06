@@ -77,8 +77,8 @@ export function WaterBottleVisual({
             transition={{ duration: 0.62, ease: 'easeOut' }}
             className={`pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 z-20 text-[11px] font-bold tabular-nums whitespace-nowrap ${
               isGoalReached
-                ? 'text-[#EC4899] dark:text-[#FB923C]'
-                : 'text-[#143A2C] dark:text-[#60A5FA]'
+                ? 'text-[#E11D74] dark:text-[#F97316]'
+                : 'text-[#143A2C] dark:text-[#2563EB]'
             }`}
           >
             +{badge.amount} ml
@@ -88,31 +88,18 @@ export function WaterBottleVisual({
 
       <motion.button
         type="button"
-        whileTap={{ scale: 0.94 }}
-        transition={{ type: 'spring', stiffness: 460, damping: 24 }}
+        whileTap={{ scale: 0.98 }}
+        transition={{ duration: 0.14 }}
         onClick={onQuickTap}
         aria-label={`Water bottle ${Math.round(clamped)}% full. Tap to add 250 ml`}
         title="Tap bottle to add +250 ml"
-        className="relative flex items-center justify-center rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#32ADE6]/50"
+        className="relative flex items-center justify-center rounded-2xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)]/40"
       >
         <svg
           width={svgWidth}
           height={svgHeight}
           viewBox="0 0 70 122"
           className="overflow-visible select-none"
-          style={
-            isGoalReached
-              ? {
-                  filter: 'drop-shadow(0 2px 12px var(--water-glow-full))',
-                }
-              : clamped >= 50
-                ? {
-                    filter: 'drop-shadow(0 3px 10px var(--water-glow-mid))',
-                  }
-                : {
-                    filter: 'drop-shadow(0 2px 8px var(--water-glow-low))',
-                  }
-          }
         >
           <defs>
             {/* Interior Liquid Clip Silhouette */}
@@ -140,7 +127,7 @@ export function WaterBottleVisual({
             width="24"
             height="10"
             rx="3.5"
-            className="fill-[#1B4332]/20 dark:fill-[#3B82F6]/28 stroke-[#143A2C]/55 dark:stroke-[#60A5FA]/55"
+            className="fill-[#143A2C]/15 dark:fill-[#2563EB]/25 stroke-[#143A2C]/50 dark:stroke-[#2563EB]/70"
             strokeWidth="1.4"
           />
           {/* Cap Rim Collar */}
@@ -260,22 +247,22 @@ export function WaterBottleVisual({
             strokeWidth="1.6"
             className={
               isGoalReached
-                ? 'text-[#143A2C]/85 dark:text-[#60A5FA]/90 transition-colors duration-300'
-                : 'text-[#143A2C]/30 dark:text-white/25 transition-colors duration-300'
+                ? 'text-[#143A2C] dark:text-[#2563EB] transition-colors duration-200'
+                : 'text-[#143A2C]/35 dark:text-white/25 transition-colors duration-200'
             }
           />
         </svg>
 
-        {/* Celebratory Checkmark Badge Perched on Bottle at 100% */}
+        {/* Crisp Flat Checkmark Badge Perched on Bottle at 100% */}
         <AnimatePresence>
           {isGoalReached && (
             <motion.span
               key="bottle-goal-check"
-              initial={{ scale: 0, rotate: -25, opacity: 0 }}
-              animate={{ scale: 1, rotate: 0, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 460, damping: 22 }}
-              className={`pointer-events-none absolute -top-0.5 -right-0.5 flex items-center justify-center rounded-full bg-gradient-to-br from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FF6B00] text-white shadow-[0_3px_12px_rgba(236,72,153,0.45)] dark:shadow-[0_3px_12px_rgba(249,115,22,0.55)] ring-2 ring-[#FFFDF9] dark:ring-[#13151C] ${
+              initial={{ scale: 0.7, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.7, opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className={`pointer-events-none absolute -top-0.5 -right-0.5 flex items-center justify-center rounded-full bg-[#E11D74] dark:bg-[#F97316] text-white ring-2 ring-[#FFFDF9] dark:ring-[#111215] ${
                 isCompact ? 'h-5 w-5' : 'h-6 w-6'
               }`}
             >

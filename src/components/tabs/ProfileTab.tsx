@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
+  ArrowUpCircle,
   BookOpen,
   Calculator,
   CalendarHeart,
@@ -20,12 +21,12 @@ import {
   RefreshCw,
   RotateCcw,
   Scale,
-  Sparkles,
   Sun,
   Trash2,
   Upload,
   Volume2,
   VolumeX,
+  Zap,
 } from 'lucide-react';
 import type { PwaUpdateController } from '../../hooks/usePwaUpdate';
 import type { ThemePreference } from '../../hooks/useTheme';
@@ -195,14 +196,12 @@ export function ProfileTab({
 
   return (
     <div className="space-y-5">
-      {/* Apple-Style Frosted Matte-Glass Profile Hero Card */}
+      {/* Profile Hero Card */}
       <section
         aria-label="User profile"
-        className="glass-card rounded-[22px] p-4 overflow-hidden transition-colors duration-200"
+        className="glass-card rounded-2xl p-4 overflow-hidden transition-colors duration-200"
       >
-        <div aria-hidden="true" className="glass-sheen" />
-
-        <div className="relative z-10 space-y-4">
+        <div className="space-y-4">
           <div className="flex items-start justify-between gap-3">
             <button
               type="button"
@@ -215,15 +214,15 @@ export function ProfileTab({
             >
               <UserAvatar profile={userProfile} size="lg" />
               <div className="min-w-0">
-                <h2 className="font-display text-[20px] font-bold tracking-[-0.025em] text-[#1C1C1E] dark:text-white leading-tight truncate">
+                <h2 className="font-display text-[20px] font-semibold tracking-tight text-[#143A2C] dark:text-[#F5F5F7] leading-tight truncate">
                   {userProfile.displayName}
                 </h2>
                 {userProfile.tagline ? (
-                  <p className="text-[13px] text-[#8E8E93] dark:text-[#98989D] mt-0.5 truncate">
+                  <p className="text-[13px] text-[#5C7267] dark:text-[#8E8E93] mt-0.5 truncate">
                     {userProfile.tagline}
                   </p>
                 ) : (
-                  <p className="text-[12.5px] text-[#8E8E93] dark:text-[#98989D] mt-0.5 truncate">
+                  <p className="text-[12.5px] text-[#5C7267] dark:text-[#8E8E93] mt-0.5 truncate">
                     {isCloudConnected
                       ? 'Local-first · Google Sheets Sync'
                       : 'Stored locally on this device'}
@@ -234,55 +233,55 @@ export function ProfileTab({
 
             <motion.button
               type="button"
-              whileTap={{ scale: 0.94 }}
-              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.14 }}
               onClick={() => {
                 hapticTap();
                 playTap();
                 onOpenEditProfile();
               }}
               aria-label="Edit Profile"
-              className="shrink-0 inline-flex items-center gap-1 min-h-8 px-2.5 rounded-full bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[12px] font-semibold text-[#007AFF] dark:text-[#0A84FF] hover:bg-[#007AFF]/18 dark:hover:bg-[#0A84FF]/28 transition-colors whitespace-nowrap"
+              className="shrink-0 inline-flex items-center gap-1 min-h-8 px-2.5 rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[12px] font-semibold text-[#143A2C] dark:text-[#60A5FA] hover:opacity-85 transition-opacity whitespace-nowrap"
             >
               <Pencil className="h-3 w-3 shrink-0" strokeWidth={2.2} />
               <span>Edit Profile</span>
             </motion.button>
           </div>
 
-          {/* Goal & Energy Pill — Full-width row so kJ goals never clip at 360px */}
+          {/* Goal & Energy Pill */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex max-w-full items-center rounded-full bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 border border-[#007AFF]/15 dark:border-[#0A84FF]/25 px-2.5 py-1 text-[11.5px] font-semibold text-[#007AFF] dark:text-[#0A84FF] tabular-nums">
+            <span className="inline-flex max-w-full items-center rounded-md bg-[#143A2C]/[0.07] dark:bg-[#2563EB]/16 px-2.5 py-1 text-[11.5px] font-semibold text-[#143A2C] dark:text-[#60A5FA] tabular-nums">
               {goalLabel} · {formatEnergy(dailyGoal, energyUnit)}
             </span>
           </div>
 
           {/* 3-Column Quick Stats Strip: Weight, Height, BMI */}
-          <div className="grid grid-cols-3 divide-x divide-black/[0.06] dark:divide-white/[0.08] rounded-[14px] bg-black/[0.035] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] py-2.5 text-center">
+          <div className="grid grid-cols-3 divide-x divide-[#143A2C]/[0.08] dark:divide-white/[0.08] rounded-xl bg-[#F5EFE6]/75 dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] py-2.5 text-center">
             <div className="px-2">
-              <p className="text-[11px] font-medium text-[#8E8E93] dark:text-[#98989D]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5C7267] dark:text-[#8E8E93]">
                 Weight
               </p>
-              <p className="text-[15px] font-bold text-[#1C1C1E] dark:text-white tabular-nums mt-0.5 leading-tight">
+              <p className="text-[15px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] tabular-nums mt-0.5 leading-tight">
                 {weightDisplay}
               </p>
             </div>
 
             <div className="px-2">
-              <p className="text-[11px] font-medium text-[#8E8E93] dark:text-[#98989D]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5C7267] dark:text-[#8E8E93]">
                 Height
               </p>
-              <p className="text-[15px] font-bold text-[#1C1C1E] dark:text-white tabular-nums mt-0.5 leading-tight">
+              <p className="text-[15px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] tabular-nums mt-0.5 leading-tight">
                 {heightDisplay}
               </p>
             </div>
 
             <div className="px-2">
-              <p className="text-[11px] font-medium text-[#8E8E93] dark:text-[#98989D]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5C7267] dark:text-[#8E8E93]">
                 BMI
               </p>
               {bmi ? (
                 <div className="mt-0.5 leading-tight">
-                  <span className="text-[15px] font-bold text-[#1C1C1E] dark:text-white tabular-nums">
+                  <span className="text-[15px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] tabular-nums">
                     {bmi.formatted}
                   </span>
                   <span
@@ -292,7 +291,7 @@ export function ProfileTab({
                   </span>
                 </div>
               ) : (
-                <p className="text-[15px] font-bold text-[#8E8E93] dark:text-[#98989D] mt-0.5 leading-tight">
+                <p className="text-[15px] font-semibold text-[#5C7267] dark:text-[#8E8E93] mt-0.5 leading-tight">
                   —
                 </p>
               )}
@@ -1021,14 +1020,14 @@ export function ProfileTab({
               className="w-full min-h-[58px] flex items-center justify-between gap-3 py-3 text-left border-t border-gray-100 dark:border-[#38383A] hover:bg-black/[0.02] dark:hover:bg-white/[0.04] active:scale-[0.99] transition"
             >
               <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#AF52DE]/12 dark:bg-[#BF5AF2]/20 text-[#AF52DE] dark:text-[#BF5AF2]">
-                  <Sparkles className="h-[17px] w-[17px]" strokeWidth={1.9} />
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]">
+                  <Zap className="h-[17px] w-[17px]" strokeWidth={1.9} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[15px] font-normal tracking-[-0.01em] text-[#1C1C1E] dark:text-white truncate leading-tight">
+                  <p className="text-[15px] font-normal tracking-[-0.01em] text-[#143A2C] dark:text-[#F5F5F7] truncate leading-tight">
                     AI Coach (Optional)
                   </p>
-                  <p className="text-[12px] text-[#8E8E93] dark:text-[#98989D] truncate mt-0.5">
+                  <p className="text-[12px] text-[#5C7267] dark:text-[#8E8E93] truncate mt-0.5">
                     {hasGeminiKey
                       ? 'Gemini API connected'
                       : 'On-device analysis · Add Gemini key'}
@@ -1092,9 +1091,9 @@ export function ProfileTab({
               onClick={() => {
                 void pwaUpdate.applyUpdate();
               }}
-              className="w-full min-h-11 rounded-[12px] cta-orange-btn text-white text-[14px] font-semibold flex items-center justify-center gap-2 disabled:opacity-50 hover:brightness-105 transition"
+              className="w-full min-h-11 rounded-xl cta-orange-btn text-white text-[14px] font-semibold flex items-center justify-center gap-2 disabled:opacity-50 transition-opacity"
             >
-              <Sparkles className="h-4 w-4" strokeWidth={2.2} />
+              <ArrowUpCircle className="h-4 w-4" strokeWidth={2.2} />
               <span>
                 {pwaUpdate.isUpdating
                   ? 'Installing Update...'

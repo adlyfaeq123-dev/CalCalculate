@@ -4,7 +4,6 @@ import {
   CalendarHeart,
   ChevronRight,
   Droplets,
-  Sparkles,
 } from 'lucide-react';
 import type { CycleData, CycleFlow, CyclePhase } from '../../types/nutrition';
 import {
@@ -89,34 +88,32 @@ export function CycleTab({
         aria-label="Cycle insights and averages"
         className="glass-card rounded-2xl p-4 sm:p-5 overflow-hidden transition-colors duration-200"
       >
-        <div aria-hidden="true" className="glass-sheen" />
-
-        <div className="relative z-10 space-y-3.5">
+        <div className="space-y-3.5">
           {/* 3-Column Cycle Averages Strip */}
-          <div className="grid grid-cols-3 divide-x divide-[#143A2C]/[0.08] dark:divide-white/[0.08] rounded-[14px] bg-[#143A2C]/[0.045] dark:bg-white/[0.05] border border-[#143A2C]/[0.06] dark:border-white/[0.06] py-2.5 text-center">
+          <div className="grid grid-cols-3 divide-x divide-[#143A2C]/[0.08] dark:divide-white/[0.08] rounded-xl bg-[#F5EFE6]/75 dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] py-2.5 text-center">
             <div className="px-2">
-              <p className="text-[11px] font-medium text-[#4A6358] dark:text-[#94A3B8]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5C7267] dark:text-[#8E8E93]">
                 Cycle Avg
               </p>
-              <p className="text-[15px] font-bold text-[#143A2C] dark:text-white tabular-nums mt-0.5 leading-tight">
+              <p className="text-[15px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] tabular-nums mt-0.5 leading-tight">
                 {prediction.effectiveCycleLength} d
               </p>
             </div>
 
             <div className="px-2">
-              <p className="text-[11px] font-medium text-[#4A6358] dark:text-[#94A3B8]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5C7267] dark:text-[#8E8E93]">
                 Period Avg
               </p>
-              <p className="text-[15px] font-bold text-[#143A2C] dark:text-white tabular-nums mt-0.5 leading-tight">
+              <p className="text-[15px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] tabular-nums mt-0.5 leading-tight">
                 {prediction.effectivePeriodLength} d
               </p>
             </div>
 
             <div className="px-2">
-              <p className="text-[11px] font-medium text-[#4A6358] dark:text-[#94A3B8]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5C7267] dark:text-[#8E8E93]">
                 Cycles
               </p>
-              <p className="text-[15px] font-bold text-[#143A2C] dark:text-white tabular-nums mt-0.5 leading-tight">
+              <p className="text-[15px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] tabular-nums mt-0.5 leading-tight">
                 {prediction.cycles.length}
               </p>
             </div>
@@ -124,27 +121,28 @@ export function CycleTab({
 
           {/* Phase-Aware Nutrition & Wellness Guidance */}
           {activeGuidance ? (
-            <div className="rounded-[14px] bg-[#1B4332]/[0.05] dark:bg-[#3B82F6]/[0.09] border border-[#143A2C]/[0.1] dark:border-[#3B82F6]/20 p-3.5 flex items-start gap-2.5">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA] mt-0.5">
-                <Sparkles className="h-4 w-4" strokeWidth={2.1} />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-[13.5px] font-semibold text-[#143A2C] dark:text-white leading-snug">
+            <div className="rounded-xl bg-[#F5EFE6]/75 dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] p-3.5 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full bg-[#143A2C] dark:bg-[#2563EB]"
+                />
+                <h3 className="text-[13.5px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] leading-snug">
                   {activeGuidance.headline}
                 </h3>
-                <p className="mt-1 text-[12.5px] text-[#4A6358] dark:text-[#94A3B8] leading-relaxed">
-                  {activeGuidance.body}
-                </p>
               </div>
+              <p className="text-[12.5px] text-[#5C7267] dark:text-[#8E8E93] leading-relaxed">
+                {activeGuidance.body}
+              </p>
             </div>
           ) : (
-            <div className="rounded-[14px] bg-[#143A2C]/[0.04] dark:bg-white/[0.045] border border-[#143A2C]/[0.07] dark:border-white/[0.07] px-4 py-3.5 flex items-start gap-2.5">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C] mt-0.5">
+            <div className="rounded-xl bg-[#F5EFE6]/75 dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] px-4 py-3.5 flex items-start gap-2.5">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E11D74]/12 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316] mt-0.5">
                 <Droplets className="h-4 w-4" strokeWidth={2.1} />
               </div>
-              <p className="text-[12.5px] text-[#4A6358] dark:text-[#94A3B8] leading-relaxed">
+              <p className="text-[12.5px] text-[#5C7267] dark:text-[#8E8E93] leading-relaxed">
                 Log your current or most recent period days to unlock cycle phase
-                predictions, fertile window estimates, and tailored AI nutrition
+                predictions, fertile window estimates, and tailored nutrition
                 tips.
               </p>
             </div>

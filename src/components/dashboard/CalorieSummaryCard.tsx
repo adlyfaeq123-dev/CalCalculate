@@ -71,42 +71,33 @@ export function CalorieSummaryCard({
       label: 'Protein',
       taken: summary.macros.taken.protein,
       target: summary.macros.targets.protein,
-      barColor:
-        'bg-gradient-to-r from-[#2D6A4F] to-[#1B4332] dark:from-[#2563EB] dark:to-[#60A5FA] shadow-[0_0_6px_rgba(27,67,50,0.3)] dark:shadow-[0_0_8px_rgba(59,130,246,0.45)]',
-      pillClass:
-        'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]',
+      barColor: 'bg-[#143A2C] dark:bg-[#2563EB]',
+      pillClass: 'text-[#5C7267] dark:text-[#8E8E93]',
     },
     {
       id: 'carbs',
       label: 'Carbs',
       taken: summary.macros.taken.carbs,
       target: summary.macros.targets.carbs,
-      barColor:
-        'bg-gradient-to-r from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FB923C] shadow-[0_0_6px_rgba(236,72,153,0.35)] dark:shadow-[0_0_8px_rgba(249,115,22,0.45)]',
-      pillClass:
-        'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]',
+      barColor: 'bg-[#E11D74] dark:bg-[#F97316]',
+      pillClass: 'text-[#5C7267] dark:text-[#8E8E93]',
     },
     {
       id: 'fat',
       label: 'Fat',
       taken: summary.macros.taken.fat,
       target: summary.macros.targets.fat,
-      barColor:
-        'bg-gradient-to-r from-[#52796F] to-[#3D5A52] dark:from-[#60A5FA]/80 dark:to-[#94A3B8] shadow-[0_0_5px_rgba(82,121,111,0.28)] dark:shadow-[0_0_6px_rgba(148,163,184,0.35)]',
-      pillClass:
-        'bg-[#52796F]/14 dark:bg-[#94A3B8]/18 text-[#4A6358] dark:text-[#94A3B8]',
+      barColor: 'bg-[#5C7267] dark:bg-[#8E8E93]',
+      pillClass: 'text-[#5C7267] dark:text-[#8E8E93]',
     },
   ];
 
   return (
     <section
       aria-label="Daily calorie summary"
-      className="glass-card rounded-[22px] p-5 overflow-hidden transition-colors duration-200"
+      className="glass-card rounded-2xl p-5 overflow-hidden transition-colors duration-200"
     >
-      {/* Subtle Glossy Specular Top Highlight */}
-      <div aria-hidden="true" className="glass-sheen" />
-
-      <div className="relative z-10">
+      <div>
         {/* Apple Health Card Header */}
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-1.5 min-w-0">

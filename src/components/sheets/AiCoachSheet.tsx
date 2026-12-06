@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Eye, EyeOff, KeyRound, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, KeyRound, ShieldCheck, Trash2, Zap } from 'lucide-react';
 import { hapticTap } from '../../utils/haptics';
 import { MotionSheet } from '../ui/MotionSheet';
 
@@ -61,7 +61,7 @@ export function AiCoachSheet({
       {(startDrag) => (
         <>
           {/* Sticky Header */}
-          <div className="shrink-0 bg-[#F2F2F7]/90 dark:bg-[#1C1C1E]/90 border-b border-black/[0.05] dark:border-white/10">
+          <div className="shrink-0 bg-[#F5EFE6] dark:bg-[#111215] border-b border-[#143A2C]/12 dark:border-white/[0.08]">
             <div
               onPointerDown={startDrag}
               className="flex justify-center pt-2.5 pb-1 cursor-grab active:cursor-grabbing touch-none"
@@ -93,9 +93,9 @@ export function AiCoachSheet({
             className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pt-4 pb-safe space-y-4"
           >
             {/* Status Banner */}
-            <div className="rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/[0.04] dark:border-white/10 p-4 flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#007AFF]/15 via-[#AF52DE]/18 to-[#34C759]/15 dark:from-[#0A84FF]/22 dark:via-[#BF5AF2]/24 dark:to-[#30D158]/22 text-[#AF52DE] dark:text-[#BF5AF2]">
-                <Sparkles className="h-5 w-5" strokeWidth={2} />
+            <div className="rounded-2xl bg-[#FFFDF9] dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] p-4 flex items-center gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]">
+                <Zap className="h-5 w-5" strokeWidth={2} />
               </div>
               <div className="min-w-0">
                 <p className="text-[15px] font-semibold text-[#1C1C1E] dark:text-white leading-tight">
@@ -182,7 +182,7 @@ export function AiCoachSheet({
               <button
                 type="submit"
                 disabled={!hasChanges}
-                className="w-full min-h-12 rounded-[14px] bg-[#007AFF] dark:bg-[#0A84FF] text-white text-[15px] font-semibold active:scale-[0.98] disabled:opacity-35 disabled:pointer-events-none transition"
+                className="w-full min-h-12 rounded-xl cta-orange-btn text-white text-[15px] font-semibold active:scale-[0.98] disabled:opacity-35 disabled:pointer-events-none transition"
               >
                 Save API Key
               </button>

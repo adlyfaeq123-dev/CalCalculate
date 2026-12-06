@@ -37,7 +37,7 @@ interface CycleTrackerCardProps {
 }
 
 const WEEKDAY_HEADERS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-const SPRING_TAP = { type: 'spring' as const, stiffness: 450, damping: 26 };
+const PRESS_TRANSITION = { duration: 0.14 };
 
 export function CycleTrackerCard({
   cycleData,
@@ -133,29 +133,22 @@ export function CycleTrackerCard({
       aria-label="Period and cycle tracker"
       className="glass-card rounded-2xl p-4 sm:p-5 overflow-hidden transition-colors duration-200 scroll-mt-24"
     >
-      <div aria-hidden="true" className="glass-sheen" />
-      {/* Subtle Ambient Wash (Light: Forest Green & Pink · Dark: Electric Blue & Orange) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(27,67,50,0.08),transparent_58%),radial-gradient(ellipse_at_bottom_right,rgba(236,72,153,0.06),transparent_55%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.14),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(249,115,22,0.08),transparent_55%)]"
-      />
-
-      <div className="relative z-10 space-y-4">
+      <div className="space-y-4">
         {/* Top Row: Icon + Title + Cycle Settings Link | Primary "Log Period" CTA */}
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 border border-[#143A2C]/15 dark:border-[#3B82F6]/22 text-[#143A2C] dark:text-[#60A5FA] shadow-[0_0_10px_rgba(20,58,44,0.1)] dark:shadow-[0_0_12px_rgba(37,99,235,0.2)]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]">
               <CalendarHeart className="h-[17px] w-[17px]" strokeWidth={2} />
             </div>
             <div className="min-w-0">
-              <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#143A2C] dark:text-white leading-tight truncate">
+              <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#143A2C] dark:text-[#F5F5F7] leading-tight truncate">
                 Cycle Tracker
               </h2>
               <button
                 type="button"
                 onClick={handleToggleSettings}
                 aria-expanded={isSettingsOpen}
-                className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#4A6358] dark:text-[#94A3B8] hover:text-[#143A2C] dark:hover:text-white transition-colors"
+                className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#5C7267] dark:text-[#8E8E93] hover:text-[#143A2C] dark:hover:text-[#F5F5F7] transition-colors"
               >
                 <SlidersHorizontal className="h-3 w-3 shrink-0" strokeWidth={2.1} />
                 <span>Cycle Settings</span>
@@ -165,51 +158,51 @@ export function CycleTrackerCard({
 
           <motion.button
             type="button"
-            whileTap={{ scale: 0.94 }}
-            transition={SPRING_TAP}
+            whileTap={{ scale: 0.98 }}
+            transition={PRESS_TRANSITION}
             onClick={() => {
               hapticTap();
               playTap();
               onOpenLogDate(todayDate);
             }}
-            className="shrink-0 min-h-9 px-3.5 rounded-full cta-orange-btn text-white text-[12.5px] font-semibold whitespace-nowrap hover:brightness-105 transition"
+            className="shrink-0 min-h-9 px-3.5 rounded-xl cta-orange-btn text-white text-[12.5px] font-semibold whitespace-nowrap transition-opacity"
           >
             Log Period
           </motion.button>
         </div>
 
         {/* Cycle Status & Phase Summary Strip */}
-        <div className="rounded-[15px] bg-[#143A2C]/[0.045] dark:bg-white/[0.045] border border-[#143A2C]/[0.08] dark:border-white/[0.07] px-3.5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="rounded-xl bg-[#F5EFE6]/75 dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] px-3.5 py-3 flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0 space-y-1">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap ${
                 isUrgentPhase
-                  ? 'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]'
-                  : 'bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA]'
+                  ? 'bg-[#E11D74]/12 dark:bg-[#F97316]/18 text-[#E11D74] dark:text-[#F97316]'
+                  : 'bg-[#143A2C]/10 dark:bg-[#2563EB]/18 text-[#143A2C] dark:text-[#60A5FA]'
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`h-1.5 w-1.5 rounded-full ${
                   isUrgentPhase
-                    ? 'bg-[#EC4899] dark:bg-[#F97316]'
-                    : 'bg-[#1B4332] dark:bg-[#3B82F6]'
+                    ? 'bg-[#E11D74] dark:bg-[#F97316]'
+                    : 'bg-[#143A2C] dark:bg-[#2563EB]'
                 }`}
               />
               {prediction.statusBadge}
             </span>
-            <p className="text-[13px] font-semibold text-[#143A2C] dark:text-white leading-snug">
+            <p className="text-[13px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] leading-snug">
               {prediction.countdownLabel}
             </p>
           </div>
 
           <div className="text-right shrink-0">
-            <p className="text-[11px] font-medium text-[#4A6358] dark:text-[#94A3B8] tabular-nums">
+            <p className="text-[11px] font-medium text-[#5C7267] dark:text-[#8E8E93] tabular-nums">
               {prediction.effectiveCycleLength}d cycle ·{' '}
               {prediction.effectivePeriodLength}d period
             </p>
             {prediction.fertileStartDate && prediction.fertileEndDate && (
-              <p className="text-[11px] font-semibold text-[#1B4332] dark:text-[#60A5FA] tabular-nums mt-0.5">
+              <p className="text-[11px] font-semibold text-[#143A2C] dark:text-[#60A5FA] tabular-nums mt-0.5">
                 Fertile: {formatShortCycleDate(prediction.fertileStartDate)}–
                 {formatShortCycleDate(prediction.fertileEndDate)}
               </p>
@@ -361,24 +354,24 @@ export function CycleTrackerCard({
           <div className="flex items-center justify-between gap-2">
             <motion.button
               type="button"
-              whileTap={{ scale: 0.9 }}
-              transition={SPRING_TAP}
+              whileTap={{ scale: 0.96 }}
+              transition={PRESS_TRANSITION}
               onClick={handlePrevMonth}
               aria-label="Previous month"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#143A2C]/[0.06] dark:bg-white/[0.07] accent-text hover:bg-[#143A2C]/[0.1] dark:hover:bg-white/[0.12] transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#143A2C]/[0.06] dark:bg-white/[0.06] accent-text hover:bg-[#143A2C]/[0.1] dark:hover:bg-white/[0.1] transition-colors"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={2.2} />
             </motion.button>
 
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-[14px] font-semibold tracking-[-0.01em] text-[#143A2C] dark:text-white truncate">
+              <span className="text-[14px] font-semibold tracking-[-0.01em] text-[#143A2C] dark:text-[#F5F5F7] truncate">
                 {monthLabel}
               </span>
               {!isCurrentMonth && (
                 <button
                   type="button"
                   onClick={handleJumpCurrentMonth}
-                  className="rounded-full accent-bg-soft px-2 py-0.5 text-[10.5px] font-semibold accent-text active:scale-95 transition"
+                  className="rounded-md accent-bg-soft px-2 py-0.5 text-[10.5px] font-semibold accent-text active:scale-[0.98] transition"
                 >
                   Today
                 </button>
@@ -387,11 +380,11 @@ export function CycleTrackerCard({
 
             <motion.button
               type="button"
-              whileTap={{ scale: 0.9 }}
-              transition={SPRING_TAP}
+              whileTap={{ scale: 0.96 }}
+              transition={PRESS_TRANSITION}
               onClick={handleNextMonth}
               aria-label="Next month"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#143A2C]/[0.06] dark:bg-white/[0.07] accent-text hover:bg-[#143A2C]/[0.1] dark:hover:bg-white/[0.12] transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#143A2C]/[0.06] dark:bg-white/[0.06] accent-text hover:bg-[#143A2C]/[0.1] dark:hover:bg-white/[0.1] transition-colors"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={2.2} />
             </motion.button>
@@ -441,22 +434,22 @@ export function CycleTrackerCard({
                 );
 
                 let cellStyle =
-                  'text-[#143A2C] dark:text-white/90 hover:bg-[#143A2C]/[0.07] dark:hover:bg-white/[0.08]';
+                  'text-[#143A2C] dark:text-[#F5F5F7]/90 hover:bg-[#143A2C]/[0.06] dark:hover:bg-white/[0.07]';
                 if (isLoggedPeriod) {
                   cellStyle =
-                    'bg-gradient-to-br from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FF6B00] text-white font-bold shadow-[0_2px_10px_rgba(236,72,153,0.34)] dark:shadow-[0_2px_10px_rgba(249,115,22,0.38)]';
+                    'bg-[#E11D74] dark:bg-[#F97316] text-white font-semibold';
                 } else if (isPredictedPeriod) {
                   cellStyle =
-                    'border border-dashed border-[#EC4899]/80 dark:border-[#F97316]/80 bg-[#EC4899]/[0.08] dark:bg-[#F97316]/[0.10] text-[#DB2777] dark:text-[#FB923C] font-semibold';
+                    'border border-dashed border-[#E11D74]/75 dark:border-[#F97316]/75 bg-[#E11D74]/[0.07] dark:bg-[#F97316]/[0.09] text-[#E11D74] dark:text-[#F97316] font-semibold';
                 } else if (isFertile) {
                   cellStyle =
-                    'bg-[#1B4332]/12 dark:bg-[#3B82F6]/18 text-[#143A2C] dark:text-[#60A5FA] font-semibold';
+                    'bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA] font-semibold';
                 }
 
                 const todayRing = isToday
                   ? isLoggedPeriod
-                    ? 'ring-2 ring-[#143A2C] dark:ring-white ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#13151C]'
-                    : 'ring-1.5 ring-[#143A2C]/60 dark:ring-[#3B82F6] font-bold'
+                    ? 'ring-2 ring-[#143A2C] dark:ring-[#F5F5F7] ring-offset-1 ring-offset-[#FFFDF9] dark:ring-offset-[#111215]'
+                    : 'ring-1.5 ring-[#143A2C] dark:ring-[#2563EB] font-bold'
                   : '';
 
                 const statusAria = isLoggedPeriod
@@ -473,15 +466,15 @@ export function CycleTrackerCard({
                   <motion.button
                     key={dateKey}
                     type="button"
-                    whileTap={{ scale: 0.88 }}
-                    transition={SPRING_TAP}
+                    whileTap={{ scale: 0.94 }}
+                    transition={PRESS_TRANSITION}
                     onClick={() => {
                       hapticTap();
                       playTap();
                       onOpenLogDate(dateKey);
                     }}
                     aria-label={`${formatShortCycleDate(dateKey)}: ${statusAria}`}
-                    className={`relative flex flex-col items-center justify-center h-9 w-full rounded-[11px] text-[12.5px] tabular-nums transition-colors ${cellStyle} ${todayRing}`}
+                    className={`relative flex flex-col items-center justify-center h-9 w-full rounded-lg text-[12.5px] tabular-nums transition-colors ${cellStyle} ${todayRing}`}
                   >
                     <span className="leading-none">{cell.dayNumber}</span>
                     {(hasSymptomsOrNote || isOvulation) && (
@@ -492,7 +485,7 @@ export function CycleTrackerCard({
                             ? 'bg-white/90'
                             : isOvulation
                               ? 'bg-[#143A2C] dark:bg-[#60A5FA]'
-                              : 'bg-[#EC4899] dark:bg-[#F97316]'
+                              : 'bg-[#E11D74] dark:bg-[#F97316]'
                         }`}
                       />
                     )}
@@ -503,18 +496,18 @@ export function CycleTrackerCard({
           </AnimatePresence>
 
           {/* Compact Legend */}
-          <div className="pt-2 border-t border-[#143A2C]/[0.07] dark:border-white/[0.07] flex items-center justify-between gap-2 text-[11px] font-medium text-[#4A6358] dark:text-[#94A3B8]">
+          <div className="pt-2 border-t border-[#143A2C]/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-2 text-[11px] font-medium text-[#5C7267] dark:text-[#8E8E93]">
             <div className="flex items-center gap-3 flex-wrap">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FF6B00]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#E11D74] dark:bg-[#F97316]" />
                 <span>Period</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full border border-dashed border-[#EC4899] dark:border-[#F97316] bg-[#EC4899]/10 dark:bg-[#F97316]/12" />
+                <span className="h-2.5 w-2.5 rounded-full border border-dashed border-[#E11D74] dark:border-[#F97316] bg-[#E11D74]/10 dark:bg-[#F97316]/12" />
                 <span>Predicted</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#1B4332]/25 dark:bg-[#3B82F6]/35" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#143A2C]/25 dark:bg-[#2563EB]/35" />
                 <span>Fertile</span>
               </span>
             </div>

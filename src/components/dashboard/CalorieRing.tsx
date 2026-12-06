@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { motion } from 'framer-motion';
 import type { CalorieStatus } from '../../types/nutrition';
 import {
@@ -23,36 +22,28 @@ const APPLE_RING_PALETTE: Record<
   CalorieStatus,
   {
     trackClass: string;
-    gradStart: string;
-    gradEnd: string;
-    glowFilter: string;
+    strokeColor: string;
     valueColor: string;
     labelColor: string;
   }
 > = {
   'on-track': {
     trackClass: 'stroke-[#143A2C]/12 dark:stroke-white/[0.08]',
-    gradStart: 'var(--ring-green-start)',
-    gradEnd: 'var(--ring-green-end)',
-    glowFilter: 'drop-shadow(0 0 10px rgba(var(--app-cta-rgb), 0.38))',
-    valueColor: 'text-[#143A2C] dark:text-white',
-    labelColor: 'text-[#4A6358] dark:text-[#94A3B8]',
+    strokeColor: 'var(--ring-green-start)',
+    valueColor: 'text-[#143A2C] dark:text-[#F5F5F7]',
+    labelColor: 'text-[#5C7267] dark:text-[#8E8E93]',
   },
   approaching: {
-    trackClass: 'stroke-[#EC4899]/16 dark:stroke-[#F97316]/16',
-    gradStart: 'var(--ring-orange-start)',
-    gradEnd: 'var(--ring-orange-end)',
-    glowFilter: 'drop-shadow(0 0 11px rgba(var(--app-cta-rgb), 0.48))',
-    valueColor: 'text-[#143A2C] dark:text-white',
-    labelColor: 'text-[#EC4899] dark:text-[#FB923C]',
+    trackClass: 'stroke-[#E11D74]/16 dark:stroke-[#F97316]/16',
+    strokeColor: 'var(--ring-orange-start)',
+    valueColor: 'text-[#143A2C] dark:text-[#F5F5F7]',
+    labelColor: 'text-[#E11D74] dark:text-[#F97316]',
   },
   exceeded: {
     trackClass: 'stroke-[#DC2626]/16 dark:stroke-[#EF4444]/16',
-    gradStart: 'var(--ring-red-start)',
-    gradEnd: 'var(--ring-red-end)',
-    glowFilter: 'drop-shadow(0 0 12px rgba(239, 68, 68, 0.5))',
-    valueColor: 'text-[#DC2626] dark:text-[#F87171]',
-    labelColor: 'text-[#DC2626] dark:text-[#F87171]',
+    strokeColor: 'var(--ring-red-start)',
+    valueColor: 'text-[#DC2626] dark:text-[#EF4444]',
+    labelColor: 'text-[#DC2626] dark:text-[#EF4444]',
   },
 };
 
@@ -64,8 +55,6 @@ export function CalorieRing({
   energyUnit,
   onToggleEnergyUnit,
 }: CalorieRingProps) {
-  const gradientId = useId();
-
   const size = 192;
   const strokeWidth = 16;
   const radius = (size - strokeWidth) / 2 - 4;
@@ -94,14 +83,7 @@ export function CalorieRing({
             : `${formattedMetric} ${energyUnit} remaining`
         }
       >
-        <defs>
-          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={palette.gradStart} />
-            <stop offset="100%" stopColor={palette.gradEnd} />
-          </linearGradient>
-        </defs>
-
-        {/* Tinted Apple Fitness background track */}
+        {/* Crisp flat background track */}
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -111,25 +93,19 @@ export function CalorieRing({
           className={`transition-colors duration-200 ${palette.trackClass}`}
         />
 
-        {/* Spring-animated rounded-cap progress arc with soft status glow */}
+        {/* Crisp flat progress arc */}
         <motion.circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={`url(#${gradientId})`}
+          stroke={palette.strokeColor}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeDasharray={circumference}
           initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset: dashOffset }}
-          transition={{
-            type: 'spring',
-            stiffness: 160,
-            damping: 22,
-            mass: 0.85,
-          }}
-          style={{ filter: palette.glowFilter }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
 

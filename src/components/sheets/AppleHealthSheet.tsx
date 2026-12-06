@@ -8,7 +8,7 @@ import {
   Copy,
   ExternalLink,
   Heart,
-  Sparkles,
+  Zap,
 } from 'lucide-react';
 import {
   buildAppleHealthPayload,
@@ -145,7 +145,7 @@ export function AppleHealthSheet({
       {(startDrag) => (
         <>
           {/* Sticky Header */}
-          <div className="shrink-0 bg-[#F2F2F7]/90 dark:bg-[#1C1C1E]/90 border-b border-black/[0.05] dark:border-white/10">
+          <div className="shrink-0 bg-[#F5EFE6] dark:bg-[#111215] border-b border-[#143A2C]/12 dark:border-white/[0.08]">
             <div
               onPointerDown={startDrag}
               className="flex justify-center pt-2.5 pb-1 cursor-grab active:cursor-grabbing touch-none"
@@ -411,8 +411,8 @@ export function AppleHealthSheet({
                 className="w-full min-h-[54px] px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.04] active:scale-[0.99] transition"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-[#FF2D55]/12 dark:bg-[#FF375F]/20 text-[#FF2D55] dark:text-[#FF375F]">
-                    <Sparkles className="h-4 w-4" strokeWidth={2} />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E11D74]/12 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316]">
+                    <Zap className="h-4 w-4" strokeWidth={2} />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[14px] font-semibold text-[#1C1C1E] dark:text-white truncate">

@@ -87,7 +87,7 @@ export function MotionSheet({
             transition={
               prefersReducedMotion
                 ? { duration: 0.12 }
-                : { type: 'spring', stiffness: 380, damping: 34, mass: 0.9 }
+                : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
             }
             drag={prefersReducedMotion ? false : 'y'}
             dragControls={dragControls}
@@ -95,7 +95,7 @@ export function MotionSheet({
             dragConstraints={{ top: 0 }}
             dragElastic={{ top: 0.04, bottom: 0.35 }}
             onDragEnd={handleDragEnd}
-            className={`relative z-10 flex flex-col w-full max-w-md ${maxHeightClass} rounded-t-[28px] bg-[#F5EFE6]/96 dark:bg-[#13151C]/96 backdrop-blur-2xl border-t border-[#143A2C]/10 dark:border-white/[0.08] shadow-[0_-12px_40px_rgba(20,58,44,0.12)] dark:shadow-[0_-16px_48px_rgba(0,0,0,0.65)] overflow-hidden transition-colors duration-200`}
+            className={`relative z-10 flex flex-col w-full max-w-md ${maxHeightClass} rounded-t-[24px] bg-[#F5EFE6] dark:bg-[#111215] border-t border-[#143A2C]/12 dark:border-white/[0.08] overflow-hidden transition-colors duration-200`}
           >
             {children((event) => dragControls.start(event))}
           </motion.div>

@@ -60,7 +60,7 @@ const TAB_TITLES: Record<TabId, string> = {
   profile: 'Profile',
 };
 
-const SPRING_TAP = { type: 'spring' as const, stiffness: 450, damping: 28 };
+const QUICK_TAP = { duration: 0.14 };
 
 export function TopHeader({
   activeTab,
@@ -118,7 +118,7 @@ export function TopHeader({
   };
 
   return (
-    <header className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-[#F5EFE6]/78 dark:bg-[#090A0F]/75 backdrop-blur-2xl border-b border-[#143A2C]/[0.08] dark:border-white/[0.06] shadow-[0_1px_12px_rgba(20,58,44,0.03)] dark:shadow-none transition-colors duration-200">
+    <header className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] bg-[#F5EFE6]/95 dark:bg-[#000000]/95 border-b border-[#143A2C]/10 dark:border-white/[0.08] transition-colors duration-200">
       <AnimatePresence>
         {!isOnline && (
           <motion.div
@@ -150,16 +150,16 @@ export function TopHeader({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16 }}
-                className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#4A6358] dark:text-[#98989D] leading-tight truncate"
+                className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5C7267] dark:text-[#8E8E93] leading-tight truncate"
               >
                 {overlineText}
               </motion.p>
             </AnimatePresence>
-            <h1 className="font-display text-[34px] font-bold tracking-[-0.025em] text-[#143A2C] dark:text-white leading-[1.1] mt-0.5">
+            <h1 className="font-display text-[32px] font-bold tracking-tight text-[#143A2C] dark:text-[#F5F5F7] leading-[1.1] mt-0.5">
               {TAB_TITLES[activeTab]}
             </h1>
             {summaryGreeting && (
-              <p className="text-[13px] font-medium text-[#4A6358] dark:text-[#98989D] leading-snug mt-0.5 truncate">
+              <p className="text-[13px] font-medium text-[#5C7267] dark:text-[#8E8E93] leading-snug mt-0.5 truncate">
                 {summaryGreeting}
               </p>
             )}
@@ -175,7 +175,7 @@ export function TopHeader({
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.88 }}
                   whileTap={{ scale: 0.92 }}
-                  transition={SPRING_TAP}
+                  transition={QUICK_TAP}
                   onClick={() => {
                     hapticLight();
                     playTap();
@@ -193,7 +193,7 @@ export function TopHeader({
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.92 }}
-                transition={SPRING_TAP}
+                transition={QUICK_TAP}
                 onClick={() => {
                   hapticTap();
                   playTap();
@@ -203,7 +203,7 @@ export function TopHeader({
                 title={`Cloud Sync: ${syncStatus}`}
                 className="flex h-11 w-10 shrink-0 items-center justify-center rounded-full"
               >
-                <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white/75 dark:bg-[#2C2C2E]/85 border border-white/80 dark:border-white/10 shadow-[0_2px_8px_rgba(0,0,0,0.05)] backdrop-blur-md transition-colors">
+                <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFDF9] dark:bg-[#111215] border border-[#143A2C]/12 dark:border-white/[0.08] transition-colors">
                   {syncStatus === 'pending' ? (
                     <CloudOff
                       className="h-[17px] w-[17px] text-[#FF9500] dark:text-[#FF9F0A]"
@@ -241,7 +241,7 @@ export function TopHeader({
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.92 }}
-                transition={SPRING_TAP}
+                transition={QUICK_TAP}
                 onClick={() => {
                   hapticTap();
                   playTap();
@@ -259,7 +259,7 @@ export function TopHeader({
                 }
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFDF9]/85 dark:bg-[#13151C]/85 border border-[#143A2C]/10 dark:border-white/[0.08] shadow-[0_2px_8px_rgba(20,58,44,0.05)] backdrop-blur-md text-[#143A2C] dark:text-white transition-all">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFDF9] dark:bg-[#111215] border border-[#143A2C]/12 dark:border-white/[0.08] text-[#143A2C] dark:text-[#F5F5F7] transition-colors">
                   {summaryViewMode === 'widget' ? (
                     <Maximize2
                       className="h-[16px] w-[16px] accent-text"
@@ -278,7 +278,7 @@ export function TopHeader({
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
-              transition={SPRING_TAP}
+              transition={QUICK_TAP}
               onClick={() => {
                 hapticTap();
                 playTap();
@@ -288,15 +288,15 @@ export function TopHeader({
               title={themeTooltip}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFDF9]/85 dark:bg-[#13151C]/85 border border-[#143A2C]/10 dark:border-white/[0.08] shadow-[0_2px_8px_rgba(20,58,44,0.05)] backdrop-blur-md text-[#143A2C] dark:text-white transition-all">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFDF9] dark:bg-[#111215] border border-[#143A2C]/12 dark:border-white/[0.08] text-[#143A2C] dark:text-[#F5F5F7] transition-colors">
                 {theme === 'light' ? (
                   <Sun
-                    className="h-[18px] w-[18px] text-[#EC4899]"
+                    className="h-[18px] w-[18px] text-[#E11D74]"
                     strokeWidth={2}
                   />
                 ) : theme === 'dark' ? (
                   <Moon
-                    className="h-[18px] w-[18px] text-[#3B82F6]"
+                    className="h-[18px] w-[18px] text-[#2563EB]"
                     strokeWidth={2}
                   />
                 ) : (
@@ -308,7 +308,7 @@ export function TopHeader({
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
-              transition={SPRING_TAP}
+              transition={QUICK_TAP}
               onClick={() => {
                 hapticLight();
                 playTap();
@@ -328,7 +328,7 @@ export function TopHeader({
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
-              transition={SPRING_TAP}
+              transition={QUICK_TAP}
               onClick={() => {
                 hapticLight();
                 playTap();
@@ -402,7 +402,7 @@ export function TopHeader({
             <motion.button
               type="button"
               whileTap={canGoNext ? { scale: 0.92 } : undefined}
-              transition={SPRING_TAP}
+              transition={QUICK_TAP}
               onClick={() => {
                 if (!canGoNext) return;
                 hapticLight();

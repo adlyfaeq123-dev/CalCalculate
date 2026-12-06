@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, Scale, TrendingDown, TrendingUp } from 'lucide-react';
 import type { WeightByDate, WeightGoal } from '../../types/nutrition';
@@ -40,8 +40,6 @@ export function BodyWeightCard({
   todayDate,
   onOpenLogWeight,
 }: BodyWeightCardProps) {
-  const lineGradientId = useId();
-  const areaGradientId = useId();
   const [rangeDays, setRangeDays] = useState<WeightRangeDays>(7);
   const [inspectedDateKey, setInspectedDateKey] = useState<string | null>(null);
 
@@ -145,21 +143,14 @@ export function BodyWeightCard({
       }}
       className="glass-card rounded-2xl p-4 sm:p-5 overflow-hidden transition-colors duration-200"
     >
-      <div aria-hidden="true" className="glass-sheen" />
-      {/* Ambient Glass Wash (Light: Forest Green · Dark: Electric Blue) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(27,67,50,0.08),transparent_58%),radial-gradient(ellipse_at_bottom_right,rgba(236,72,153,0.05),transparent_55%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.16),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(59,130,246,0.10),transparent_55%)]"
-      />
-
-      <div className="relative z-10 space-y-3.5">
+      <div className="space-y-3.5">
         {/* Header Row: Scale Badge + Title | 7D/30D Toggle + "+ Log" Pill */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#1B4332]/12 dark:bg-[#3B82F6]/20 border border-[#143A2C]/15 dark:border-[#3B82F6]/20 text-[#143A2C] dark:text-[#60A5FA] shadow-[0_0_10px_rgba(20,58,44,0.1)] dark:shadow-[0_0_12px_rgba(37,99,235,0.2)]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]">
               <Scale className="h-[16px] w-[16px]" strokeWidth={2} />
             </div>
-            <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#1C1C1E] dark:text-white leading-tight truncate">
+            <h2 className="text-[15px] font-semibold tracking-[-0.015em] text-[#143A2C] dark:text-[#F5F5F7] leading-tight truncate">
               Body Weight
             </h2>
           </div>
@@ -171,7 +162,7 @@ export function BodyWeightCard({
             <div
               role="radiogroup"
               aria-label="Weight trend time range"
-              className="inline-flex items-center rounded-[9px] bg-[#767680]/12 dark:bg-[#767680]/26 p-0.5"
+              className="inline-flex items-center rounded-lg bg-[#143A2C]/[0.06] dark:bg-white/[0.06] p-0.5"
             >
               {RANGE_OPTIONS.map((option) => {
                 const isSelected = rangeDays === option.days;
@@ -182,10 +173,10 @@ export function BodyWeightCard({
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => handleToggleRange(option.days)}
-                    className={`min-h-7 px-2 rounded-[7px] text-[11px] font-semibold tracking-[-0.01em] transition active:scale-95 ${
+                    className={`min-h-7 px-2 rounded-md text-[11px] font-semibold tracking-[-0.01em] transition active:scale-[0.98] ${
                       isSelected
-                        ? 'bg-white dark:bg-[#636366] text-[#1C1C1E] dark:text-white shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                        : 'text-[#636366] dark:text-[#98989D] hover:text-[#1C1C1E] dark:hover:text-white'
+                        ? 'bg-[#FFFDF9] dark:bg-[#22242A] text-[#143A2C] dark:text-[#F5F5F7]'
+                        : 'text-[#5C7267] dark:text-[#8E8E93] hover:text-[#143A2C] dark:hover:text-[#F5F5F7]'
                     }`}
                   >
                     {option.label}
@@ -196,14 +187,14 @@ export function BodyWeightCard({
 
             <motion.button
               type="button"
-              whileTap={{ scale: 0.93 }}
-              transition={{ type: 'spring', stiffness: 450, damping: 26 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.14 }}
               onClick={() => {
                 hapticTap();
                 onOpenLogWeight(inspectedPoint?.dateKey ?? todayDate);
               }}
               aria-label="Log body weight"
-              className="inline-flex items-center gap-0.5 min-h-8 px-2.5 rounded-full accent-gradient-btn text-white text-[12px] font-semibold whitespace-nowrap hover:brightness-105 transition"
+              className="inline-flex items-center gap-0.5 min-h-8 px-2.5 rounded-lg bg-[#143A2C] dark:bg-[#2563EB] text-white text-[12px] font-semibold whitespace-nowrap hover:opacity-90 transition-opacity"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2.5} />
               <span>Log</span>
@@ -297,32 +288,6 @@ export function BodyWeightCard({
                 role="img"
                 aria-label={`Body weight trend over ${rangeDays} days`}
               >
-                <defs>
-                  <linearGradient
-                    id={lineGradientId}
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="0%"
-                  >
-                    <stop offset="0%" stopColor="var(--weight-line-start)" />
-                    <stop offset="55%" stopColor="var(--weight-line-mid)" />
-                    <stop offset="100%" stopColor="var(--weight-line-end)" />
-                  </linearGradient>
-
-                  <linearGradient
-                    id={areaGradientId}
-                    x1="0%"
-                    y1="0%"
-                    x2="0%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stopColor="var(--weight-area-top)" stopOpacity="0.28" />
-                    <stop offset="55%" stopColor="var(--weight-area-mid)" stopOpacity="0.10" />
-                    <stop offset="100%" stopColor="var(--weight-area-mid)" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-
                 {/* Subtle Horizontal Dashed Gridlines + Right-Aligned Scale Labels */}
                 {[
                   { y: PAD_TOP, label: formatWeightKg(chartGeometry.domainMax) },
@@ -343,7 +308,7 @@ export function BodyWeightCard({
                       y2={tick.y}
                       stroke="currentColor"
                       strokeDasharray={idx === 2 ? undefined : '3 4'}
-                      className="text-black/[0.08] dark:text-white/[0.1]"
+                      className="text-[#143A2C]/[0.08] dark:text-white/[0.1]"
                       strokeWidth={1}
                     />
                     <text
@@ -351,38 +316,36 @@ export function BodyWeightCard({
                       y={tick.y + 3.5}
                       fontSize="9.5"
                       fontWeight="600"
-                      className="fill-[#8E8E93] dark:fill-[#98989D] tabular-nums"
+                      className="fill-[#5C7267] dark:fill-[#8E8E93] tabular-nums"
                     >
                       {tick.label}
                     </text>
                   </g>
                 ))}
 
-                {/* Translucent Gradient Area Fill */}
+                {/* Subtle Flat Area Fill */}
                 <motion.path
                   key={`area-${rangeDays}-${chartGeometry.areaPath}`}
                   d={chartGeometry.areaPath}
-                  fill={`url(#${areaGradientId})`}
+                  fill="var(--weight-line-start)"
+                  fillOpacity={0.07}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: 0.25 }}
                 />
 
-                {/* Smooth Gradient Trend Curve */}
+                {/* Flat Solid Trend Curve */}
                 <motion.path
                   key={`line-${rangeDays}-${chartGeometry.linePath}`}
                   d={chartGeometry.linePath}
                   fill="none"
-                  stroke={`url(#${lineGradientId})`}
-                  strokeWidth={2.75}
+                  stroke="var(--weight-line-start)"
+                  strokeWidth={2.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   initial={{ pathLength: 0, opacity: 0.6 }}
                   animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  style={{
-                    filter: 'drop-shadow(0 3px 9px rgba(59, 130, 246, 0.42))',
-                  }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 />
 
                 {/* Vertical Guide Line for Inspected Point */}
@@ -406,7 +369,7 @@ export function BodyWeightCard({
                     );
                   })()}
 
-                {/* Interactive Glowing Data Dots */}
+                {/* Crisp Solid Data Dots */}
                 {chartGeometry.coords.map(({ point, x, y }, idx) => {
                   const isInspected = inspectedDateKey === point.dateKey;
                   const isLast = idx === chartGeometry.coords.length - 1;
@@ -430,42 +393,19 @@ export function BodyWeightCard({
                         }
                       }}
                     >
-                      {/* Outer Glow Halo */}
                       <motion.circle
                         cx={x}
                         cy={y}
-                        r={isInspected ? 9 : isLast ? 7 : 0}
-                        fill="var(--weight-dot)"
-                        initial={false}
+                        r={isInspected ? 5 : isLast ? 4 : 3.2}
+                        fill={isInspected ? 'var(--weight-dot)' : '#FFFDF9'}
+                        stroke="var(--weight-dot)"
+                        strokeWidth={2}
+                        initial={{ scale: 0.7, opacity: 0 }}
                         animate={{
-                          r: isInspected ? 9.5 : isLast ? 6.5 : 0,
-                          opacity: isInspected ? 0.32 : isLast ? 0.2 : 0,
-                        }}
-                        transition={{
-                          type: 'spring',
-                          stiffness: 420,
-                          damping: 26,
-                        }}
-                      />
-
-                      {/* Crisp Glowing Dot */}
-                      <motion.circle
-                        cx={x}
-                        cy={y}
-                        r={isInspected ? 5.2 : isLast ? 4.2 : 3.4}
-                        fill={isInspected ? 'var(--weight-dot)' : '#FFFFFF'}
-                        stroke={isInspected ? '#FFFFFF' : 'var(--weight-dot)'}
-                        strokeWidth={isInspected ? 2.2 : 2}
-                        initial={{ scale: 0.6, opacity: 0 }}
-                        animate={{
-                          scale: isInspected ? 1.25 : 1,
+                          scale: isInspected ? 1.15 : 1,
                           opacity: 1,
                         }}
-                        transition={{
-                          type: 'spring',
-                          stiffness: 420,
-                          damping: 26,
-                        }}
+                        transition={{ duration: 0.16 }}
                         style={{ transformOrigin: `${x}px ${y}px` }}
                       />
 

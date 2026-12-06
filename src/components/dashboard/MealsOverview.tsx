@@ -22,19 +22,20 @@ export function MealsOverview({
   const totalItems = meals.reduce((sum, meal) => sum + meal.items.length, 0);
 
   return (
-    <section aria-label="Meals overview" className="space-y-3">
+    <section aria-label="Meals overview" className="space-y-2">
       <div className="flex items-baseline justify-between px-1">
-        <h2 className="font-display text-[20px] font-bold tracking-[-0.02em] text-[#143A2C] dark:text-white">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5C7267] dark:text-[#8E8E93]">
           {heading}
         </h2>
-        <span className="text-[13px] font-normal text-[#4A6358] dark:text-[#98989D] tabular-nums">
+        <span className="text-[12px] font-medium text-[#5C7267] dark:text-[#8E8E93] tabular-nums">
           {totalItems === 0
             ? 'No items'
             : `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`}
         </span>
       </div>
 
-      <div className="space-y-3">
+      {/* Native iOS Grouped List Container with Thin Internal Hairline Dividers */}
+      <div className="glass-card rounded-2xl divide-y divide-[#143A2C]/10 dark:divide-white/[0.08] overflow-hidden">
         {meals.map((meal) => (
           <MealCard
             key={meal.type}

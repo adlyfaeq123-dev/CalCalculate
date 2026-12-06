@@ -26,7 +26,7 @@ interface LogCycleDaySheetProps {
   onClose: () => void;
 }
 
-const SPRING_TAP = { type: 'spring' as const, stiffness: 450, damping: 26 };
+const PRESS_TRANSITION = { duration: 0.14 };
 
 export function LogCycleDaySheet({
   isOpen,
@@ -135,7 +135,7 @@ export function LogCycleDaySheet({
       {(startDrag) => (
         <>
           {/* Sticky Header */}
-          <div className="shrink-0 bg-[#F5EFE6]/92 dark:bg-[#13151C]/92 border-b border-[#143A2C]/[0.08] dark:border-white/[0.08]">
+          <div className="shrink-0 bg-[#F5EFE6] dark:bg-[#111215] border-b border-[#143A2C]/12 dark:border-white/[0.08]">
             <div
               onPointerDown={startDrag}
               className="flex justify-center pt-2.5 pb-1 cursor-grab active:cursor-grabbing touch-none"
@@ -299,17 +299,17 @@ export function LogCycleDaySheet({
                               type="button"
                               role="radio"
                               aria-checked={isSelected}
-                              whileTap={{ scale: 0.94 }}
-                              transition={SPRING_TAP}
+                              whileTap={{ scale: 0.98 }}
+                              transition={PRESS_TRANSITION}
                               onClick={() => {
                                 hapticLight();
                                 playTap();
                                 setFlow(option.id);
                               }}
-                              className={`min-h-9 rounded-xl px-1.5 text-[12.5px] font-semibold transition ${
+                              className={`min-h-9 rounded-lg px-1.5 text-[12.5px] font-semibold transition ${
                                 isSelected
-                                  ? 'bg-gradient-to-r from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FF6B00] text-white shadow-[0_2px_10px_rgba(236,72,153,0.3)] dark:shadow-[0_2px_10px_rgba(249,115,22,0.34)]'
-                                  : 'bg-[#143A2C]/[0.05] dark:bg-white/[0.06] text-[#143A2C] dark:text-white/85 hover:bg-[#143A2C]/[0.09] dark:hover:bg-white/[0.1]'
+                                  ? 'bg-[#E11D74] dark:bg-[#F97316] text-white'
+                                  : 'bg-[#143A2C]/[0.06] dark:bg-white/[0.06] text-[#143A2C] dark:text-[#F5F5F7]/85 hover:bg-[#143A2C]/[0.1] dark:hover:bg-white/[0.1]'
                               }`}
                             >
                               {option.label}
@@ -344,13 +344,13 @@ export function LogCycleDaySheet({
                       key={chip}
                       type="button"
                       aria-pressed={isSelected}
-                      whileTap={{ scale: 0.94 }}
-                      transition={SPRING_TAP}
+                      whileTap={{ scale: 0.98 }}
+                      transition={PRESS_TRANSITION}
                       onClick={() => handleToggleSymptom(chip)}
                       className={`min-h-8 rounded-full px-3 py-1 text-[12.5px] font-semibold transition ${
                         isSelected
-                          ? 'bg-[#143A2C] dark:bg-[#2563EB] text-white shadow-[0_2px_8px_rgba(20,58,44,0.24)] dark:shadow-[0_2px_10px_rgba(37,99,235,0.38)]'
-                          : 'bg-[#143A2C]/[0.06] dark:bg-white/[0.07] text-[#143A2C] dark:text-white/85 hover:bg-[#143A2C]/[0.1] dark:hover:bg-white/[0.11]'
+                          ? 'bg-[#143A2C] dark:bg-[#2563EB] text-white'
+                          : 'bg-[#143A2C]/[0.06] dark:bg-white/[0.07] text-[#143A2C] dark:text-[#F5F5F7]/85 hover:bg-[#143A2C]/[0.1] dark:hover:bg-white/[0.11]'
                       }`}
                     >
                       {chip}
@@ -384,8 +384,8 @@ export function LogCycleDaySheet({
               <motion.button
                 type="submit"
                 whileTap={{ scale: 0.98 }}
-                transition={SPRING_TAP}
-                className="w-full min-h-12 rounded-[14px] cta-orange-btn text-white text-[16px] font-semibold tracking-[-0.015em] hover:brightness-105 transition"
+                transition={PRESS_TRANSITION}
+                className="w-full min-h-12 rounded-xl cta-orange-btn text-white text-[16px] font-semibold tracking-[-0.015em] transition-opacity"
               >
                 Save Log
               </motion.button>

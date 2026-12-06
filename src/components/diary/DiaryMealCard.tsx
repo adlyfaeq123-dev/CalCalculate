@@ -58,12 +58,11 @@ const SERVING_PRESETS = [0.5, 1, 1.5, 2];
 
 const UNIFIED_DIARY_MEAL_STYLE = {
   iconBadge:
-    'bg-[#1B4332]/10 dark:bg-[#3B82F6]/16 text-[#143A2C] dark:text-[#60A5FA] border border-[#143A2C]/14 dark:border-[#3B82F6]/22 shadow-[0_0_10px_rgba(20,58,44,0.08)] dark:shadow-[0_0_12px_rgba(37,99,235,0.16)]',
-  cardTint:
-    'bg-[radial-gradient(ellipse_at_top_left,rgba(27,67,50,0.06),transparent_56%)] dark:bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.12),transparent_58%)]',
-  subtotalColor: 'text-[#1B4332] dark:text-[#60A5FA]',
+    'bg-[#143A2C]/[0.07] dark:bg-[#2563EB]/14 text-[#143A2C] dark:text-[#2563EB]',
+  cardTint: '',
+  subtotalColor: 'text-[#143A2C] dark:text-[#2563EB]',
   addBtn:
-    'bg-[#EC4899]/12 dark:bg-[#F97316]/16 text-[#DB2777] dark:text-[#FB923C] border border-[#EC4899]/22 dark:border-[#F97316]/26 hover:bg-[#EC4899]/20 dark:hover:bg-[#F97316]/26',
+    'bg-[#E11D74]/12 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316] hover:bg-[#E11D74]/18 dark:hover:bg-[#F97316]/24',
 };
 
 const MEAL_VISUALS: Record<
@@ -91,7 +90,7 @@ const SOURCE_BADGE_STYLES: Record<FoodSource, string> = {
   Imported:
     'bg-[#AF52DE]/12 dark:bg-[#BF5AF2]/20 text-[#AF52DE] dark:text-[#BF5AF2]',
   'AI Estimate':
-    'bg-gradient-to-r from-[#007AFF]/14 via-[#AF52DE]/16 to-[#FF2D55]/14 dark:from-[#0A84FF]/22 dark:via-[#BF5AF2]/24 dark:to-[#FF375F]/22 text-[#8944AB] dark:text-[#DA8FFF]',
+    'bg-[#E11D74]/12 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316]',
   Custom: 'bg-black/[0.06] dark:bg-white/10 text-[#8E8E93] dark:text-[#98989D]',
 };
 
@@ -156,17 +155,7 @@ export function DiaryMealCard({
   };
 
   return (
-    <motion.article
-      layout="position"
-      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-      className="glass-card rounded-[18px] overflow-hidden transition-colors duration-200"
-    >
-      <div aria-hidden="true" className="glass-sheen" />
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 ${visual.cardTint}`}
-      />
-
+    <article className="transition-colors duration-200">
       <div className="relative z-10">
         {/* Meal Header */}
         <div className="flex items-center justify-between gap-2 pl-4 pr-3 py-3">
@@ -471,6 +460,6 @@ export function DiaryMealCard({
           </div>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }

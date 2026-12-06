@@ -35,7 +35,7 @@ function applyThemeToDocument(resolved: ResolvedTheme): void {
   const root = document.documentElement;
   root.classList.toggle('dark', resolved === 'dark');
 
-  const themeColor = resolved === 'dark' ? '#090A0F' : '#F5EFE6';
+  const themeColor = resolved === 'dark' ? '#000000' : '#F5EFE6';
   root.style.backgroundColor = themeColor;
   if (document.body) {
     document.body.style.backgroundColor = themeColor;

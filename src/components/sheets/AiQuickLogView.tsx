@@ -6,9 +6,9 @@ import {
   Check,
   KeyRound,
   RefreshCw,
-  Sparkles,
   WifiOff,
   X,
+  Zap,
 } from 'lucide-react';
 import {
   compressMealImage,
@@ -245,32 +245,30 @@ export function AiQuickLogView({
   if (!hasApiKey) {
     return (
       <div className="space-y-4 pb-safe">
-        <div className="rounded-[20px] p-[1.5px] ai-iridescent-border">
-          <div className="rounded-[18.5px] bg-white/90 dark:bg-[#2C2C2E]/95 p-5 text-center space-y-3">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#007AFF]/18 via-[#AF52DE]/20 to-[#FF2D55]/18 dark:from-[#0A84FF]/24 dark:via-[#BF5AF2]/26 dark:to-[#FF375F]/22 text-[#AF52DE] dark:text-[#DA8FFF]">
-              <KeyRound className="h-6 w-6" strokeWidth={2} />
-            </div>
-            <div>
-              <h3 className="text-[16px] font-semibold text-[#1C1C1E] dark:text-white">
-                Add Your Gemini API Key
-              </h3>
-              <p className="mt-1 text-[13px] text-[#8E8E93] dark:text-[#98989D] leading-relaxed">
-                AI Photo &amp; Text Quick-Log uses your personal Gemini API key
-                to estimate calories and macros from meal photos or natural
-                descriptions.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                hapticTap();
-                onOpenAiCoachSetup();
-              }}
-              className="w-full min-h-12 rounded-[14px] accent-gradient-btn text-white text-[15px] font-semibold active:scale-[0.98] transition"
-            >
-              Add Gemini Key in Profile
-            </button>
+        <div className="rounded-2xl bg-[#FFFDF9] dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] p-5 text-center space-y-3">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]">
+            <KeyRound className="h-6 w-6" strokeWidth={2} />
           </div>
+          <div>
+            <h3 className="text-[16px] font-semibold text-[#143A2C] dark:text-[#F5F5F7]">
+              Add Your Gemini API Key
+            </h3>
+            <p className="mt-1 text-[13px] text-[#5C7267] dark:text-[#8E8E93] leading-relaxed">
+              AI Photo &amp; Text Quick-Log uses your personal Gemini API key
+              to estimate calories and macros from meal photos or natural
+              descriptions.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              hapticTap();
+              onOpenAiCoachSetup();
+            }}
+            className="w-full min-h-12 rounded-xl cta-orange-btn text-white text-[15px] font-semibold active:scale-[0.98] transition"
+          >
+            Add Gemini Key in Profile
+          </button>
         </div>
       </div>
     );
@@ -350,18 +348,18 @@ export function AiQuickLogView({
               type="button"
               disabled={isCompressing || isEstimating}
               onClick={() => fileInputRef.current?.click()}
-              className="w-full rounded-2xl bg-gradient-to-br from-[#007AFF]/[0.08] via-[#AF52DE]/[0.08] to-[#FF2D55]/[0.08] dark:from-[#0A84FF]/[0.14] dark:via-[#BF5AF2]/[0.14] dark:to-[#FF375F]/[0.12] border border-dashed border-[#AF52DE]/35 dark:border-[#BF5AF2]/40 px-4 py-4 flex items-center justify-center gap-3 active:scale-[0.985] disabled:opacity-50 transition"
+              className="w-full rounded-2xl bg-[#FFFDF9] dark:bg-[#181A20] border border-dashed border-[#143A2C]/25 dark:border-white/20 px-4 py-4 flex items-center justify-center gap-3 active:scale-[0.985] disabled:opacity-50 transition"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/85 dark:bg-[#2C2C2E] text-[#AF52DE] dark:text-[#DA8FFF] shadow-sm">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]">
                 <Camera className="h-5 w-5" strokeWidth={2} />
               </div>
               <div className="text-left min-w-0">
-                <p className="text-[14.5px] font-semibold text-[#1C1C1E] dark:text-white leading-tight">
+                <p className="text-[14.5px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] leading-tight">
                   {isCompressing
                     ? 'Optimizing photo...'
                     : 'Take Photo / Upload'}
                 </p>
-                <p className="text-[12px] text-[#8E8E93] dark:text-[#98989D] mt-0.5">
+                <p className="text-[12px] text-[#5C7267] dark:text-[#8E8E93] mt-0.5">
                   Auto-resized for fast mobile upload
                 </p>
               </div>
@@ -407,7 +405,7 @@ export function AiQuickLogView({
             </>
           ) : (
             <>
-              <Sparkles className="h-4 w-4" strokeWidth={2.2} />
+              <Zap className="h-4 w-4" strokeWidth={2.2} />
               <span>{result ? 'Re-Estimate Nutrition' : 'Estimate Nutrition'}</span>
             </>
           )}
@@ -430,7 +428,7 @@ export function AiQuickLogView({
         </div>
       )}
 
-      {/* Framer Motion Shimmer Loading State */}
+      {/* Shimmer Loading State */}
       <AnimatePresence>
         {isEstimating && (
           <motion.div
@@ -439,39 +437,37 @@ export function AiQuickLogView({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             aria-live="polite"
-            className="rounded-[18px] p-[1.5px] ai-iridescent-border"
+            className="rounded-2xl bg-[#FFFDF9] dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] p-4 space-y-3"
           >
-            <div className="rounded-[16.5px] bg-white/92 dark:bg-[#2C2C2E]/95 p-4 space-y-3">
-              <div className="flex items-center gap-2">
-                <Sparkles
-                  className="h-4 w-4 text-[#AF52DE] dark:text-[#DA8FFF] animate-pulse"
-                  strokeWidth={2.2}
-                />
-                <span className="text-[13.5px] font-semibold text-[#1C1C1E] dark:text-white">
-                  Analyzing meal with Gemini...
-                </span>
-              </div>
-
-              {[0, 1, 2].map((idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0.4 }}
-                  animate={{ opacity: [0.4, 0.85, 0.4] }}
-                  transition={{
-                    duration: 1.15,
-                    repeat: Infinity,
-                    delay: idx * 0.14,
-                  }}
-                  className="rounded-xl bg-black/[0.045] dark:bg-white/[0.07] p-3 space-y-2"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="h-3.5 w-1/2 rounded-full bg-black/[0.09] dark:bg-white/15" />
-                    <div className="h-3.5 w-14 rounded-full bg-black/[0.08] dark:bg-white/12" />
-                  </div>
-                  <div className="h-2.5 w-2/3 rounded-full bg-black/[0.06] dark:bg-white/10" />
-                </motion.div>
-              ))}
+            <div className="flex items-center gap-2">
+              <Zap
+                className="h-4 w-4 text-[#E11D74] dark:text-[#F97316] animate-pulse"
+                strokeWidth={2.2}
+              />
+              <span className="text-[13.5px] font-semibold text-[#143A2C] dark:text-[#F5F5F7]">
+                Analyzing meal with Gemini...
+              </span>
             </div>
+
+            {[0, 1, 2].map((idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0.4 }}
+                animate={{ opacity: [0.4, 0.85, 0.4] }}
+                transition={{
+                  duration: 1.15,
+                  repeat: Infinity,
+                  delay: idx * 0.14,
+                }}
+                className="rounded-xl bg-[#143A2C]/[0.05] dark:bg-white/[0.06] p-3 space-y-2"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="h-3.5 w-1/2 rounded-full bg-[#143A2C]/[0.1] dark:bg-white/15" />
+                  <div className="h-3.5 w-14 rounded-full bg-[#143A2C]/[0.08] dark:bg-white/12" />
+                </div>
+                <div className="h-2.5 w-2/3 rounded-full bg-[#143A2C]/[0.06] dark:bg-white/10" />
+              </motion.div>
+            ))}
           </motion.div>
         )}
       </AnimatePresence>
@@ -482,14 +478,13 @@ export function AiQuickLogView({
           <motion.section
             key="ai-review-results"
             aria-label="Review estimated nutrition"
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
             className="space-y-3"
           >
-            <div className="rounded-[18px] p-[1.5px] ai-iridescent-border">
-              <div className="rounded-[16.5px] bg-white/94 dark:bg-[#2C2C2E]/96 overflow-hidden">
+            <div className="rounded-2xl bg-[#FFFDF9] dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] overflow-hidden">
                 {/* Review Header + Confidence Badge */}
                 <div className="px-4 py-3 border-b border-black/[0.05] dark:border-white/[0.08] space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
@@ -623,14 +618,13 @@ export function AiQuickLogView({
                     </p>
                   </div>
 
-                  <span className="font-display text-[20px] font-bold tracking-[-0.02em] text-[#1C1C1E] dark:text-white tabular-nums whitespace-nowrap shrink-0">
+                  <span className="font-display text-[20px] font-semibold tracking-tight text-[#143A2C] dark:text-[#F5F5F7] tabular-nums whitespace-nowrap shrink-0">
                     {formatEnergy(checkedTotals.calories, energyUnit)}
                   </span>
                 </div>
               </div>
-            </div>
 
-            {/* Confirm Log CTA — 10% Loud Vibrant Orange */}
+            {/* Confirm Log CTA */}
             <motion.button
               type="button"
               whileTap={checkedTotals.count > 0 ? { scale: 0.98 } : undefined}

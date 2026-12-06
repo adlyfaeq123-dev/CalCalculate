@@ -37,12 +37,9 @@ interface DiaryTabProps {
 const MEAL_ORDER: MealType[] = ['breakfast', 'lunch', 'dinner', 'snacks'];
 
 const PROGRESS_BAR_COLOR: Record<CalorieStatus, string> = {
-  'on-track':
-    'bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#EC4899] dark:from-[#2563EB] dark:via-[#3B82F6] dark:to-[#F97316]',
-  approaching:
-    'bg-gradient-to-r from-[#EC4899] to-[#FF2D87] dark:from-[#F97316] dark:to-[#FF6B00]',
-  exceeded:
-    'bg-gradient-to-r from-[#FF2D87] to-[#DC2626] dark:from-[#FF6B00] dark:to-[#EF4444]',
+  'on-track': 'bg-[#E11D74] dark:bg-[#F97316]',
+  approaching: 'bg-[#E11D74] dark:bg-[#F97316]',
+  exceeded: 'bg-[#DC2626] dark:bg-[#EF4444]',
 };
 
 export function DiaryTab({
@@ -87,30 +84,29 @@ export function DiaryTab({
       {prevTotalItems > 0 && (
         <motion.button
           type="button"
-          whileTap={{ scale: 0.975 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.14 }}
           onClick={onCopyPreviousDay}
-          className="w-full glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left overflow-hidden hover:border-[#007AFF]/35 dark:hover:border-[#0A84FF]/40 transition-colors"
+          className="w-full glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3 text-left overflow-hidden transition-colors"
         >
-          <div aria-hidden="true" className="glass-sheen" />
-          <div className="relative z-10 flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 text-[#143A2C] dark:text-[#60A5FA]">
               <Copy className="h-[17px] w-[17px]" strokeWidth={2.1} />
             </div>
             <div className="min-w-0">
-              <p className="text-[14px] font-semibold tracking-[-0.01em] text-[#1C1C1E] dark:text-white leading-tight truncate">
+              <p className="text-[14px] font-semibold tracking-[-0.01em] text-[#143A2C] dark:text-[#F5F5F7] leading-tight truncate">
                 {isSelectedDateToday
                   ? "Copy Yesterday's Meals"
                   : 'Copy Previous Day'}
               </p>
-              <p className="text-[12px] text-[#8E8E93] dark:text-[#98989D] tabular-nums mt-0.5 truncate">
+              <p className="text-[12px] text-[#5C7267] dark:text-[#8E8E93] tabular-nums mt-0.5 truncate">
                 {prevTotalItems} {prevTotalItems === 1 ? 'item' : 'items'} ·{' '}
                 {formatEnergy(prevTotalCalories, energyUnit)}
               </p>
             </div>
           </div>
 
-          <span className="relative z-10 shrink-0 rounded-full bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 px-3 py-1.5 text-[12px] font-semibold text-[#007AFF] dark:text-[#0A84FF] whitespace-nowrap">
+          <span className="shrink-0 rounded-lg bg-[#143A2C]/10 dark:bg-[#2563EB]/16 px-3 py-1.5 text-[12px] font-semibold text-[#143A2C] dark:text-[#60A5FA] whitespace-nowrap">
             Copy All
           </span>
         </motion.button>
@@ -121,9 +117,7 @@ export function DiaryTab({
         aria-label="Daily nutrition totals"
         className="glass-card rounded-2xl p-4 overflow-hidden transition-colors duration-200"
       >
-        <div aria-hidden="true" className="glass-sheen" />
-
-        <div className="relative z-10 space-y-2.5">
+        <div className="space-y-2.5">
           <div className="flex items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-1.5 min-w-0">
               <AnimatedNumber
@@ -187,8 +181,8 @@ export function DiaryTab({
         </div>
       </section>
 
-      {/* Detailed Meal Breakdown Cards */}
-      <div className="space-y-3">
+      {/* Grouped Detailed Meal Breakdown Container */}
+      <div className="glass-card rounded-2xl divide-y divide-[#143A2C]/10 dark:divide-white/[0.08] overflow-hidden">
         {meals.map((meal) => (
           <DiaryMealCard
             key={meal.type}

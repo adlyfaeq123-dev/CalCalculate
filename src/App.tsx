@@ -1418,7 +1418,7 @@ export default function App() {
                 quickToast.visible ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/88 dark:bg-[#2C2C2E]/90 backdrop-blur-md border border-black/[0.08] dark:border-white/12 px-4 py-2 text-[13px] font-semibold text-[#1C1C1E] dark:text-white shadow-[0_6px_24px_rgba(0,0,0,0.12)] whitespace-nowrap">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#FFFDF9] dark:bg-[#111215] border border-[#143A2C]/14 dark:border-white/[0.1] px-4 py-2 text-[13px] font-semibold text-[#143A2C] dark:text-[#F5F5F7] whitespace-nowrap">
                 {quickToast.kind === 'unit' ? (
                   <>
                     <Scale
@@ -1484,13 +1484,13 @@ export default function App() {
                 key={mealToast.message}
                 role="status"
                 aria-live="polite"
-                initial={{ opacity: 0, y: -22, scale: 0.94 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -16, scale: 0.95 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+                initial={{ opacity: 0, y: -16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 className="pointer-events-none fixed top-[max(1rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-[70] max-w-[92vw]"
               >
-                <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white/88 dark:bg-[#2C2C2E]/92 backdrop-blur-2xl border border-white/80 dark:border-white/14 px-4 py-2 text-[13px] font-semibold text-[#1C1C1E] dark:text-white shadow-[0_8px_28px_rgba(0,0,0,0.14)] dark:shadow-[0_10px_32px_rgba(0,0,0,0.55)]">
+                <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#FFFDF9] dark:bg-[#111215] border border-[#143A2C]/14 dark:border-white/[0.1] px-4 py-2 text-[13px] font-semibold text-[#143A2C] dark:text-[#F5F5F7]">
                   <CheckCircle2
                     className="h-4 w-4 shrink-0 text-[#34C759] dark:text-[#30D158]"
                     strokeWidth={2.3}

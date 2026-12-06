@@ -8,7 +8,6 @@ import {
   KeyRound,
   Plus,
   Search,
-  Sparkles,
   Star,
   WifiOff,
   X,
@@ -435,7 +434,7 @@ export function AddFoodSheet({
       {(startDrag) => (
         <>
           {/* Sticky Top Chrome (drag-to-dismiss handle on grabber + title row) */}
-          <div className="shrink-0 bg-[#F2F2F7]/90 dark:bg-[#1C1C1E]/90 border-b border-black/[0.05] dark:border-white/10">
+          <div className="shrink-0 bg-[#F5EFE6] dark:bg-[#111215] border-b border-[#143A2C]/12 dark:border-white/[0.08]">
             {/* Centered Top Drag-Handle Pill */}
             <div
               onPointerDown={startDrag}
@@ -540,32 +539,28 @@ export function AddFoodSheet({
                   )}
                 </div>
 
-                {/* Apple Intelligence Iridescent AI Quick-Log Entry Pill */}
+                {/* Clean Solid AI Quick-Log Entry Row */}
                 <div className="space-y-2">
                   <button
                     type="button"
                     onClick={handleOpenAiQuickLog}
-                    className="w-full min-h-11 rounded-[13px] bg-gradient-to-r from-[#007AFF]/15 via-[#AF52DE]/15 to-[#FF2D55]/15 dark:from-[#0A84FF]/22 dark:via-[#BF5AF2]/22 dark:to-[#FF375F]/20 border border-[#AF52DE]/22 dark:border-[#BF5AF2]/30 px-3 py-2 flex items-center justify-between gap-2.5 text-left active:scale-[0.985] transition"
+                    className="w-full min-h-11 rounded-xl bg-[#FFFDF9] dark:bg-[#181A20] border border-[#143A2C]/12 dark:border-white/[0.08] px-3 py-2 flex items-center justify-between gap-2.5 text-left active:scale-[0.985] transition"
                   >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[9px] bg-white/80 dark:bg-[#2C2C2E]/90 text-[#AF52DE] dark:text-[#DA8FFF] shadow-xs">
-                        <Sparkles className="h-3.5 w-3.5" strokeWidth={2.2} />
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E11D74]/12 dark:bg-[#F97316]/16 text-[#E11D74] dark:text-[#F97316]">
+                        <Camera className="h-3.5 w-3.5" strokeWidth={2.2} />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[13.5px] font-semibold tracking-[-0.01em] text-[#1C1C1E] dark:text-white leading-tight flex items-center gap-1.5">
-                          <span>AI Quick-Log</span>
-                          <Camera
-                            className="h-3.5 w-3.5 text-[#007AFF] dark:text-[#64D2FF] shrink-0"
-                            strokeWidth={2.1}
-                          />
+                        <p className="text-[13.5px] font-semibold tracking-[-0.01em] text-[#143A2C] dark:text-[#F5F5F7] leading-tight">
+                          AI Quick-Log
                         </p>
-                        <p className="text-[11px] text-[#636366] dark:text-[#AEAEB2] truncate mt-0.5">
+                        <p className="text-[11px] text-[#5C7267] dark:text-[#8E8E93] truncate mt-0.5">
                           Snap a meal photo or describe it in plain words
                         </p>
                       </div>
                     </div>
                     <ChevronRight
-                      className="h-4 w-4 shrink-0 text-[#8944AB] dark:text-[#DA8FFF]"
+                      className="h-4 w-4 shrink-0 text-[#5C7267] dark:text-[#8E8E93]"
                       strokeWidth={2.2}
                     />
                   </button>
@@ -892,7 +887,7 @@ export function AddFoodSheet({
                       <div className="rounded-[16px] bg-white dark:bg-[#2C2C2E] border border-black/[0.04] dark:border-white/10 px-5 py-8 text-center space-y-3">
                         <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#F2F2F7] dark:bg-[#1C1C1E] text-[#8E8E93] dark:text-[#98989D]">
                           {activeCategory === 'My Foods' && !isSearching ? (
-                            <Sparkles className="h-5 w-5" strokeWidth={1.85} />
+                            <Plus className="h-5 w-5" strokeWidth={1.85} />
                           ) : (
                             <Search className="h-5 w-5" strokeWidth={1.85} />
                           )}
@@ -945,7 +940,7 @@ export function AddFoodSheet({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="inline-flex max-w-full items-center gap-2 rounded-full bg-[#1C1C1E]/92 dark:bg-[#2C2C2E]/95 border border-transparent dark:border-white/15 backdrop-blur-md px-4 py-2.5 text-[13px] font-medium text-white shadow-lg animate-ios-fade"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full bg-[#143A2C] dark:bg-[#181A20] border border-[#143A2C]/15 dark:border-white/12 px-4 py-2.5 text-[13px] font-medium text-white animate-ios-fade"
                 >
                   <CheckCircle2
                     className="h-4 w-4 shrink-0 text-[#34C759] dark:text-[#30D158]"
