@@ -29,6 +29,7 @@ interface TopHeaderProps {
   todayDate: string;
   dateDirection: number;
   progressRangeLabel: string;
+  cycleOverlineLabel?: string;
   theme: ThemePreference;
   summaryViewMode: SummaryViewMode;
   userProfile: UserProfile;
@@ -54,6 +55,7 @@ const THEME_LABELS: Record<ThemePreference, string> = {
 const TAB_TITLES: Record<TabId, string> = {
   summary: 'Summary',
   diary: 'Diary',
+  cycle: 'Cycle',
   progress: 'Progress',
   profile: 'Profile',
 };
@@ -66,6 +68,7 @@ export function TopHeader({
   todayDate,
   dateDirection,
   progressRangeLabel,
+  cycleOverlineLabel,
   theme,
   summaryViewMode,
   userProfile,
@@ -86,7 +89,11 @@ export function TopHeader({
   const showDateSwitcher = activeTab === 'summary' || activeTab === 'diary';
   const canGoNext = !meta.isToday;
   const overlineText =
-    activeTab === 'progress' ? progressRangeLabel : meta.overlineDate;
+    activeTab === 'progress'
+      ? progressRangeLabel
+      : activeTab === 'cycle' && cycleOverlineLabel
+        ? cycleOverlineLabel
+        : meta.overlineDate;
   const summaryGreeting =
     activeTab === 'summary'
       ? getTimeOfDayGreeting(userProfile.displayName)

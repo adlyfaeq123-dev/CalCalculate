@@ -33,7 +33,7 @@ export function MobileShell({
 
         <div className="relative z-10 flex flex-col flex-1 min-h-dvh">
           {header}
-          <main className="flex-1 px-4 pt-2 pb-28 space-y-5">{children}</main>
+          <main className="flex-1 px-4 pt-2 pb-32 space-y-5">{children}</main>
           {bottomNav}
         </div>
         {overlay}

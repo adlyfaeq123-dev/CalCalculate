@@ -1,5 +1,12 @@
-import { motion } from 'framer-motion';
-import { BarChart3, BookOpen, Heart, Plus, User } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  BarChart3,
+  BookOpen,
+  CalendarHeart,
+  Heart,
+  Plus,
+  User,
+} from 'lucide-react';
 import type { ComponentType } from 'react';
 import type { TabId } from '../../types/nutrition';
 import { hapticLight, hapticTap } from '../../utils/haptics';
@@ -7,8 +14,10 @@ import { playTap } from '../../utils/soundEffects';
 
 interface BottomNavProps {
   activeTab: TabId;
+  cycleEnabled: boolean;
   onSelectTab: (tab: TabId) => void;
   onOpenAddFood: () => void;
+  onOpenLogCycle: () => void;
 }
 
 interface NavItem {
@@ -22,6 +31,12 @@ const LEFT_TABS: NavItem[] = [
   { id: 'diary', label: 'Diary', icon: BookOpen },
 ];
 
+const CYCLE_TAB: NavItem = {
+  id: 'cycle',
+  label: 'Cycle',
+  icon: CalendarHeart,
+};
+
 const RIGHT_TABS: NavItem[] = [
   { id: 'progress', label: 'Progress', icon: BarChart3 },
   { id: 'profile', label: 'Profile', icon: User },
@@ -29,8 +44,10 @@ const RIGHT_TABS: NavItem[] = [
 
 export function BottomNav({
   activeTab,
+  cycleEnabled,
   onSelectTab,
   onOpenAddFood,
+  onOpenLogCycle,
 }: BottomNavProps) {
   const renderTab = (item: NavItem) => {
     const Icon = item.icon;
@@ -72,9 +89,40 @@ export function BottomNav({
     );
   };
 
+  const handleFabClick = () => {
+    hapticTap();
+    playTap();
+    if (activeTab === 'cycle') {
+      onOpenLogCycle();
+    } else {
+      onOpenAddFood();
+    }
+  };
+
   return (
     <div className="pointer-events-none fixed bottom-0 left-0 right-0 z-30 flex justify-center">
       <div className="relative w-full max-w-md">
+        {/* Floating "+" CTA above bottom-right when 5-tab Cycle bar is active */}
+        <AnimatePresence>
+          {cycleEnabled && (
+            <motion.button
+              key="floating-quick-add-fab"
+              type="button"
+              initial={{ opacity: 0, scale: 0.8, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 12 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ type: 'spring', stiffness: 440, damping: 26 }}
+              onClick={handleFabClick}
+              aria-label={activeTab === 'cycle' ? 'Log period or cycle day' : 'Add food'}
+              title={activeTab === 'cycle' ? 'Log period or cycle day' : 'Add food'}
+              className="pointer-events-auto absolute -top-[62px] right-4 z-20 flex h-12 w-12 items-center justify-center rounded-full cta-orange-fab text-white hover:brightness-105 transition"
+            >
+              <Plus className="h-[23px] w-[23px]" strokeWidth={2.35} />
+            </motion.button>
+          )}
+        </AnimatePresence>
+
         {/* Soft vertical gradient fade so scrolling cards dissolve smoothly behind the bar */}
         <div
           aria-hidden="true"
@@ -88,22 +136,26 @@ export function BottomNav({
           <div className="relative z-10 grid grid-cols-5 items-center">
             {LEFT_TABS.map(renderTab)}
 
-            <div className="flex flex-col items-center justify-center">
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.9 }}
-                transition={{ type: 'spring', stiffness: 450, damping: 24 }}
-                onClick={() => {
-                  hapticTap();
-                  playTap();
-                  onOpenAddFood();
-                }}
-                aria-label="Add food"
-                className="relative flex h-11 w-11 items-center justify-center rounded-full cta-orange-fab text-white hover:brightness-105 transition"
-              >
-                <Plus className="h-[22px] w-[22px]" strokeWidth={2.25} />
-              </motion.button>
-            </div>
+            {cycleEnabled ? (
+              renderTab(CYCLE_TAB)
+            ) : (
+              <div className="flex flex-col items-center justify-center">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: 'spring', stiffness: 450, damping: 24 }}
+                  onClick={() => {
+                    hapticTap();
+                    playTap();
+                    onOpenAddFood();
+                  }}
+                  aria-label="Add food"
+                  className="relative flex h-11 w-11 items-center justify-center rounded-full cta-orange-fab text-white hover:brightness-105 transition"
+                >
+                  <Plus className="h-[22px] w-[22px]" strokeWidth={2.25} />
+                </motion.button>
+              </div>
+            )}
 
             {RIGHT_TABS.map(renderTab)}
           </div>

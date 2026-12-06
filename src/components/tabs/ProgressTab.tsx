@@ -1,15 +1,9 @@
-import type {
-  CycleData,
-  WeightByDate,
-  WeightGoal,
-} from '../../types/nutrition';
+import type { WeightByDate, WeightGoal } from '../../types/nutrition';
 import type { InsightsReport } from '../../utils/aiInsightsEngine';
-import type { CyclePredictionSummary } from '../../utils/cycleUtils';
 import type { EnergyUnit } from '../../utils/energyUtils';
 import type { WeeklyProgressSummary } from '../../utils/progress';
 import { AiInsightsCard } from '../progress/AiInsightsCard';
 import { BodyWeightCard } from '../progress/BodyWeightCard';
-import { CycleTrackerCard } from '../progress/CycleTrackerCard';
 import { DailyBreakdownList } from '../progress/DailyBreakdownList';
 import { ProgressHighlights } from '../progress/ProgressHighlights';
 import { WeeklyCalorieChart } from '../progress/WeeklyCalorieChart';
@@ -21,8 +15,6 @@ interface ProgressTabProps {
   insightsReport: InsightsReport;
   weightGoal: WeightGoal;
   weightByDate: WeightByDate;
-  cycleData: CycleData;
-  cyclePrediction: CyclePredictionSummary;
   todayDate: string;
   hasGeminiKey: boolean;
   isRefreshingInsights: boolean;
@@ -30,11 +22,6 @@ interface ProgressTabProps {
   onCycleWeightGoal: () => void;
   onRefreshInsights: () => void;
   onOpenLogWeight: (initialDate?: string) => void;
-  onOpenLogCycleDate: (dateKey: string) => void;
-  onUpdateCycleSettings: (next: {
-    averageCycleLength: number;
-    averagePeriodLength: number;
-  }) => void;
   onJumpToDate: (dateKey: string) => void;
 }
 
@@ -45,8 +32,6 @@ export function ProgressTab({
   insightsReport,
   weightGoal,
   weightByDate,
-  cycleData,
-  cyclePrediction,
   todayDate,
   hasGeminiKey,
   isRefreshingInsights,
@@ -54,8 +39,6 @@ export function ProgressTab({
   onCycleWeightGoal,
   onRefreshInsights,
   onOpenLogWeight,
-  onOpenLogCycleDate,
-  onUpdateCycleSettings,
   onJumpToDate,
 }: ProgressTabProps) {
   return (
@@ -83,16 +66,6 @@ export function ProgressTab({
         todayDate={todayDate}
         onOpenLogWeight={onOpenLogWeight}
       />
-
-      {cycleData.enabled && (
-        <CycleTrackerCard
-          cycleData={cycleData}
-          prediction={cyclePrediction}
-          todayDate={todayDate}
-          onOpenLogDate={onOpenLogCycleDate}
-          onUpdateSettings={onUpdateCycleSettings}
-        />
-      )}
 
       <ProgressHighlights
         goalStreak={progress.goalStreak}

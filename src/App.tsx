@@ -37,6 +37,7 @@ import { InstallAppSheet } from './components/sheets/InstallAppSheet';
 import { LogCycleDaySheet } from './components/sheets/LogCycleDaySheet';
 import { LogWeightSheet } from './components/sheets/LogWeightSheet';
 import { SyncSetupGuideSheet } from './components/sheets/SyncSetupGuideSheet';
+import { CycleTab } from './components/tabs/CycleTab';
 import { DiaryTab } from './components/tabs/DiaryTab';
 import {
   ProfileTab,
@@ -1157,14 +1158,13 @@ export default function App() {
       ...prev,
       enabled,
     }));
+    if (!enabled && activeTab === 'cycle') {
+      setActiveTab('summary');
+    }
   };
 
   const handleJumpToCycleTracker = () => {
-    setActiveTab('progress');
-    window.setTimeout(() => {
-      const el = document.getElementById('cycle-tracker-card');
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 140);
+    setActiveTab('cycle');
   };
 
   // Handle native PWA Home Screen Icon Shortcut deep-links cleanly on mount
@@ -1261,6 +1261,11 @@ export default function App() {
             todayDate={todayDate}
             dateDirection={dateDirection}
             progressRangeLabel={weeklyProgress.rangeLabel}
+            cycleOverlineLabel={
+              cyclePrediction.hasLogs
+                ? cyclePrediction.statusBadge.toUpperCase()
+                : undefined
+            }
             theme={theme}
             summaryViewMode={summaryViewMode}
             userProfile={userProfile}
@@ -1280,8 +1285,10 @@ export default function App() {
       bottomNav={
         <BottomNav
           activeTab={activeTab}
+          cycleEnabled={cycleData.enabled}
           onSelectTab={setActiveTab}
           onOpenAddFood={handleOpenQuickAdd}
+          onOpenLogCycle={() => handleOpenLogCycleDate(todayDate)}
         />
       }
       overlay={
@@ -1629,6 +1636,21 @@ export default function App() {
             />
           </motion.div>
         </AnimatePresence>
+      ) : activeTab === 'cycle' ? (
+        <motion.div
+          key="tab-cycle"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <CycleTab
+            cycleData={cycleData}
+            prediction={cyclePrediction}
+            todayDate={todayDate}
+            onOpenLogDate={handleOpenLogCycleDate}
+            onUpdateSettings={handleUpdateCycleSettings}
+          />
+        </motion.div>
       ) : activeTab === 'progress' ? (
         <motion.div
           key="tab-progress"
@@ -1643,8 +1665,6 @@ export default function App() {
             insightsReport={activeInsightsReport}
             weightGoal={activeWeightGoal}
             weightByDate={weightByDate}
-            cycleData={cycleData}
-            cyclePrediction={cyclePrediction}
             todayDate={todayDate}
             hasGeminiKey={hasGeminiKey}
             isRefreshingInsights={isRefreshingInsights}
@@ -1654,8 +1674,6 @@ export default function App() {
               void handleRefreshInsights();
             }}
             onOpenLogWeight={handleOpenLogWeight}
-            onOpenLogCycleDate={handleOpenLogCycleDate}
-            onUpdateCycleSettings={handleUpdateCycleSettings}
             onJumpToDate={handleJumpToDateFromProgress}
           />
         </motion.div>

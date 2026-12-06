@@ -1,4 +1,4 @@
-export type TabId = 'summary' | 'diary' | 'progress' | 'profile';
+export type TabId = 'summary' | 'diary' | 'cycle' | 'progress' | 'profile';
 
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snacks';
 

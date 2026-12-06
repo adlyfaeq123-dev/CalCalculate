@@ -982,8 +982,8 @@ export function ProfileTab({
                   </p>
                   <p className="text-[12px] text-[#8E8E93] dark:text-[#98989D] truncate mt-0.5">
                     {cycleEnabled
-                      ? 'Private · Shown on Summary & Progress'
-                      : 'Hidden from dashboard & AI insights'}
+                      ? 'Private · Shown in bottom bar & Summary'
+                      : 'Hidden from bottom bar & AI insights'}
                   </p>
                 </div>
               </div>
