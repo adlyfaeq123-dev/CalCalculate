@@ -10,6 +10,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { CalorieSummaryCard } from './components/dashboard/CalorieSummaryCard';
+import { CycleStatusPill } from './components/dashboard/CycleStatusPill';
 import { DailyInsightPill } from './components/dashboard/DailyInsightPill';
 import { MealsOverview } from './components/dashboard/MealsOverview';
 import { WaterTrackerCard } from './components/dashboard/WaterTrackerCard';
@@ -33,6 +34,7 @@ import { EditProfileSheet } from './components/sheets/EditProfileSheet';
 import { HealthConnectExportSheet } from './components/sheets/HealthConnectExportSheet';
 import { ImportFoodsSheet } from './components/sheets/ImportFoodsSheet';
 import { InstallAppSheet } from './components/sheets/InstallAppSheet';
+import { LogCycleDaySheet } from './components/sheets/LogCycleDaySheet';
 import { LogWeightSheet } from './components/sheets/LogWeightSheet';
 import { SyncSetupGuideSheet } from './components/sheets/SyncSetupGuideSheet';
 import { DiaryTab } from './components/tabs/DiaryTab';
@@ -71,6 +73,8 @@ import {
 import type { PulledCloudState } from './services/googleSheetsSync';
 import type {
   CalculatorProfile,
+  CycleData,
+  CycleDayLog,
   MealsByDate,
   MealType,
   MyFCDFood,
@@ -96,6 +100,7 @@ import {
   roundMacro,
   safeMacroValue,
 } from './utils/calories';
+import { computeCycleSummary } from './utils/cycleUtils';
 import {
   clampToTodayDateKey,
   formatDateHeaderMeta,
@@ -124,6 +129,7 @@ import {
   loadStoredAccentColor,
   loadStoredCalculatorProfile,
   loadStoredCustomFoods,
+  loadStoredCycleData,
   loadStoredDailyGoal,
   loadStoredEnergyUnit,
   loadStoredFavoriteFoodIds,
@@ -141,6 +147,7 @@ import {
   saveAccentColor,
   saveCalculatorProfile,
   saveCustomFoods,
+  saveCycleData,
   saveDailyGoal,
   saveEnergyUnit,
   saveFavoriteFoodIds,
@@ -222,6 +229,12 @@ export default function App() {
   const [weightByDate, setWeightByDate] = useState<WeightByDate>(() =>
     loadStoredWeightByDate()
   );
+  const [cycleData, setCycleData] = useState<CycleData>(() =>
+    loadStoredCycleData()
+  );
+  const [isLogCycleOpen, setIsLogCycleOpen] = useState<boolean>(false);
+  const [logCycleInitialDate, setLogCycleInitialDate] =
+    useState<string>(todayDate);
   const [isLogWeightOpen, setIsLogWeightOpen] = useState<boolean>(false);
   const [logWeightInitialDate, setLogWeightInitialDate] =
     useState<string>(todayDate);
@@ -328,6 +341,10 @@ export default function App() {
   }, [weightByDate]);
 
   useEffect(() => {
+    saveCycleData(cycleData);
+  }, [cycleData]);
+
+  useEffect(() => {
     saveCustomFoods(customFoods);
   }, [customFoods]);
 
@@ -394,6 +411,9 @@ export default function App() {
         saveSoundEnabled(pulled.soundEnabled);
         setSoundEnabled(pulled.soundEnabled);
       }
+      if (pulled.cycleData !== null) {
+        setCycleData(pulled.cycleData);
+      }
       if (pulled.userProfile !== null) {
         setUserProfile(pulled.userProfile);
       }
@@ -417,6 +437,7 @@ export default function App() {
       energyUnit,
       accentColor,
       soundEnabled,
+      cycleData,
       userProfile,
       calculatorProfile,
       favoriteFoodIds,
@@ -432,6 +453,7 @@ export default function App() {
       energyUnit,
       accentColor,
       soundEnabled,
+      cycleData,
       userProfile,
       calculatorProfile,
       favoriteFoodIds,
@@ -466,12 +488,36 @@ export default function App() {
 
   const activeWeightGoal = calculatorProfile.weightGoal ?? 'maintain';
 
+  const cyclePrediction = useMemo(
+    () => computeCycleSummary(cycleData, todayDate),
+    [cycleData, todayDate]
+  );
+
+  const aiCycleContext = useMemo(() => {
+    if (
+      !cycleData.enabled ||
+      !cyclePrediction.hasLogs ||
+      !cyclePrediction.currentPhase ||
+      cyclePrediction.currentCycleDay === null
+    ) {
+      return undefined;
+    }
+    return {
+      phase: cyclePrediction.currentPhase,
+      cycleDay: cyclePrediction.currentCycleDay,
+      isLateLuteal: cyclePrediction.isLateLuteal,
+      daysUntilNextPeriod: cyclePrediction.daysUntilNextPeriod,
+      recentSymptoms: cyclePrediction.recentSymptoms,
+    };
+  }, [cycleData.enabled, cyclePrediction]);
+
   const localInsightsReport = useMemo(
     () =>
       analyzeNutritionPatterns({
         mealsByDate,
         waterByDate,
         weightByDate,
+        cycleContext: aiCycleContext,
         dailyGoal,
         waterGoal,
         weightGoal: activeWeightGoal,
@@ -484,6 +530,7 @@ export default function App() {
       mealsByDate,
       waterByDate,
       weightByDate,
+      aiCycleContext,
       dailyGoal,
       waterGoal,
       activeWeightGoal,
@@ -494,7 +541,7 @@ export default function App() {
     ]
   );
 
-  // Clear cached Gemini override whenever underlying nutrition data, weight, goal, or energy unit changes
+  // Clear cached Gemini override whenever underlying nutrition data, weight, cycle, goal, or energy unit changes
   useEffect(() => {
     setGeminiOverride(null);
     setAiNotice(null);
@@ -502,6 +549,7 @@ export default function App() {
     mealsByDate,
     waterByDate,
     weightByDate,
+    cycleData,
     dailyGoal,
     waterGoal,
     activeWeightGoal,
@@ -1064,6 +1112,61 @@ export default function App() {
     showMealToast('Weight entry deleted');
   };
 
+  const handleOpenLogCycleDate = (dateKey: string) => {
+    setLogCycleInitialDate(dateKey);
+    setIsLogCycleOpen(true);
+  };
+
+  const handleSaveCycleDay = (dateKey: string, log: CycleDayLog | null) => {
+    setCycleData((prev) => {
+      const nextLogs = { ...prev.logsByDate };
+      if (log === null) {
+        delete nextLogs[dateKey];
+      } else {
+        nextLogs[dateKey] = log;
+      }
+      return {
+        ...prev,
+        logsByDate: nextLogs,
+      };
+    });
+
+    if (log === null) {
+      showMealToast('Cycle log cleared');
+    } else if (log.isPeriod) {
+      showMealToast('Period day logged');
+    } else {
+      showMealToast('Cycle symptoms saved');
+    }
+  };
+
+  const handleUpdateCycleSettings = (next: {
+    averageCycleLength: number;
+    averagePeriodLength: number;
+  }) => {
+    setCycleData((prev) => ({
+      ...prev,
+      averageCycleLength: next.averageCycleLength,
+      averagePeriodLength: next.averagePeriodLength,
+    }));
+    showMealToast('Cycle settings updated');
+  };
+
+  const handleToggleCycleEnabled = (enabled: boolean) => {
+    setCycleData((prev) => ({
+      ...prev,
+      enabled,
+    }));
+  };
+
+  const handleJumpToCycleTracker = () => {
+    setActiveTab('progress');
+    window.setTimeout(() => {
+      const el = document.getElementById('cycle-tracker-card');
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 140);
+  };
+
   // Handle native PWA Home Screen Icon Shortcut deep-links cleanly on mount
   useEffect(() => {
     if (typeof window === 'undefined' || handledDeepLinkRef.current) return;
@@ -1284,6 +1387,14 @@ export default function App() {
             onDeleteWeight={handleDeleteWeight}
             onClose={() => setIsLogWeightOpen(false)}
           />
+          <LogCycleDaySheet
+            isOpen={isLogCycleOpen}
+            initialDate={logCycleInitialDate}
+            todayDate={todayDate}
+            logsByDate={cycleData.logsByDate}
+            onSaveDay={handleSaveCycleDay}
+            onClose={() => setIsLogCycleOpen(false)}
+          />
           <UpdateBanner
             visible={pwaUpdate.showBanner}
             isUpdating={pwaUpdate.isUpdating}
@@ -1453,17 +1564,25 @@ export default function App() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <AnimatePresence initial={false}>
-              {activeInsightsReport.dailyTip &&
-                dismissedDailyTipDate !== todayDate && (
-                  <DailyInsightPill
-                    key="summary-daily-insight"
-                    insight={activeInsightsReport.dailyTip}
-                    onOpenInsights={() => setActiveTab('progress')}
-                    onDismiss={() => setDismissedDailyTipDate(todayDate)}
-                  />
-                )}
-            </AnimatePresence>
+            <div className="space-y-2.5">
+              <AnimatePresence initial={false}>
+                {activeInsightsReport.dailyTip &&
+                  dismissedDailyTipDate !== todayDate && (
+                    <DailyInsightPill
+                      key="summary-daily-insight"
+                      insight={activeInsightsReport.dailyTip}
+                      onOpenInsights={() => setActiveTab('progress')}
+                      onDismiss={() => setDismissedDailyTipDate(todayDate)}
+                    />
+                  )}
+              </AnimatePresence>
+              {cycleData.enabled && (
+                <CycleStatusPill
+                  prediction={cyclePrediction}
+                  onOpenCycleTracker={handleJumpToCycleTracker}
+                />
+              )}
+            </div>
             <MealsOverview
               meals={currentMeals}
               heading={dateMeta.mealsHeading}
@@ -1524,6 +1643,8 @@ export default function App() {
             insightsReport={activeInsightsReport}
             weightGoal={activeWeightGoal}
             weightByDate={weightByDate}
+            cycleData={cycleData}
+            cyclePrediction={cyclePrediction}
             todayDate={todayDate}
             hasGeminiKey={hasGeminiKey}
             isRefreshingInsights={isRefreshingInsights}
@@ -1533,6 +1654,8 @@ export default function App() {
               void handleRefreshInsights();
             }}
             onOpenLogWeight={handleOpenLogWeight}
+            onOpenLogCycleDate={handleOpenLogCycleDate}
+            onUpdateCycleSettings={handleUpdateCycleSettings}
             onJumpToDate={handleJumpToDateFromProgress}
           />
         </motion.div>
@@ -1552,6 +1675,7 @@ export default function App() {
             theme={theme}
             accentColor={accentColor}
             soundEnabled={soundEnabled}
+            cycleEnabled={cycleData.enabled}
             syncConfig={cloudSync.syncConfig}
             syncStatus={cloudSync.syncStatus}
             isCloudConnected={cloudSync.isConnected}
@@ -1561,6 +1685,7 @@ export default function App() {
             onChangeAccentColor={setAccentColor}
             onChangeEnergyUnit={setEnergyUnit}
             onToggleSoundEnabled={handleToggleSoundEnabled}
+            onToggleCycleEnabled={handleToggleCycleEnabled}
             onEditGoalManual={() => handleOpenGoalSheet('manual')}
             onOpenCalculator={() => handleOpenGoalSheet('calculate')}
             onOpenImportFoods={() => setIsImportSheetOpen(true)}

@@ -3,6 +3,9 @@ import type {
   ActivityLevel,
   BiologicalSex,
   CalculatorProfile,
+  CycleData,
+  CycleDayLog,
+  CycleFlow,
   DailyMeals,
   FoodCategory,
   FoodSource,
@@ -40,8 +43,26 @@ const IMPORTED_FOODS_STORAGE_KEY = 'importedFoods';
 const FAVORITE_FOOD_IDS_STORAGE_KEY = 'favoriteFoodIds';
 const RECENT_FOODS_STORAGE_KEY = 'recentFoods';
 const SUMMARY_VIEW_MODE_STORAGE_KEY = 'summaryViewMode';
+const CYCLE_DATA_STORAGE_KEY = 'cycleData';
 
 export type SummaryViewMode = 'widget' | 'classic';
+
+export const DEFAULT_CYCLE_LENGTH = 28;
+export const MIN_CYCLE_LENGTH = 21;
+export const MAX_CYCLE_LENGTH = 45;
+
+export const DEFAULT_PERIOD_LENGTH = 5;
+export const MIN_PERIOD_LENGTH = 2;
+export const MAX_PERIOD_LENGTH = 10;
+
+export const DEFAULT_CYCLE_DATA: CycleData = {
+  enabled: true,
+  averageCycleLength: DEFAULT_CYCLE_LENGTH,
+  averagePeriodLength: DEFAULT_PERIOD_LENGTH,
+  logsByDate: {},
+};
+
+const VALID_CYCLE_FLOWS: CycleFlow[] = ['spotting', 'light', 'medium', 'heavy'];
 
 export const MAX_RECENT_FOODS = 10;
 
@@ -903,6 +924,117 @@ export function saveSummaryViewMode(mode: SummaryViewMode): void {
 
   try {
     window.localStorage.setItem(SUMMARY_VIEW_MODE_STORAGE_KEY, mode);
+  } catch {
+    // Ignore storage quota or private browsing errors gracefully
+  }
+}
+
+export function normalizeCycleData(raw: unknown): CycleData {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    return { ...DEFAULT_CYCLE_DATA, logsByDate: {} };
+  }
+
+  const source = raw as Partial<CycleData>;
+  const enabled =
+    typeof source.enabled === 'boolean' ? source.enabled : true;
+
+  const rawCycleLen = Number(source.averageCycleLength);
+  const averageCycleLength = Number.isFinite(rawCycleLen)
+    ? Math.min(
+        MAX_CYCLE_LENGTH,
+        Math.max(MIN_CYCLE_LENGTH, Math.round(rawCycleLen))
+      )
+    : DEFAULT_CYCLE_LENGTH;
+
+  const rawPeriodLen = Number(source.averagePeriodLength);
+  const averagePeriodLength = Number.isFinite(rawPeriodLen)
+    ? Math.min(
+        MAX_PERIOD_LENGTH,
+        Math.max(MIN_PERIOD_LENGTH, Math.round(rawPeriodLen))
+      )
+    : DEFAULT_PERIOD_LENGTH;
+
+  const logsByDate: Record<string, CycleDayLog> = {};
+  if (
+    typeof source.logsByDate === 'object' &&
+    source.logsByDate !== null &&
+    !Array.isArray(source.logsByDate)
+  ) {
+    for (const [dateKey, entry] of Object.entries(source.logsByDate)) {
+      if (!isValidDateKey(dateKey)) continue;
+      if (typeof entry !== 'object' || entry === null) continue;
+      const rawLog = entry as Partial<CycleDayLog>;
+      const isPeriod = Boolean(rawLog.isPeriod);
+      const flow =
+        isPeriod &&
+        typeof rawLog.flow === 'string' &&
+        VALID_CYCLE_FLOWS.includes(rawLog.flow as CycleFlow)
+          ? (rawLog.flow as CycleFlow)
+          : undefined;
+      const symptoms = Array.isArray(rawLog.symptoms)
+        ? rawLog.symptoms
+            .filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
+            .map((s) => s.trim().slice(0, 32))
+            .slice(0, 12)
+        : undefined;
+      const mood =
+        typeof rawLog.mood === 'string' && rawLog.mood.trim()
+          ? rawLog.mood.trim().slice(0, 32)
+          : undefined;
+      const note =
+        typeof rawLog.note === 'string' && rawLog.note.trim()
+          ? rawLog.note.trim().slice(0, 200)
+          : undefined;
+
+      // Only keep meaningful entries
+      if (
+        isPeriod ||
+        (symptoms && symptoms.length > 0) ||
+        mood ||
+        note
+      ) {
+        logsByDate[dateKey] = {
+          isPeriod,
+          ...(flow ? { flow } : {}),
+          ...(symptoms && symptoms.length > 0 ? { symptoms } : {}),
+          ...(mood ? { mood } : {}),
+          ...(note ? { note } : {}),
+        };
+      }
+    }
+  }
+
+  return {
+    enabled,
+    averageCycleLength,
+    averagePeriodLength,
+    logsByDate,
+  };
+}
+
+export function loadStoredCycleData(): CycleData {
+  if (typeof window === 'undefined') {
+    return { ...DEFAULT_CYCLE_DATA, logsByDate: {} };
+  }
+
+  try {
+    const raw = window.localStorage.getItem(CYCLE_DATA_STORAGE_KEY);
+    if (!raw) {
+      return { ...DEFAULT_CYCLE_DATA, logsByDate: {} };
+    }
+    return normalizeCycleData(JSON.parse(raw));
+  } catch {
+    return { ...DEFAULT_CYCLE_DATA, logsByDate: {} };
+  }
+}
+
+export function saveCycleData(data: CycleData): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  try {
+    window.localStorage.setItem(CYCLE_DATA_STORAGE_KEY, JSON.stringify(data));
   } catch {
     // Ignore storage quota or private browsing errors gracefully
   }

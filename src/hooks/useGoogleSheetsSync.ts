@@ -74,6 +74,7 @@ export function useGoogleSheetsSync({
     energyUnit: CloudSyncPayload['energyUnit'];
     accentColor: CloudSyncPayload['accentColor'];
     soundEnabled: CloudSyncPayload['soundEnabled'];
+    cycleData: CloudSyncPayload['cycleData'];
     userProfile: CloudSyncPayload['userProfile'];
     calculatorProfile: CloudSyncPayload['calculatorProfile'];
     favoriteFoodIds: CloudSyncPayload['favoriteFoodIds'];
@@ -160,6 +161,7 @@ export function useGoogleSheetsSync({
       prev.energyUnit !== payload.energyUnit ||
       prev.accentColor !== payload.accentColor ||
       prev.soundEnabled !== payload.soundEnabled ||
+      prev.cycleData !== payload.cycleData ||
       prev.userProfile !== payload.userProfile ||
       prev.calculatorProfile !== payload.calculatorProfile ||
       prev.favoriteFoodIds !== payload.favoriteFoodIds ||

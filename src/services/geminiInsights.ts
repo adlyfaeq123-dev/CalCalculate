@@ -93,6 +93,17 @@ function buildGeminiPrompt(snapshot: SevenDayNutritionSnapshot): string {
           },
         }
       : {}),
+    ...(snapshot.cycleContext
+      ? {
+          cyclePhaseContext: {
+            phase: snapshot.cycleContext.phase,
+            cycleDay: snapshot.cycleContext.cycleDay,
+            isLateLuteal: snapshot.cycleContext.isLateLuteal,
+            daysUntilNextPeriod: snapshot.cycleContext.daysUntilNextPeriod,
+            recentSymptoms: snapshot.cycleContext.recentSymptoms,
+          },
+        }
+      : {}),
   };
 
   return [
@@ -102,6 +113,7 @@ function buildGeminiPrompt(snapshot: SevenDayNutritionSnapshot): string {
       : 'Keep the tone concise, personal, and encouraging.',
     `All energy numbers and suggested daily energy adjustments MUST be written strictly in ${unit}.`,
     'If bodyWeightTrendLast14Days is present, factor the scale trend into your calorie adjustment advice for their objective.',
+    'If cyclePhaseContext is present and the user is in the Menstrual or Late Luteal phase, gently account for normal temporary water retention (do not flag small scale increases negatively) and offer practical hydration, iron-rich food, or craving-management tips.',
     'Return ONLY valid JSON matching this exact shape:',
     '{"insights":[{"category":"calories|protein|balance|timing|hydration|weight","tone":"positive|opportunity|pattern","title":"Short 3-5 word headline","body":"1-2 concise, practical sentences referencing their real numbers and suggesting realistic local Malaysian/Singaporean food swaps when helpful.","metricTag":"Short badge e.g. 1,650 kcal avg"}]}',
     'Generate 3 or 4 high-impact insights tailored specifically to their objective. Never give medical diagnoses.',

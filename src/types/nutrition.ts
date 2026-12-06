@@ -85,6 +85,25 @@ export type WaterByDate = Record<string, number>;
 /** Date-keyed body weight map in kilograms rounded to 1 decimal (e.g. { "2026-12-05": 72.4 }) */
 export type WeightByDate = Record<string, number>;
 
+export type CycleFlow = 'spotting' | 'light' | 'medium' | 'heavy';
+
+export type CyclePhase = 'Menstrual' | 'Follicular' | 'Ovulation' | 'Luteal';
+
+export interface CycleDayLog {
+  isPeriod: boolean;
+  flow?: CycleFlow;
+  symptoms?: string[];
+  mood?: string;
+  note?: string;
+}
+
+export interface CycleData {
+  enabled: boolean;
+  averageCycleLength: number;
+  averagePeriodLength: number;
+  logsByDate: Record<string, CycleDayLog>;
+}
+
 export interface CalorieSummary {
   taken: number;
   goal: number;

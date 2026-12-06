@@ -1,4 +1,5 @@
 import type {
+  CyclePhase,
   MealsByDate,
   MealType,
   WaterByDate,
@@ -41,6 +42,14 @@ export interface NutritionInsight {
   metricTag?: string;
 }
 
+export interface AiCycleContext {
+  phase: CyclePhase;
+  cycleDay: number;
+  isLateLuteal: boolean;
+  daysUntilNextPeriod: number | null;
+  recentSymptoms: string[];
+}
+
 export interface SevenDayNutritionSnapshot {
   displayName?: string;
   tagline?: string;
@@ -65,6 +74,7 @@ export interface SevenDayNutritionSnapshot {
   sugaryDrinkKcal: number;
   topFoods: string[];
   weightTrend?: AiWeightTrendMetrics;
+  cycleContext?: AiCycleContext;
 }
 
 export interface InsightsReport {
@@ -101,6 +111,7 @@ interface AnalyzeInput {
   mealsByDate: MealsByDate;
   waterByDate: WaterByDate;
   weightByDate?: WeightByDate;
+  cycleContext?: AiCycleContext;
   dailyGoal: number;
   waterGoal: number;
   weightGoal: WeightGoal;
@@ -111,13 +122,14 @@ interface AnalyzeInput {
 }
 
 /**
- * Analyzes the last 7 days of meal and hydration logs (plus 7–14 day body weight trend)
- * locally and returns 3–4 objective-aware, actionable nutrition insights plus an anonymized snapshot.
+ * Analyzes the last 7 days of meal and hydration logs (plus 7–14 day body weight trend
+ * and optional cycle phase context) locally and returns 3–4 objective-aware insights.
  */
 export function analyzeNutritionPatterns({
   mealsByDate,
   waterByDate,
   weightByDate,
+  cycleContext,
   dailyGoal,
   waterGoal,
   weightGoal,
@@ -304,6 +316,7 @@ export function analyzeNutritionPatterns({
     sugaryDrinkKcal: Math.round(sugaryDrinkKcal),
     topFoods,
     ...(weightTrend ? { weightTrend } : {}),
+    ...(cycleContext ? { cycleContext } : {}),
   };
 
   // Empty / New User State: fewer than 2 logged days
@@ -480,9 +493,18 @@ export function analyzeNutritionPatterns({
       avgKcal,
       dailyGoal,
       energyUnit,
+      cycleContext,
     });
     if (weightCandidate) {
       secondaryCandidates.push(weightCandidate);
+    }
+  }
+
+  // Optional supportive nutrition tip for Menstrual or Late Luteal cycle phases
+  if (cycleContext) {
+    const cycleCandidate = buildCycleNutritionInsight(cycleContext);
+    if (cycleCandidate) {
+      secondaryCandidates.push(cycleCandidate);
     }
   }
 
@@ -662,11 +684,39 @@ function buildWeightTrendInsight(params: {
   avgKcal: number;
   dailyGoal: number;
   energyUnit: EnergyUnit;
+  cycleContext?: AiCycleContext;
 }): { priority: number; insight: NutritionInsight } | null {
-  const { weightTrend, weightGoal, avgKcal, dailyGoal, energyUnit } = params;
+  const { weightTrend, weightGoal, avgKcal, dailyGoal, energyUnit, cycleContext } =
+    params;
   const { deltaKg, weeklyRateKg, spanDays, latestWeightKg } = weightTrend;
   const deltaTag = formatSignedWeightDelta(deltaKg);
   const hittingCalorieGoal = avgKcal <= dailyGoal * 1.05;
+  const isRetentionPhase = Boolean(
+    cycleContext &&
+      (cycleContext.phase === 'Menstrual' || cycleContext.isLateLuteal)
+  );
+
+  // During Menstrual or Late Luteal phases, gently reassure on normal temporary water retention
+  if (
+    isRetentionPhase &&
+    (weightGoal === 'lose' || weightGoal === 'maintain') &&
+    deltaKg > -0.1 &&
+    deltaKg <= 1.5
+  ) {
+    const phaseName =
+      cycleContext?.phase === 'Menstrual' ? 'Menstrual' : 'Late Luteal';
+    return {
+      priority: 95,
+      insight: {
+        id: 'local-weight-cycle-retention',
+        category: 'weight',
+        tone: 'pattern',
+        title: 'Normal Cycle Water Retention',
+        body: `Your scale is ${deltaKg > 0.1 ? `up ${deltaTag}` : 'holding steady'} during your ${phaseName} phase (Day ${cycleContext?.cycleDay}). Temporary 0.5–1.5 kg fluid shifts are completely normal—stay steady with your ${formatEnergy(dailyGoal, energyUnit)} target and hydration.`,
+        metricTag: `${phaseName} · ${deltaTag}`,
+      },
+    };
+  }
 
   if (weightGoal === 'lose') {
     if (spanDays >= 3 && weeklyRateKg < -1.0) {
@@ -776,4 +826,43 @@ function buildWeightTrendInsight(params: {
       metricTag: `${deltaTag} · ${spanDays}d`,
     },
   };
+}
+
+function buildCycleNutritionInsight(
+  cycleContext: AiCycleContext
+): { priority: number; insight: NutritionInsight } | null {
+  if (cycleContext.phase === 'Menstrual') {
+    const hasFatigueOrCramps = cycleContext.recentSymptoms.some(
+      (s) => s === 'Fatigue' || s === 'Cramps'
+    );
+    return {
+      priority: 91,
+      insight: {
+        id: 'local-cycle-menstrual-tip',
+        category: 'hydration',
+        tone: 'pattern',
+        title: hasFatigueOrCramps
+          ? 'Iron & Hydration Support'
+          : 'Nourish Your Menstrual Phase',
+        body: 'Pair iron-rich foods (spinach, lean beef, eggs, or tofu) with vitamin C and warm water to replenish energy and ease bloating during your period.',
+        metricTag: `Cycle Day ${cycleContext.cycleDay}`,
+      },
+    };
+  }
+
+  if (cycleContext.isLateLuteal) {
+    return {
+      priority: 90,
+      insight: {
+        id: 'local-cycle-luteal-tip',
+        category: 'balance',
+        tone: 'pattern',
+        title: 'Smart Late-Luteal Craving Swaps',
+        body: 'Appetite and cravings naturally rise right before your period. Anchor snacks with protein, fiber, and magnesium (dark chocolate, yogurt, or nuts) alongside extra water.',
+        metricTag: `Cycle Day ${cycleContext.cycleDay}`,
+      },
+    };
+  }
+
+  return null;
 }

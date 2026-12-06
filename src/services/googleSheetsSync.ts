@@ -3,6 +3,7 @@ import type {
   ActivityLevel,
   BiologicalSex,
   CalculatorProfile,
+  CycleData,
   DailyMeals,
   FoodCategory,
   FoodSource,
@@ -34,6 +35,7 @@ import {
   MIN_DAILY_GOAL,
   MIN_WATER_GOAL,
   MIN_WEIGHT_KG,
+  normalizeCycleData,
   roundWeightKg,
 } from '../utils/storage';
 
@@ -63,6 +65,7 @@ export interface CloudSyncPayload {
   energyUnit: EnergyUnit;
   accentColor: AppAccentColor;
   soundEnabled: boolean;
+  cycleData: CycleData;
   userProfile: UserProfile;
   calculatorProfile: CalculatorProfile;
   favoriteFoodIds: string[];
@@ -79,6 +82,7 @@ export interface PulledCloudState {
   energyUnit: EnergyUnit | null;
   accentColor: AppAccentColor | null;
   soundEnabled: boolean | null;
+  cycleData: CycleData | null;
   userProfile: UserProfile | null;
   calculatorProfile: CalculatorProfile | null;
   favoriteFoodIds: string[];
@@ -173,6 +177,12 @@ export function hasCloudData(pulled: PulledCloudState): boolean {
   if (pulled.customFoods.length > 0) return true;
   if (Object.keys(pulled.waterByDate).length > 0) return true;
   if (Object.keys(pulled.weightByDate).length > 0) return true;
+  if (
+    pulled.cycleData &&
+    Object.keys(pulled.cycleData.logsByDate).length > 0
+  ) {
+    return true;
+  }
   if (pulled.userProfile && isPersonalizedName(pulled.userProfile.displayName)) {
     return true;
   }
@@ -652,6 +662,13 @@ export async function pullFromCloud(
           ? false
           : null;
 
+  const cycleData =
+    typeof data.cycleData === 'object' &&
+    data.cycleData !== null &&
+    !Array.isArray(data.cycleData)
+      ? normalizeCycleData(data.cycleData)
+      : null;
+
   return {
     mealsByDate: normalizePulledMeals(data.mealsByDate),
     waterByDate: normalizePulledWater(data.waterByDate),
@@ -662,6 +679,7 @@ export async function pullFromCloud(
     energyUnit,
     accentColor,
     soundEnabled,
+    cycleData,
     userProfile:
       typeof data.userProfile === 'object' && data.userProfile !== null
         ? normalizeUserProfile(data.userProfile)

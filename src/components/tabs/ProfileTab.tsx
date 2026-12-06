@@ -4,6 +4,7 @@ import {
   Activity,
   BookOpen,
   Calculator,
+  CalendarHeart,
   Check,
   CheckCircle2,
   ChevronRight,
@@ -64,6 +65,7 @@ interface ProfileTabProps {
   theme: ThemePreference;
   accentColor: AppAccentColor;
   soundEnabled: boolean;
+  cycleEnabled: boolean;
   syncConfig: CloudSyncConfig;
   syncStatus: CloudSyncStatus;
   isCloudConnected: boolean;
@@ -73,6 +75,7 @@ interface ProfileTabProps {
   onChangeAccentColor: (accent: AppAccentColor) => void;
   onChangeEnergyUnit: (unit: EnergyUnit) => void;
   onToggleSoundEnabled: (enabled: boolean) => void;
+  onToggleCycleEnabled: (enabled: boolean) => void;
   onEditGoalManual: () => void;
   onOpenCalculator: () => void;
   onOpenImportFoods: () => void;
@@ -113,6 +116,7 @@ export function ProfileTab({
   theme,
   accentColor,
   soundEnabled,
+  cycleEnabled,
   syncConfig,
   syncStatus,
   isCloudConnected,
@@ -122,6 +126,7 @@ export function ProfileTab({
   onChangeAccentColor,
   onChangeEnergyUnit,
   onToggleSoundEnabled,
+  onToggleCycleEnabled,
   onEditGoalManual,
   onOpenCalculator,
   onOpenImportFoods,
@@ -952,6 +957,56 @@ export function ProfileTab({
                 <span
                   className={`inline-block h-[27px] w-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.18)] transition-transform duration-200 ${
                     soundEnabled ? 'translate-x-[20px]' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* Cycle Tracking Privacy Toggle Row */}
+          <div className="px-4">
+            <div className="flex items-center justify-between gap-3 py-3 border-t border-gray-100 dark:border-[#38383A]">
+              <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                <div
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] transition-colors ${
+                    cycleEnabled
+                      ? 'bg-[#EC4899]/14 dark:bg-[#F97316]/20 text-[#DB2777] dark:text-[#FB923C]'
+                      : 'bg-black/[0.06] dark:bg-white/10 text-[#8E8E93] dark:text-[#98989D]'
+                  }`}
+                >
+                  <CalendarHeart className="h-[18px] w-[18px]" strokeWidth={1.9} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[15px] font-normal tracking-[-0.01em] text-[#1C1C1E] dark:text-white truncate leading-tight">
+                    Cycle Tracking
+                  </p>
+                  <p className="text-[12px] text-[#8E8E93] dark:text-[#98989D] truncate mt-0.5">
+                    {cycleEnabled
+                      ? 'Private · Shown on Summary & Progress'
+                      : 'Hidden from dashboard & AI insights'}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={cycleEnabled}
+                aria-label="Toggle Cycle Tracking"
+                onClick={() => {
+                  hapticTap();
+                  playTap();
+                  onToggleCycleEnabled(!cycleEnabled);
+                }}
+                className={`relative inline-flex h-[31px] w-[51px] shrink-0 items-center rounded-full p-[2px] transition-colors duration-200 focus:outline-none ${
+                  cycleEnabled
+                    ? 'bg-[#EC4899] dark:bg-[#F97316]'
+                    : 'bg-[#E9E9EA] dark:bg-[#39393D]'
+                }`}
+              >
+                <span
+                  className={`inline-block h-[27px] w-[27px] rounded-full bg-white shadow-[0_2px_4px_rgba(0,0,0,0.18)] transition-transform duration-200 ${
+                    cycleEnabled ? 'translate-x-[20px]' : 'translate-x-0'
                   }`}
                 />
               </button>
